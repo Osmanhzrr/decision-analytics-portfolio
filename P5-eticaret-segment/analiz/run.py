@@ -46,14 +46,13 @@ nums['catchall_category_flag']={'indic_is':'I_BOPG','TR':float(cats[cats.indic_i
 r1,r2=latest.iloc[0],latest.iloc[1]; category=cats.iloc[0]; label=lambda r:r.ind_type[1:].replace('_','–');million=lambda x:f'{x/1e6:.2f}';million_tr=lambda x:f'{x/1e6:.2f}'.replace('.',',')
 hook=f'{label(r1)} ve {label(r2)} yaşlarını kazanım pilotunda önceliklendirin: AB düzeyine erişim karşılığı toplam {million_tr(nums["combined_top2_people"])} milyon kişilik teorik açık var.'
 enhook=f'Prioritise ages {label(r1)} and {label(r2)} for acquisition testing: their combined EU benchmark gap equals {million(nums["combined_top2_people"])} million people.'
-plt.rcParams.update({'font.family':'DejaVu Sans','figure.dpi':150})
-fig,ax=plt.subplots(figsize=(9,4.7));ax.barh([label(r) for _,r in latest.iterrows()],latest.opportunity_people/1e6,color='#126b86');ax.invert_yaxis();ax.set(xlabel='AB oranına erişim karşılığı (milyon kişi)',ylabel='Yaş grubu',title=f'{label(r1)} yaş grubu en büyük nüfus ağırlıklı açığı taşıyor');fig.tight_layout();fig.savefig(O/'firsat.png');plt.close(fig)
-fig,ax=plt.subplots(figsize=(9,4.7))
-for k,g in a.groupby('ind_type'):ax.plot(g.time,g.gap_pp,marker='o',label=k[1:].replace('_','–'))
-ax.set(xlabel='Anket yılı',ylabel='AB-27 − Türkiye (yüzde puan)',title='Yaş gruplarında açığın yönünü tek yıl değil zaman gösteriyor');ax.legend(ncol=3);fig.tight_layout();fig.savefig(O/'fark-trendi.png');plt.close(fig)
+# Turkish report charts (firsat.png, fark-trendi.png): gorsel.py, shared portfolio style.
+from gorsel import turkce
+turkce(nums,O)
 def write(path,text):
  # Preserve immutable inputs and the separately maintained README.
- if path.parts[0] == 'veri' or path == pathlib.Path('README.md'): return
+ # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
+ if path.parts[0] == 'veri' or path == pathlib.Path('README.md') or path.name in ('cv-satiri.md', 'vaka-calismasi.md'): return
  (ROOT/path).write_text(text.strip()+'\n',encoding='utf-8')
 stab='İlk iki yaş sıralaması yalnız '+', '.join(nums['top2_stable_years'])+' yıllarında aynıdır; diğer yıllarda ikinci sırada başka grup vardı (nums.top2_by_year).'
 bopg=f"“Diğer fiziksel ürünler” (I_BOPG) Türkiye’de %{trn(nums['catchall_category_flag']['TR'],'.2f')} görünüyor; kapsam/tanım farkı olası, kategori önerisine alınmadı."

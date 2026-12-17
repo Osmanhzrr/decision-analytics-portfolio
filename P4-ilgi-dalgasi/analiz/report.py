@@ -11,7 +11,10 @@ def generate(R,peaks,s):
  s['raw_rows']=sum(q['rows'] for q in s['quality']);s['raw_columns']=7;s['period_days']=1080;s['search_queries']=13;s['source_http_requests']=9;s['api_failed']=1
  (O/'sayilar.json').write_text(json.dumps(s,ensure_ascii=False,indent=2),encoding='utf-8')
  m.to_csv(O/'matched-events.csv',index=False,encoding='utf-8-sig')
- def wr(name,txt):(O/name).write_text(txt,encoding='utf-8')
+ def wr(name,txt):
+  # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
+  if name in ('cv-satiri.md','vaka-calismasi.md'): return
+  (O/name).write_text(txt,encoding='utf-8')
  def n(x):return f'{x:.1f}'.rstrip('0').rstrip('.')
  def nt(x):return n(x).replace('.',',')
  x=s['recommend_days']; h=s['summary']['half_life'];t=s['summary']['t70'];a=s['summary']['share3'];b=s['summary']['share7'];en=s['by_language']['en'];tr=s['by_language']['tr']
@@ -59,9 +62,9 @@ Wikipedia is not social media; language is not geography. Event attribution is i
 ## Next step
 Run a prospective pilot using the team's own publishing delays and reach. No commercial uplift is claimed.
 ''')
- plt.rcParams.update({'font.family':'DejaVu Sans'})
- fig,ax=plt.subplots(figsize=(9,5)); ax.boxplot([peaks[peaks.language==l].t70 for l in ['en','tr']],tick_labels=['İngilizce','Türkçe'],showmeans=True);ax.set(title=f'İlk {x} günde yayını hedefle; dil bazında pencere değişiyor',ylabel='Tepe dahil %70 ek ilgiye ulaşan gün (28 günlük pencere)');fig.tight_layout();fig.savefig(O/'pencere.png',dpi=160);plt.close(fig)
- fig,ax=plt.subplots(figsize=(9,5));ax.hist(peaks.half_life,bins=range(1,int(peaks.half_life.max())+2),align='left',color='#267b88');ax.set(title=f'Üretime hemen başla: ek ilgi yarı ömrü medyan {nt(h["median"])} gün',xlabel='Tepeden sonra ilk yarılanma günü',ylabel='Sayfa-tepe sayısı');fig.tight_layout();fig.savefig(O/'yari-omur.png',dpi=160);plt.close(fig)
+ # Turkish report charts (pencere.png, yari-omur.png): gorsel.py, shared portfolio style.
+ from gorsel import turkce
+ turkce(s,O)
  table=m[['page','peak','event','half_life','t70','event_t70']].to_html(index=False,decimal=',')
  wr('pano.html','<!doctype html><html lang="tr"><meta charset="utf-8"><title>İlgi dalgası</title><style>body{max-width:1050px;margin:40px auto;font:17px system-ui;color:#183341}img{width:100%}td,th{padding:8px;border-bottom:1px solid #ccc}table{font-size:13px}</style><h1>'+hook+'</h1><p>'+limit+'</p>'+''.join('<img alt="İlgi penceresi grafiği" src="data:image/png;base64,'+base64.b64encode((O/f).read_bytes()).decode()+'">' for f in ['pencere.png','yari-omur.png'])+table+'</html>')
  lines=['# Olay eşlemeleri','Gerçek: kaynak olayın varlığını/tarihini bildirir. Çıkarım: sayfa tepesini bu olaya bağlamak. Kaynaklar yerleşik web aramasıyla bulundu; Python erişim durumu veri/source-log.json içinde.','|Sayfa|Tepe|Olay tarihi|Olay ve kaynak|Yarı ömür|Tepe %70 günü|','|---|---|---|---|---|---|']

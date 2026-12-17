@@ -1,31 +1,27 @@
 # Vaka çalışması (TR)
 
-Maliyet bilinçli yönlendirme kuralını getirdikten sonra alt ajan işlerinin %30,4'i Claude dışına çıktı (%0,0'dan) ve alt ajan koşularında Opus payı %25,5'den %16,1'e düştü; 1.428 kayıtlı ajan koşusunda ölçüldü. Gözlemsel, nedensellik yok: günlük ana oturum sayısı da düştü ve kural öncesi Codex işleri kayıt dışı olabilir. 
+İşlerimi kendi kurduğum bir yapay zekâ işletim sistemiyle yapıyorum: MentatOS. Bir Obsidian not kasası sistemin uzun süreli hafızası; üstünde üç sağlayıcıdan modeller tek ekip gibi çalışıyor. Claude Opus planlıyor ve işi bölüyor; Claude Sonnet ve Haiku, OpenAI Codex modelleri ve Gemini araştırıyor, kod yazıyor, denetliyor, görsel üretiyor. Kapsam dışı, geri alınamaz, para ya da dış yayın içeren her karar bende kalıyor.
 
-Kendi kurduğum çok ajanlı sistemde iki aboneliğin limitini paylaştırıyorum; "hangi iş pahalı modelde kalmalı?" sorusu bu yüzden para ve zaman sorusu. Sistem tek kullanıcılı ve bunu güç olarak görüyorum: kapsamı ve kararları ben veriyorum (human-in-the-loop), Opus orkestratör–işçi düzeninde işi parçalıyor, her koşu hook'larla deftere yazılıyor, her ajan iz raporuyla (kapsam, ziyaret, araç, kabul) dönüyor. Bu gözlemlenebilirlik sayesinde 1.428 koşuyu ve 195 iş sonucunu ölçebildim; maliyet Opus'ta toplanınca 2026-11-06 tarihinde iş türüne göre yönlendirme kuralı getirdim.
+Sistemi ben tasarladım. Hafıza katmanı hazır bir araç; üstüne kendi kurallarımı, skill'lerimi ve köprü betiklerimi ajanlarımla birlikte yazdım. Claude Code, Codex ve Gemini ajanlarını bu köprülerle arka planda çalıştırıp dosyalarını geri alabiliyor. Her ajan aynı kalıpta bir brief alıyor (hedef, bağlam, dosyalar, yasaklar, kabul ölçütleri) ve bir iz raporuyla dönüyor: neye baktı, hangi kaynağa giremedi, hangi ölçüt tuttu. Orkestratör sonucu bu ize karşı denetlemeden bana getirmiyor. Bir hatayı düzelttiğimde düzeltme tarihli bir kurala dönüşüyor. Gündelikte bu sistem karar kaydıyla biten araştırmalar yürütüyor, ders materyallerimi takip ediyor, haftalık pazar ölçümü yapıyor; bu portfolyodaki her proje de onunla kuruldu.
 
-Bu çalışmada döngüyü kapattım: ölç, karar ver, değiştir, yeniden ölç. Opus brief'leri yazdı (context engineering), Codex veri hattını kurdu (agentic coding), Claude Sonnet ikinci model olarak sonucu bağımsız denetledi (cross-model verification).
+İki aboneliğin limiti sınırlı olduğu için sistemi ölçülebilir kurdum: hook'lar her oturumun token, süre ve model bilgisini deftere yazıyor, her alt ajan işi tek satırlık bir sonuç kaydı bırakıyor. Bu projede o defteri okudum. 1.428 koşuda maliyetin %79,4'ü Opus'taydı; notlarımdaki ~%89 resmî fiyatlarla tutmadı. 2026-11-06'da iş türüne göre model yönlendirme kuralı getirdim: alt ajan işlerinin %30,4'ü Claude dışına çıktı (%0,0'dan), alt ajan koşularında Opus payı %25,5'ten %16,1'e indi.
 
-Denetim üç şey yakaladı. Erişim hataları (403, bot engeli) model başarısızlığı sayılmıştı: Haiku'nun web araştırmasındaki 14/15 başarısızlık erişimdi, model hakkında bilgi vermiyordu. Kural dosyamdaki ~%89 iddiası resmî fiyatlarla tutmadı: Opus %79,4. Ham token payı da önbellek okumasıyla şişiyordu (%96,4 token, %45,5 maliyet).
+Denetim önemli bir şey yakaladı: erişim hataları (403, bot engeli) model başarısızlığı sayılmıştı. Haiku'nun web araştırmasındaki 15 başarısızlığın 14'ü erişimdi. Düzeltince öneri "ertele"den hedefli bir pilota döndü: denetimde Sonnet (19/20), web araştırmasında Codex sol (10/11), sentezde değişiklik yok (Sonnet 9/18).
 
-Kural sonrası takvim günü başına API-karşılığı maliyet $90 → $23, ana oturum başına $10,41 → $7,78; alt ajan koşularında Opus payı %25,5 → %16,1. Aynı dönemde defterdeki alt ajan işlerinin Claude dışı payı %0,0 → %30,4 (Codex 34, Gemini 7 kayıt).
+Sınırlar açık: tek kullanıcılı sistem, işler rastgele atanmadı, dolarlar fatura değil API karşılığı; günlük oturum sayısı da düştüğü için düşüşü yalnız kurala bağlamıyorum.
 
-Sınırlar açık: dolarlar API-karşılığıdır, fatura değil; işler modellere rastgele atanmadı; örnekler küçük; Karıştıran etkenler: takvim günü başına ana oturum sayısı da 8,6 → 2,9 düştü ve defter Codex kayıtlarını kural öncesinde tutmuş olmayabilir; nedensellik iddia edilmiyor. Bu yüzden öneri toplu devir değil pilot: denetimde Sonnet, web araştırmada Codex sol, sentezde değişiklik yok. Dört hafta sonra aynı betikle yeniden ölçeceğim.
-
-Grafikler: `kanit.png`, `kayma.png`.
+Grafikler: `mimari.png`, `kanit.png`, `kayma.png`.
 
 # Case study (EN)
 
-After I introduced a cost-aware routing rule, 30.4% of sub-agent work moved off Claude (from 0.0%) and Opus's share of sub-agent runs fell from 25.5% to 16.1%, measured on 1,428 logged agent runs.
+I do my work with an AI operating system I built for myself: MentatOS. An Obsidian vault is its long-term memory, and models from three providers work on top of it as one team. Claude Opus plans and splits the work; Claude Sonnet and Haiku, OpenAI Codex models and Gemini research, write code, review and draw. Anything out of scope, irreversible, involving money or public posting stays with me.
 
-My two subscriptions share a limited budget, so "which work stays on the expensive model?" is a money and time question. The system is single-user, which I treat as a strength: I own scope and decisions (human-in-the-loop), Opus splits work in an orchestrator-worker pattern, and hooks and agent audit trails log everything. That let me measure 1,428 runs and 195 outcomes, and on 2026-11-06 I introduced a cost-aware routing rule.
+The memory layer is an existing tool; on top of it I wrote, with my agents, my own rules, skills and the bridge scripts that let Claude Code run Codex and Gemini agents in the background. Every agent gets the same brief shape (goal, context, files, limits, acceptance criteria) and returns a trace: what it covered, where it was blocked, which criteria passed. The orchestrator checks the result against that trace before I see it, and every correction I make becomes a dated rule. Day to day it runs research that ends in a decision record, tracks my course material and measures markets weekly; every project in this portfolio was built with it.
 
-I closed the loop: measure, decide, change, re-measure. Opus wrote the briefs (context engineering), Codex built the pipeline (agentic coding), and Claude Sonnet independently verified it (cross-model verification).
+Because two subscriptions have fixed limits, the system logs itself. Reading that ledger, 1,428 runs showed Opus carrying 79.4% of cost, not the ~89% in my notes. After a routing rule on 2026-11-06, 30.4% of sub-agent jobs moved off Claude (from 0.0%) and Opus's share of sub-agent runs fell from 25.5% to 16.1%.
 
-The audit caught three things. Access errors had been counted as model failures: 14 of 15 Haiku web-research failures were access, not model quality. The ~89% claim in my own rules failed at list prices: Opus is 79.4%. Raw token share was inflated by cache reads (96.4% of tokens, 45.5% of cost).
+The audit caught access errors counted as model failures: 14 of 15 Haiku web-research failures. Fixed, the answer became a pilot: audits on Sonnet (19/20), web research on Codex sol (10/11), synthesis unchanged.
 
-After the rule, API-equivalent cost per calendar day went $90 → $23 and per main session $10.41 → $7.78; Opus share of sub-agent runs went 25.5% → 16.1%. Over the same period the non-Claude share of logged sub-agent jobs went 0.0% → 30.4% (Codex 34, Gemini 7 records).
+Limits: one user, no random assignment, API-equivalent dollars; sessions per day also fell, so the rule gets no sole credit.
 
-Limits: dollars are API-equivalent, not a bill; tasks were not randomly assigned; Confounders: main sessions per calendar day also fell 8.6 → 2.9 and the ledger may not have logged Codex work before the rule; no causal claim. So the recommendation is a pilot, not a broad move: audit on Sonnet, web research on Codex sol, no change for synthesis.
-
-`kanit.png`, `kayma.png`.
+Figures: `mimari.png`, `kanit.png`, `kayma.png`.

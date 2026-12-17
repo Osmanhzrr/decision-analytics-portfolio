@@ -1,10 +1,10 @@
-TR: Codex + Claude çoklu model iş akışıyla Eurostat veri hattı kurup (market sizing / segment prioritization) 6 yaş grubunu 4 yılda denetledim ve öncelikli yaşlarda 8,60 milyon kişilik benchmark açığını karar pilotuna çevirdim.
+TR: Bir e-ticaret büyüme ekibinin "bir sonraki kazanım denemesi kimin için olsun?" sorusu için, Codex ajanının kurduğu ve ikinci modelin denetlediği Eurostat veri hattıyla 6 yaş grubunu 4 yılda karşılaştırdım; AB ile farkı kişi sayısına çevirip öncelikli iki yaş grubunda 8,60 milyon kişilik açığı kontrollü bir pilot önerisine bağladım.
 
-EN: Built an AI-agent-assisted Eurostat pipeline across 6 age groups and 4 years, translating a 8.60 million-person benchmark gap into an acquisition test recommendation.
+EN: Answered a growth team's "who should the next acquisition test target?" question with a Codex-built, cross-model-reviewed Eurostat pipeline across 6 age groups and 4 years, converting the EU gap into people and turning an 8.60 million-person gap in two age groups into a controlled pilot recommendation.
 
-- STAR: Durum: ajanın hesabı 8,60 milyonluk net bir açık gösteriyordu. Görev: sonucun sağlamlığını sınamak. Eylem: ikinci modelle (Claude Sonnet) her yıl için sıralamayı yeniden hesapladım, birim ve nüfus eşleşmesini kontrol ettim. Sonuç: üst-2 yaş grubunun 2022–2023'te farklı olduğunu ve bir kategorinin tanım artefaktı olduğunu buldum; öneriyi 'kontrollü pilot' çerçevesinde sınırlarıyla yazdım.
-- İç içe yaş gruplarını dışlayıp kişi karşılıklarını toplanabilir hale getirdik.
-- İkinci model (Claude Sonnet) denetimi sıralamanın yalnız son iki yılda kararlı olduğunu ve %0,39'luk 'diğer fiziksel ürünler' satırının kategori önerisine alınmaması gerektiğini yakaladı; ikisini de nota yazdım. Benchmark açığını müşteri kazanımı sanmamak için kontrollü pilot önerdim.
+- **STAR, yapay zekânın hatasını nasıl yakaladım:** Durum: ajanın hesabı 8,60 milyonluk net bir açık gösteriyordu. Görev: sonucun sağlamlığını sınamak. Eylem: ikinci modelle (Claude Sonnet) sıralamayı her yıl için yeniden hesaplattım, birim ve nüfus eşleşmesini kontrol ettim. Sonuç: üst-2 yaş grubunun 2022–2023'te farklı olduğunu ve bir kategorinin tanım artefaktı olduğunu bulduk; öneriyi "kontrollü pilot" çerçevesinde, sınırlarıyla yazdım.
+- **Toplanabilir sayılar:** iç içe yaş gruplarını dışlayıp kişi karşılıklarını toplanabilir hale getirdik; internet kullanıcısı oranını tüm nüfusla çarpma hatasından kaçındık.
+- **Açığı müşteri sanmamak:** benchmark açığı bir gelir tahmini değil; gerçek etki için yeni alıcı, edinim maliyeti ve tekrar satın alma ölçülmeli.
 
 **SQL (TR):** DuckDB SQL ile Eurostat yaş grubu açığını kişi sayısına çevirdim (CTE, pencere fonksiyonu); dört ana sayıyı pandas ile çapraz doğruladım (hepsi eşit).
 

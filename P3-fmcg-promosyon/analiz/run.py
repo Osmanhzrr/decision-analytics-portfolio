@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'cikti'
 OUT.mkdir(exist_ok=True)
 def write(name, text):
+    # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
+    if name in ('cv-satiri.md', 'vaka-calismasi.md'):
+        return
     (OUT / name).write_text(text, encoding='utf-8')
 raw = ROOT / 'veri/hicp-tr.json'
 d = json.loads(raw.read_text(encoding='utf-8'))
@@ -106,23 +109,9 @@ stats = dict(categories=len(names),series=wide.shape[1],rows=len(df),columns=len
 from ek_katman import sql_layer, presentation
 stats['sql_kontrol'] = sql_layer(ROOT, OUT, df, stats)
 (OUT/'sayilar.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
-plt.rcParams['font.family']='DejaVu Sans'
-fig,ax=plt.subplots(figsize=(13,5))
-im=ax.imshow(effects.T,aspect='auto',cmap='RdBu_r',vmin=-3,vmax=3)
-ax.set_xticks(range(12),months,rotation=35,ha='right'); ax.set_yticks(range(len(names)),names.values())
-for i,c in enumerate(names):
-    for j in range(12): ax.text(j,i,f'{effects.loc[j+1,c]:.1f}'.replace('.',','),ha='center',va='center',fontsize=8)
-ax.set_title('Göreli fiyat baskısı: kırmızı aylar promosyon, mavi aylar fiyat adımı adayı')
-ax.set_xlabel('Takvim ayı · 2017–2025 ortalaması (kategori − genel HICP, yıl ortalaması çıkarılmış)')
-fig.colorbar(im,ax=ax,label='Göreli aylık baskı (yüzde puan)')
-fig.tight_layout(); fig.savefig(OUT/'ay-etkisi.png',dpi=160); plt.close(fig)
-fig,ax=plt.subplots(figsize=(11,5))
-y=np.arange(len(results)); ax.barh(y-.18,[r['loo_low_years'] for r in results],height=.35,label='Fiyat adımı penceresi: düşük baskı')
-ax.barh(y+.18,[r['loo_high_years'] for r in results],height=.35,label='Promosyon penceresi: yüksek baskı')
-ax.axvline(7,color='k',ls='--',lw=1); ax.text(7.05,len(results)-.45,'Yüksek güven eşiği: 7/9',fontsize=8)
-ax.set_yticks(y,names.values()); ax.set_xlim(0,9.5); ax.set_xlabel('Pencerenin dışarıda bırakılan yılda beklenen işareti koruduğu yıl sayısı (9 yıldan)')
-ax.set_title(f"{n_high} kategoride takvim yıldan yıla tutuyor; {n_low} kategoride tutmuyor")
-ax.legend(loc='lower right',fontsize=8); fig.tight_layout(); fig.savefig(OUT/'tutarlilik.png',dpi=160); plt.close(fig)
+# Turkish report charts (ay-etkisi.png, tutarlilik.png): gorsel.py, shared portfolio style.
+from gorsel import turkce
+turkce(stats, OUT)
 def mstr(ms,eng=False): return ', '.join((me if eng else months)[m-1] for m in ms)
 def table(eng=False):
     header='| Category | Promotion window (high pressure) | Price-step window (low pressure) | Out-of-year consistency promo / price | Confidence |' if eng else '| Kategori | Promosyon penceresi (yüksek baskı) | Fiyat adımı penceresi (düşük baskı) | Yıl dışı tutarlılık promo / fiyat | Güven |'

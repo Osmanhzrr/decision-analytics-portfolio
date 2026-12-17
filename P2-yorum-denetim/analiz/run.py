@@ -29,6 +29,9 @@ def _tr_decimal(t):
     return _re.sub(r'(?<=\d)\.(?=\d)', ',', t)
 
 def write(name, value):
+    # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
+    if name in ('cv-satiri.md', 'vaka-calismasi.md'):
+        return
     # Türkçe dosyalarda ondalık ayırıcı virgül; İngilizce kısımlar ve CSS dokunulmaz.
     if name in ('karar-notu.md','denetim.md','sikayet-konulari.md'):
         value = _tr_decimal(value)
@@ -166,20 +169,9 @@ pd.DataFrame({'repeat':np.arange(1,REPEATS+1),**{f'random_{b}':v for b,v in draw
 pd.DataFrame({'source_row':d.source_row,'split':np.where(d.index.isin(train),'train','test'),'normalized_sha256':d.key.map(lambda x:hashlib.sha256(x.encode()).hexdigest())}).to_csv(OUT/'bolumler.csv',index=False,encoding='utf-8')
 sql_audit(ROOT, stats)
 
-plt.rcParams.update({'font.family':'DejaVu Sans','figure.dpi':150})
-fig,ax=plt.subplots(figsize=(8,4.5))
-bs=[r['budget'] for r in curve]
-ax.plot(bs,[r['uncertainty_error_share']*100 for r in curve],'-o',label='En düşük güven')
-ax.plot(bs,[r['random_error_share']*100 for r in curve],'-o',label='Rastgele ortalama')
-ax.fill_between(bs,[r['random_interval95'][0]/errors.sum()*100 for r in curve],[r['random_interval95'][1]/errors.sum()*100 for r in curve],alpha=.18,label='Rastgele %95 tekrarlama aralığı')
-ax.set(title=f"200 denetimde düşük güven seçimi {trn(main['ratio_to_random_mean'],'.1f')} kat hata yakalıyor",xlabel='İnsan denetimi bütçesi (yorum)',ylabel='Test hatalarının yakalanan payı (%)')
-ax.legend(); ax.grid(alpha=.2); fig.tight_layout(); fig.savefig(OUT/'denetim-verimi.png'); plt.close(fig)
-fig,ax=plt.subplots(figsize=(6,4))
-matrix=np.array(stats['model']['confusion_matrix'])
-ax.imshow(matrix,cmap='Blues')
-for (i,j),value in np.ndenumerate(matrix): ax.text(j,i,str(value),ha='center',va='center',color='white' if value>matrix.max()/2 else 'black')
-ax.set(xticks=[0,1],yticks=[0,1],xticklabels=['Olumsuz','Olumlu'],yticklabels=['Olumsuz','Olumlu'],xlabel='Model etiketi',ylabel='Veri seti etiketi',title=f"Doğruluk %{trn(stats['model']['accuracy']*100,'.1f')}; kalan hata denetime yönlendiriliyor")
-fig.tight_layout();fig.savefig(OUT/'karisiklik-matrisi.png');plt.close(fig)
+# Turkish report charts (denetim-verimi.png, karisiklik-matrisi.png): gorsel.py, shared portfolio style.
+from gorsel import turkce
+turkce(stats, OUT)
 
 def reports(s):
     a=s['main']; m=s['model']; c=s['cleaning']; ci=s['bootstrap']['ratio_interval95']

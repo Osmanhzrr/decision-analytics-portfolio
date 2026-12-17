@@ -25,6 +25,9 @@ THRESHOLD = .80
 TOKENS = ['input_tokens', 'cache_creation_tokens', 'cache_read_tokens', 'output_tokens']
 
 def write(path, text):
+    # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
+    if path.name in ('cv-satiri.md', 'vaka-calismasi.md'):
+        return
     path.write_text(text.strip() + '\n', encoding='utf-8')
 
 def pct(x):
@@ -332,55 +335,9 @@ def main():
                    f"not a realized saving until quality parity is shown.")
     access_tr = f"Erişim hatası (403, bot engeli) kuralın kendisine göre model hatası değil; Codex'in sıkı başarı oranı bunları başarısızlık saymıştı. Haiku'nun web araştırmasındaki {hw['access']}/{hw['n']} başarısızlığı erişimdi ({hw['n']-hw['access']} ölçülebilir kayıt kaldı)."
     access_en = f"Access errors (403, bot blocks) are not model errors by the system's own rule, yet the first pass counted them as failures. {hw['access']} of {hw['n']} Haiku web-research records were access failures, leaving {hw['n']-hw['access']} measurable."
-    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False})
-    fig, ax = plt.subplots(figsize=(13,6))
-    ax.set(xlim=(0,13),ylim=(0,6)); ax.axis('off')
-    boxes = {'human':(0.2,3.3,2.1,1.1,'İnsan\nKapsam ve karar'), 'opus':(3.1,3.3,2.1,1.1,'Orkestratör\nOpus'), 'workers':(6.1,3.1,3.0,1.5,'İşçiler\nSonnet · Haiku\nCodex sol/terra/luna\nGemini'), 'ledger':(10,3.3,2.6,1.1,'İz raporu / defter\nToken + sonuç'), 'report':(9.6,.7,2.8,1.1,'Haftalık rapor\nPay + Wilson aralığı'), 'rule':(3.1,.7,3.7,1.1,'Yönlendirme kuralı\nÖlç → karar → değiştir → tekrar ölç')}
-    for x,y,w,h,label in boxes.values():
-        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.08',fc='#e9f1fa',ec='#245580'))
-        ax.text(x+w/2,y+h/2,label,ha='center',va='center')
-    for a,b in [((2.4,3.85),(3,3.85)),((5.3,3.85),(6,3.85)),((9.2,3.85),(9.9,3.85)),((11.1,3.2),(11.1,1.9)),((9.5,1.25),(6.9,1.25)),((4.1,1.9),(4.1,3.2))]:
-        ax.annotate('',xy=b,xytext=a,arrowprops={'arrowstyle':'->','lw':2,'color':'#245580'})
-    ax.set_title('Kişisel sistem: ölçüm yönlendirme kuralına geri döner',fontsize=17,pad=14)
-    fig.text(.5,.025,'Mimari kaynağı: veri/SISTEM.md · Tek kullanıcı · Etki aşağıdaki verilerle sınanır',ha='center')
-    fig.savefig(OUT/'mimari.png',dpi=160,bbox_inches='tight'); plt.close(fig)
-    # Evidence figure: price-weighted cost, weekly cost, access-adjusted Wilson intervals.
-    fig, axes = plt.subplots(3,1,figsize=(12,14),gridspec_kw={'height_ratios':[1,1.2,1.8]})
-    cb = pd.DataFrame(c['by_kind_model']); cb['label'] = cb.kind + ' · ' + cb.model.str.replace('claude-','').str.replace('-5-5','').str.replace('-5-2','')
-    cb = cb.sort_values('cost')
-    left = [0]*len(cb)
-    for key,label,color in zip(['cost_in','cost_cw','cost_cr','cost_out'],['Girdi','Önbellek yazma','Önbellek okuma','Çıktı'],['#173b5e','#478ca7','#b5d5df','#d99b42']):
-        vals = cb[key].to_numpy()
-        axes[0].barh(cb.label, vals, left=left, label=label, color=color)
-        left = [a+b for a,b in zip(left, vals)]
-    axes[0].set_title(f"Maliyeti Opus taşıyor: API-karşılığı maliyetin {pct_tr(c['opus_share'])}'i (toplam {usd(c['total_usd']).replace('$','USD ')}; fatura değil)")
-    axes[0].set_xlabel('Dolar (resmî liste fiyatı, 2026-12-16 erişim)'); axes[0].legend(ncol=4,fontsize=8)
-    wx = pd.to_datetime([w['week'] for w in c['weekly']])
-    axes[1].plot(wx,[w['cost'] for w in c['weekly']],marker='o',color='#173b5e',label='Haftalık API-karşılığı maliyet ($)')
-    axes[1].axvline(pd.Timestamp(s['cutoff']),color='#b44433',linestyle='--',label='Kural tarihi')
-    axes[1].set(title=f"Kural sonrası gün başına maliyet {usd(Cb['cost_per_day']).replace('$','USD ')} → {usd(Ca['cost_per_day']).replace('$','USD ')}; gözlemsel, nedensel değil",ylabel='Dolar / hafta',xlabel='Hafta başlangıcı (UTC; uç haftalar kısmi)'); axes[1].legend()
-    shown = sorted([x for x in ad['cells'] if not x['insufficient']],key=lambda x:(x['task'],x['model']))
-    for i,x in enumerate(shown):
-        axes[2].errorbar(100*x['rate'],i,xerr=[[100*(x['rate']-x['lower'])],[100*(x['upper']-x['rate'])]],fmt='o',color='#245580',capsize=3)
-    axes[2].set_yticks(range(len(shown)),[f"{x['task']} / {x['model']} (n={x['n']})" for x in shown])
-    axes[2].axvline(100*s['threshold'],color='#b44433',ls='--')
-    axes[2].set(title=f"Erişim hataları hariç başarı: {gate_adj} hücre %{tr(100*s['threshold'],'.0f')} alt sınır kapısını geçiyor; en yakın denetim/sonnet",xlabel='Başarı (%) ve Wilson %95 aralığı (n≥5 hücreler)',xlim=(0,105))
-    fig.tight_layout(pad=2); fig.savefig(OUT/'kanit.png',dpi=160,bbox_inches='tight'); plt.close(fig)
-    # Shift figure.
-    fig, axs = plt.subplots(1,2,figsize=(13,4.6))
-    labs = ['Kural öncesi\n(%s gün)' % Sb['days'], 'Kural sonrası\n(%s gün)' % Sa['days']]
-    bottoms = [0,0]
-    for p,color in zip(['claude','codex','gemini'],['#245580','#d99b42','#8a6bb0']):
-        v = [100*Sb['shares'][p], 100*Sa['shares'][p]]
-        axs[0].bar(labs, v, bottom=bottoms, label=f"{p} ({Sb['counts'][p]} → {Sa['counts'][p]} kayıt)", color=color)
-        bottoms = [a+b for a,b in zip(bottoms,v)]
-    axs[0].set(ylabel='Defterdeki alt ajan işi payı (%)',title=f"Alt ajan işleri Claude dışına kaydı: {pct_tr(non_b)} → {pct_tr(non_a)}"); axs[0].legend(fontsize=8)
-    sm = ['claude-opus-5-5','claude-sonnet-5-5','claude-haiku-5-5']
-    w0 = [100*Cb['sub_model_counts'].get(m,0)/Cb['sub_n'] for m in sm]; w1 = [100*Ca['sub_model_counts'].get(m,0)/Ca['sub_n'] for m in sm]
-    xs = range(3)
-    axs[1].bar([x-.2 for x in xs],w0,.4,label='Kural öncesi',color='#9fb8cf'); axs[1].bar([x+.2 for x in xs],w1,.4,label='Kural sonrası',color='#245580')
-    axs[1].set_xticks(list(xs),['Opus','Sonnet','Haiku']); axs[1].set(ylabel='Alt ajan koşularında pay (%)',title=f"Alt ajan Opus payı {pct_tr(Cb['sub_opus_run_share'])} → {pct_tr(Ca['sub_opus_run_share'])}"); axs[1].legend()
-    fig.tight_layout(); fig.savefig(OUT/'kayma.png',dpi=160,bbox_inches='tight'); plt.close(fig)
+    # Turkish report charts (mimari.png, kanit.png, kayma.png): gorsel.py, shared portfolio style.
+    from gorsel import turkce
+    turkce(s, OUT)
     quality_table = mdtable([{'İş':x['task'],'Model':x['model'],'n':x['n'],'Başarı':pct_tr(x['rate']),'Wilson %95':f"{pct_tr(x['lower'])}–{pct_tr(x['upper'])}",'Karar':'yetersiz örnek' if x['insufficient'] else ('geçti' if x['qualifies'] else 'eşik altında')} for x in ad['cells']],['İş','Model','n','Başarı','Wilson %95','Karar'])
     strict_table = mdtable([{'İş':x['task'],'Model':x['model'],'n':x['n'],'Başarı':pct_tr(x['rate']),'Wilson %95':f"{pct_tr(x['lower'])}–{pct_tr(x['upper'])}"} for x in cells if not x['insufficient']],['İş','Model','n','Başarı','Wilson %95'])
     def pilot_row(r):

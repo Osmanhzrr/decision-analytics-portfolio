@@ -79,17 +79,14 @@ numbers = dict(splits={s:metrics(d) for s,d in ds.items()}, pooled=metrics(all_d
                checklist_items=5, independent_model_reviews_completed=0)
 (OUT/'sayilar.json').write_text(json.dumps(numbers,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 all_data.groupby(['normalized','headline','category','split']).size().rename('rows').reset_index().to_csv(OUT/'baslik-frekanslari.csv',index=False,encoding='utf-8')
-freqs = all_data.groupby(['category','headline','split']).size().unstack(fill_value=0)
-ax = freqs[['train','validation','test']].plot.barh(stacked=True,figsize=(13,8),color=['#416788','#f0b44d','#b85b56'])
-ax.set_yticklabels([f'{h} ({c})' for c,h in freqs.index],fontsize=9)
-ax.set_title(f'Benchmark olarak kullanmayın: {len(all_data):,} satır yalnız {all_data.normalized.nunique()} farklı başlık'.replace(',','.'),fontsize=14,pad=15)
-ax.set_xlabel('Satır sayısı — renkler aynı başlığın bölümler arası tekrarını gösterir')
-ax.set_ylabel('Başlık ve kategori'); ax.legend(title='Bölüm',loc='upper left',bbox_to_anchor=(1.01,1)); ax.grid(axis='x',alpha=.2)
-plt.tight_layout(); plt.savefig(OUT/'tekrar.png',dpi=160); plt.close()
+# Turkish report chart (tekrar.png): gorsel.py, shared portfolio style.
+from gorsel import turkce
+turkce(numbers, OUT)
 
 def write(name,text):
     # Preserve protected deliverables during offline regeneration.
-    if name == Path('README.md') or name.parts[0] == 'veri':
+    # README, cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
+    if name == Path('README.md') or name.parts[0] == 'veri' or name.name in ('cv-satiri.md', 'vaka-calismasi.md'):
         return
     (ROOT/name).write_text(text.strip()+'\n',encoding='utf-8')
 

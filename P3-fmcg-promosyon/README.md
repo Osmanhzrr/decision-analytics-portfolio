@@ -5,15 +5,14 @@
 **[Open the one-page dashboard](cikti/dashboard.html)** · [Turkish dashboard](cikti/pano.html) · reproducible with `python analiz/run.py`
 
 
-For each of 7 grocery and household categories I asked one question: does relative price pressure fall in the same months every year? In 4 of them (cereals, dairy and eggs, oils and fats, household cleaning) it does. I picked the windows from eight years and checked them on the ninth, and they held in at least 7 of 9 held-out years. In 2 categories no calendar is reliable, and the useful advice there is not to lock one in.
-
-## Why it matters
-Category and revenue-growth teams have to decide when to run a promotion and when a price step will be absorbed. A calendar that fails in an unseen year is worse than none, so the result is tested before it is recommended. This is an outside-in view from public Turkish price indices (Eurostat HICP), not company data.
+A category manager in Turkey plans the year around two questions: when does a promotion pay off, and when will a price step be absorbed? With inflation moving the whole shelf every month, it is hard to tell a real seasonal pattern from the general price level. I took 7 grocery and household categories and asked whether relative price pressure falls in the same months every year. In 4 of them (cereals, dairy and eggs, oils and fats, household cleaning) it does: I picked the windows from eight years, checked them on the ninth, and they held in at least 7 of 9 held-out years. In 2 categories no calendar is reliable, and the honest advice there is not to lock one in.
 
 ## What I found
-- In 4 of 7 FMCG categories (cereals, dairy and eggs, oils and fats, household cleaning) relative price pressure concentrates in the same months year after year; e.g. for dairy and eggs, evaluate promotions in Aug, Nov and price steps in Mar, Apr (held up in 7 and 8 of 9 held-out years); 2 categories have no reliable calendar.
+- Example, dairy and eggs: evaluate promotions in Aug, Nov and price steps in Mar, Apr (held up in 7 and 8 of 9 held-out years).
 - Confidence: 4 high, 1 medium, 2 low. The dashboard lists the promotion window, the price-step window and the confidence for every category: [cikti/pano.html](cikti/pano.html).
-- What it is not: a sales result. There are no sales, volume or margin data here; the next step is a store-level pilot in the high-confidence categories.
+
+## What it gives a category team
+A calendar to test where it has held up, and a clear warning where it has not, so promotion money and price moves are not tied to a pattern that disappears the next year. It is an outside-in view from public Turkish price indices (Eurostat HICP), not a sales result: there are no sales, volume or margin data here, and the next step is a store-level pilot in the high-confidence categories.
 
 ## What the checks caught
 - **Codex:** raw monthly means mistake Turkey's shifting inflation level for seasonality. Removing each category-year's average fixed it.

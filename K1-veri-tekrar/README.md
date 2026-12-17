@@ -5,15 +5,15 @@
 **[Open the one-page dashboard](cikti/dashboard.html)** · [Turkish dashboard](cikti/pano.html) · reproducible with `python analiz/run.py`
 
 
-A Turkish news-headline dataset looks like a ready-made test for text classifiers: 1500 rows, five populated categories, a card stating that there are no duplicates. I counted. Across all splits the dataset has 15 distinct normalized headlines, and all 225 test rows repeat a headline the model has already seen in training. I would not use it as an independent benchmark. It remains useful as a smoke test for a pipeline.
-
-## Why it matters
-Whoever signs off a benchmark is buying evidence that a model works on text it has never seen. Here a lookup table that memorises the training headlines gets 225/225 test predictions right without learning anything, so a high score would measure memory and look like skill. This is a public-data audit; it makes no claim about any company's internal use.
+Imagine a team lead about to pick a text classifier, or an AI agent, by its score on a public Turkish news-headline dataset. It looks ready to use: 1500 rows, five populated categories, a card stating that there are no duplicates. Before anyone built on it, I counted what was actually inside. Across all splits there are 15 distinct normalized headlines, and all 225 test rows repeat a headline the model has already seen in training. I would not use it as an independent benchmark; it is still fine as a smoke test for a pipeline.
 
 ## What I found
 - Training alone holds 1035 repeated headlines among 1050 rows, which contradicts the card's "no duplicates" line.
 - A standard full-row duplicate check finds only 89 repeats, because identical headlines carry different dates: 338 distinct dates over 15 headlines.
-- The same checks suggest a short list for any public dataset before it is trusted: [reusable checklist](cikti/kabul-kontrol-listesi.md).
+- A lookup table that memorises the training headlines gets 225/225 test predictions right without learning anything, so a high score here measures memory, not skill.
+
+## What it gives the team
+A clear "no" before weeks go into tuning against a test that rewards memorising, plus a short [acceptance checklist](cikti/kabul-kontrol-listesi.md) the same team can run on the next public dataset before trusting it. This is a public-data audit; it makes no claim about any company's internal use.
 
 ## What the checks caught
 A first pass that only looked at whole-row duplicates would have understated the problem by a wide margin. The independent Sonnet review caught it, re-read the live dataset card and confirmed the card's claims against the files.

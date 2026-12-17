@@ -43,6 +43,9 @@ SCENARIOS = {
 
 
 def write(path, content):
+    # README, cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
+    if path.name in ('README.md', 'cv-satiri.md', 'vaka-calismasi.md'):
+        return
     path.write_text(content.rstrip() + '\n', encoding='utf-8')
 
 
@@ -262,42 +265,9 @@ def table(s):
 
 
 def plots(s):
-    plt.rcParams.update({'font.family': 'DejaVu Sans', 'axes.spines.top': False,
-                          'axes.spines.right': False, 'font.size': 11})
-    top = s['top3']
-    names = [r['airport'] for r in top]
-    fig, ax = plt.subplots(figsize=(10, 5.4))
-    y = np.arange(len(top))
-    ax.barh(y - .17, [r['int_growth_pct'] for r in top], height=.30, label='Dış hat', color='#126d82')
-    ax.barh(y + .17, [r['dom_growth_pct'] for r in top], height=.30, label='İç hat', color='#e49e42')
-    for i, r in enumerate(top):
-        ax.text(r['int_growth_pct'] + .25, i - .17, f"%{p(r['int_growth_pct'])}", va='center')
-        ax.text(r['dom_growth_pct'] + .25, i + .17, f"%{p(r['dom_growth_pct'])}", va='center')
-    ax.set_yticks(y, names)
-    ax.invert_yaxis()
-    ax.set_xlim(0, max(r['int_growth_pct'] for r in top) * 1.25)
-    ax.set_xlabel('Yolcu büyümesi (%) · Ocak–Kasım, önceki yılın aynı dönemi')
-    ax.set_title('Ankara, Gaziantep ve Diyarbakır: dış hat fizibilitesine öncelik verin', loc='left', weight='bold', pad=20)
-    ax.legend(loc='lower right')
-    fig.text(.02, .02, 'Kaynak: DHMİ YOLCU · gelen–giden hareketleri; benzersiz kişi veya aktarmalı talep değildir.', fontsize=9)
-    fig.tight_layout(rect=(0, .05, 1, 1))
-    fig.savefig(OUT / 'buyume.png', dpi=170)
-    plt.close(fig)
-    fig, ax = plt.subplots(figsize=(10, 5.4))
-    monthly = pd.DataFrame(s['monthly'])
-    for name in names:
-        vals = monthly[monthly.airport == name].sort_values('month').int26.to_numpy()
-        ax.plot(range(1, 12), vals / vals.sum() * 100, marker='o', label=name)
-    ax.axhline(100 / s['file_count'], color='#888888', ls='--', lw=1, label='Dönem içinde eşit yayılım')
-    ax.set_xticks(range(1, 12), ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas'])
-    ax.set_ylabel('Dönem dış hat yolcusunun aylık payı (%)')
-    ax.set_xlabel('2026 · birikimli dosyaların farkından türetilen aylar')
-    ax.set_title('Gaziantep daha dengeli: en yoğun üç ayın payı %' + p(top[1]['top3_share_pct']), loc='left', weight='bold', pad=20)
-    ax.legend(ncol=2, fontsize=9)
-    fig.text(.02, .02, 'Aralık yoktur; geçmiş ay revizyonları farklara yansır. Bu grafik takvim yılı sezon uzunluğu değildir.', fontsize=9)
-    fig.tight_layout(rect=(0, .05, 1, 1))
-    fig.savefig(OUT / 'sezon.png', dpi=170)
-    plt.close(fig)
+    # Turkish report charts (buyume.png, sezon.png) are drawn in gorsel.py with the shared portfolio style.
+    from gorsel import turkce
+    turkce(s, OUT)
 
 
 def render(s):
