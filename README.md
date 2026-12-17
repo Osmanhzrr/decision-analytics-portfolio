@@ -52,42 +52,38 @@ I am a third-year Statistics student at Yıldız Technical University, and I lik
 Every project here was produced by **MentatOS**, the multi-agent AI system I built and run. I own the question and the final call; a team of models from three providers does the heavy lifting; and nothing reaches a decision note without passing several independent checks.
 
 ```mermaid
-flowchart LR
-    Q(["🧭 <b>Question & success criteria</b><br/>me"]):::human
-    subgraph OS["⚙️ MentatOS · multi-agent system"]
+flowchart TB
+    Q(["🧭 Question & success criteria · me"]):::human
+    O["🧠 Orchestrator · Claude Opus<br/>plans, writes briefs, routes each job"]:::orch
+    subgraph W["⚡ Worker agents, in parallel"]
         direction LR
-        O["🧠 <b>Orchestrator</b><br/>Claude Opus<br/><i>plans · writes briefs · routes each job</i>"]:::orch
-        subgraph W["Worker agents, run in parallel"]
-            direction TB
-            C["🛠️ <b>Build</b><br/>OpenAI Codex<br/><i>data pipeline · analysis code</i>"]:::work
-            R["🔎 <b>Research & scans</b><br/>Codex · Claude Haiku<br/><i>web sources · bulk reading</i>"]:::work
-            G["🎨 <b>Visuals</b><br/>GPT image · Gemini"]:::work
-        end
-        subgraph V["Verification gates"]
-            direction TB
-            V1["📜 Trace check<br/><i>sources opened / blocked,<br/>every acceptance criterion</i>"]:::gate
-            V2["🧮 SQL ⇄ pandas<br/><i>key numbers computed twice</i>"]:::gate
-            V3["🔁 One-command rebuild<br/><i>python analiz/run.py</i>"]:::gate
-            V4["👥 Cross-model review<br/>Claude Sonnet"]:::gate
-        end
-        L[("📊 <b>Run ledger</b><br/>every agent run logged:<br/>tokens · time · outcome")]:::loop
-        K["📏 <b>Weekly evals</b><br/>success rates with Wilson CIs<br/>→ routing rules updated"]:::loop
+        C["🛠️ Build<br/>OpenAI Codex"]:::work
+        R["🔎 Research & scans<br/>Codex · Claude Haiku"]:::work
+        G["🎨 Visuals<br/>GPT image · Gemini"]:::work
     end
-    D(["✅ <b>Decision note</b><br/>recommendation + number<br/>my call"]):::human
+    subgraph V["🛡️ Verification gates"]
+        direction LR
+        V1["📜 Trace check"]:::gate
+        V2["🧮 SQL ⇄ pandas"]:::gate
+        V3["🔁 One-command rebuild"]:::gate
+        V4["👥 Cross-model review<br/>Claude Sonnet"]:::gate
+        V1 --> V2 --> V3 --> V4
+    end
+    D(["✅ Decision note · my call"]):::human
+    L[("📊 Run ledger<br/>every agent run logged")]:::loop
+    K["📏 Weekly evals<br/>Wilson CIs → routing rules"]:::loop
 
     Q --> O --> W --> V --> D
-    O -. "brief + acceptance criteria" .-> V
-    W -. logged .-> L --> K -. "better routing" .-> O
-    D -. "my corrections become rules" .-> O
+    W -.-> L -.-> K -.->|better routing| O
+    D -.->|corrections become rules| O
 
-    classDef human fill:#1F2328,color:#ffffff,stroke:#1F2328,stroke-width:2px
-    classDef orch fill:#6A4CE2,color:#ffffff,stroke:#4B32B0,stroke-width:2px
+    classDef human fill:#DCE7FB,color:#0B2A5B,stroke:#1E6FD9,stroke-width:2px
+    classDef orch fill:#E6DFFB,color:#2B1A6E,stroke:#6A4CE2,stroke-width:2px
     classDef work fill:#E8F1FD,color:#123A70,stroke:#1E6FD9
     classDef gate fill:#E7F6EE,color:#0F5132,stroke:#1F9D55
-    classDef loop fill:#FDF0E8,color:#7A2E0B,stroke:#E0622A
-    style OS fill:#FAFBFC,stroke:#C5CCD6,stroke-width:1px
-    style W fill:#F5F9FF,stroke:#9BBDEB
-    style V fill:#F3FBF6,stroke:#8FD0AC
+    classDef loop fill:#FDEBDF,color:#7A2E0B,stroke:#E0622A
+    style W fill:#F5F9FF,stroke:#1E6FD9,color:#123A70
+    style V fill:#F3FBF6,stroke:#1F9D55,color:#0F5132
 ```
 
 **What this adds to a team:**
