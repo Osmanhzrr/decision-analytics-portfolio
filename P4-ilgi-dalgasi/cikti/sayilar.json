@@ -231,5 +231,27 @@
   "period_days": 1080,
   "search_queries": 13,
   "source_http_requests": 9,
-  "api_failed": 1
+  "api_failed": 1,
+  "sql_kontrol": {
+    "recommend_days": {
+      "sql": 7.0,
+      "pandas": 7.0,
+      "esit": true
+    },
+    "median_event_t70": {
+      "sql": 6.5,
+      "pandas": 6.5,
+      "esit": true
+    },
+    "median_half_life": {
+      "sql": 2.0,
+      "pandas": 2.0,
+      "esit": true
+    },
+    "median_share7": {
+      "sql": 75.0494771417249,
+      "pandas": 75.04947714172488,
+      "esit": true
+    }
+  }
 }

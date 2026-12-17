@@ -1,43 +1,44 @@
-# Find 16.8× more label errors with the same review budget
+# Where should a 200-review budget go? To the model's doubtful predictions: 16.8× more label errors found
 
-Route 200 reviews to the lowest-confidence predictions: 49 errors found versus 2.9 at random, a 16.8× yield.
+![Route 200 reviews to the lowest-confidence predictions: 49 errors found versus 2.9 at random](cikti/hero.png)
+
+**[Open the one-page dashboard](cikti/dashboard.html)** · [Turkish dashboard](cikti/pano.html) · reproducible with `python analiz/run.py`
+
+
+A sentiment model labels 5,038 held-out Turkish reviews and gets 98.5% right, but nobody can reread them all to find the rest. I asked where a fixed budget of 200 human reviews finds the most mistakes. Sending the 200 least confident predictions finds 49 wrong labels; picking 200 at random finds 2.9 on average.
 
 ## Why it matters
-A customer-experience / NLP product owner has limited human-review capacity.
-This is an outside view using public data; no company adoption or savings are claimed.
+Review capacity is the scarce thing, so the useful question is where it pays off. This rule needs no new model: rank predictions by distance from the decision threshold and review from the top. Across 1,000 random draws the central 95% range was [0, 7] errors, and 200 reviews catch 66% of all errors in the test set. This is an outside view on public data; I claim no company adoption or savings.
 
-## Answer
-Pilot uncertainty sampling (the human-in-the-loop half of active learning; no retraining here): rank predictions by distance from the decision threshold.
-The fixed-model bootstrap yield-ratio interval is [14.07, 19.48].
-See [decision note](cikti/decision-note.md), [offline dashboard](cikti/pano.html) and [budget curve](cikti/denetim-verimi.png).
+## What I found
+- **Yield:** 49 errors against 2.9, a 16.8× ratio. For the fixed model the bootstrap interval is [14.07, 19.48].
+- **Why so high:** only 1.5% of test rows are wrong, so random review is slow by nature; the ratio comes from a small denominator and the share of errors caught is the better number.
+- **Not leakage:** a near-duplicate scan found 1.4% of test rows nearly identical to training rows; removing them leaves accuracy at 98.5% and the yield at 16.7×.
 
-## How this was built
-The candidate's intended role is AI orchestrator / human-in-the-loop decision owner; final acceptance by the decision owner is pending.
-Claude Opus is the orchestrator named in the brief: task framing and context engineering.
-OpenAI Codex implemented the data pipeline, agentic coding and reproducible evaluation.
-Claude Sonnet ran an independent cross-model verification (QA gate), see cikti/denetim.md.
-The audit trail records source hashes, filtering, predictions and repeated allocations.
+## What the checks caught
+- The full UCI archive held text with no sentiment labels, so I switched to the approved alternative instead of inventing a target.
+- Some cells held several comma-separated labels. Taking the first would have redefined the task, so those rows were excluded and said so.
+- Conflicting duplicate labels and exact-text overlap were checked before splitting; the independent Sonnet review added the near-duplicate scan.
 
-## What we caught
-The full UCI archive contains text without sentiment labels; the approved alternative was used.
-Multi-label cells cannot be treated as a single sentiment: they were excluded explicitly.
-Conflicting duplicate labels and exact-text leakage were checked before splitting; Sonnet added a near-duplicate scan (1.4% of test rows near-identical, yield stays 16.7×).
-The 16.8× is large because only 1.5% of test rows are wrong: 200 reviews catch 66% of all errors.
-Details: [audit](cikti/denetim.md).
+## How this was built with AI
+I framed the decision and own the conclusion. The work ran as a layered, auditable workflow rather than one prompt:
 
-## Data & method
-We Bears / Hugging Face, publisher-declared Apache-2.0; [provenance](veri/KAYNAK.md).
-Full file: 40597 rows; cleaned binary subset: 20150; held-out test: 5038.
-TF-IDF + logistic regression; accuracy 98.5%; stratified split.
-Random allocations and test-pool bootstrap each use 1000 repetitions.
-All numerical claims are generated from [sayilar.json](cikti/sayilar.json).
+| # | Layer | What it did in this project |
+| --- | --- | --- |
+| 1 | **Decision frame** (me) | A fixed budget of 200 human reviews; success means more label errors found than random. |
+| 2 | **Orchestration** (Claude Opus) | Briefed uncertainty routing against repeated random allocation and routed the build and the audit to different models. |
+| 3 | **Pipeline build** (OpenAI Codex) | Built the TF-IDF and logistic-regression pipeline and the allocation experiment, with a trace report per run. |
+| 4 | **Reproducible run** | `python analiz/run.py` regenerates every number, chart and table from `veri/`. |
+| 5 | **SQL ⇄ pandas cross-check** | 5 exported numbers (errors found, random mean, yield, share caught, total errors) computed twice, in DuckDB SQL and in pandas: all equal. |
+| 6 | **Independent review** (Claude Sonnet) | Added the near-duplicate scan: 1.4% of test rows nearly repeat training rows; the 16.8× yield barely moves (16.7×) without them. |
 
-## Limits
-Mixed domains, unknown dates, unverified labels, template/style effects not ruled out (near-duplicate scan run) and uncalibrated probabilities.
-Complaint themes are dictionary-based proxies. Human adjudication and reviewer-time measurement remain open.
-No model retraining or active-learning improvement was evaluated.
+The Sonnet review covered the analysis; the SQL and dashboard layer was added afterwards and is verified by the cross-check above, not by a second model. The trail is in [cikti/denetim.md](cikti/denetim.md).
+
+**Tools:** Python · pandas · DuckDB SQL · matplotlib · Claude (Code, multi-agent orchestration) · OpenAI Codex · cross-model review.
+
+## Data, method and limits
+We Bears / Hugging Face, publisher-declared Apache-2.0 ([provenance](veri/KAYNAK.md)). Full file 40,597 rows; cleaned binary subset 20,150; test 5,038. TF-IDF with logistic regression, stratified split, 1,000 random allocations and bootstrap draws.
+Mixed domains, unknown dates, unverified labels and uncalibrated probabilities. Complaint themes are dictionary proxies. No retraining or reviewer-time measurement was done, so the next step is blind label adjudication on domain data.
 
 ## How to run
-Install the packages in `requirements.txt` in your own Python environment.
-Run `python analiz/run.py`; all analytical outputs regenerate offline from `veri/`.
-Package versions and source SHA-256 are recorded in `cikti/sayilar.json`.
+Install `requirements.txt`, then `python analiz/run.py` (offline from `veri/`). Numbers live in [sayilar.json](cikti/sayilar.json); open the [dashboard](cikti/pano.html).

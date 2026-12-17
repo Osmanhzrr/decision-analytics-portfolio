@@ -228,5 +228,27 @@
   "catchall_category_flag": {
     "indic_is": "I_BOPG",
     "TR": 0.39
+  },
+  "sql_kontrol": {
+    "combined_top2_people": {
+      "sql": 8596201.365899999,
+      "pandas": 8596201.365899999,
+      "esit": true
+    },
+    "age_45_54_people": {
+      "sql": 4582040.2019,
+      "pandas": 4582040.2019,
+      "esit": true
+    },
+    "age_55_64_people": {
+      "sql": 4014161.164,
+      "pandas": 4014161.164,
+      "esit": true
+    },
+    "clothing_gap_pp": {
+      "sql": 12.52,
+      "pandas": 12.52,
+      "esit": true
+    }
   }
 }

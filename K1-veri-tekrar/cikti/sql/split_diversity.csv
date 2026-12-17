@@ -1,0 +1,4 @@
+split,rows,distinct_headlines,excess_repetitions
+test,225,15,210
+train,1050,15,1035
+validation,225,15,210

@@ -2,7 +2,7 @@
 Which sub-agent work should move off Opus to a cheaper model (Sonnet, Codex)?
 
 ## Short answer
-After I introduced a cost-aware routing rule, 30.4% of sub-agent work moved off Claude (from 0.0%) and Opus's share of sub-agent cost fell from 25.5% to 16.1%, measured on 1,428 logged agent runs. This is observational, not causal: main sessions per day also fell and pre-rule Codex work may be unlogged. Opus carries 79.4% of API-equivalent cost (main 52.9%, sub-agents 26.5%); pilot moving sub-agent work off Opus: audit on Sonnet 19/20 (access errors excluded; Wilson lower bound 76.4%), web research on Codex sol 10/11; do not move synthesis (Sonnet 9/18). This is a pilot recommendation from observational data; tasks were not randomly assigned (selection bias), so it is not a causal model comparison.
+After I introduced a cost-aware routing rule, 30.4% of sub-agent work moved off Claude (from 0.0%) and Opus's share of sub-agent runs fell from 25.5% to 16.1%, measured on 1,428 logged agent runs. This is observational, not causal: main sessions per day also fell and pre-rule Codex work may be unlogged. Opus carries 79.4% of API-equivalent cost (main 52.9%, sub-agents 26.5%); pilot moving sub-agent work off Opus: audit on Sonnet 19/20 (access errors excluded; Wilson lower bound 76.4%), web research on Codex sol 10/11; do not move synthesis (Sonnet 9/18). This is a pilot recommendation from observational data; tasks were not randomly assigned (selection bias), so it is not a causal model comparison.
 
 ## Evidence
 - Where the cost is: The ~89% claim in SISTEM.md did not hold: at list prices all Opus is 79.4% (-9.6 points); main-session Opus alone is 52.9%. Raw token share misleads: cache reads are 96.4% of tokens but only 45.5% of cost. See `kanit.png`.

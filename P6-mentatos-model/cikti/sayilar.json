@@ -1819,5 +1819,77 @@
       "success": 1
     }
   },
-  "independent_review_note": "Claude Sonnet 5.5 re-ran run.py (sayilar.json byte-identical), recomputed price-weighted cost independently, and compared note numbers. See denetim.md."
+  "independent_review_note": "Claude Sonnet 5.5 re-ran run.py (sayilar.json byte-identical), recomputed price-weighted cost independently, and compared note numbers. See denetim.md.",
+  "sql_kontrol": {
+    "opus_cost_share": {
+      "sql": 0.7941006708969857,
+      "pandas": 0.7941006708969855,
+      "esit": true
+    },
+    "non_claude_share_after": {
+      "sql": 0.3037037037037037,
+      "pandas": 0.3037037037037037,
+      "esit": true
+    },
+    "non_claude_share_before": {
+      "sql": 0.0,
+      "pandas": 0.0,
+      "esit": true
+    },
+    "denetim_sonnet_success": {
+      "sql": 19.0,
+      "pandas": 19,
+      "esit": true
+    },
+    "denetim_sonnet_n": {
+      "sql": 20.0,
+      "pandas": 20,
+      "esit": true
+    },
+    "denetim_sonnet_rate": {
+      "sql": 0.95,
+      "pandas": 0.95,
+      "esit": true
+    },
+    "web-arastirma_sol_success": {
+      "sql": 10.0,
+      "pandas": 10,
+      "esit": true
+    },
+    "web-arastirma_sol_n": {
+      "sql": 11.0,
+      "pandas": 11,
+      "esit": true
+    },
+    "web-arastirma_sol_rate": {
+      "sql": 0.9090909090909091,
+      "pandas": 0.9090909090909091,
+      "esit": true
+    },
+    "sentez_sonnet_success": {
+      "sql": 9.0,
+      "pandas": 9,
+      "esit": true
+    },
+    "sentez_sonnet_n": {
+      "sql": 18.0,
+      "pandas": 18,
+      "esit": true
+    },
+    "sentez_sonnet_rate": {
+      "sql": 0.5,
+      "pandas": 0.5,
+      "esit": true
+    },
+    "sub_opus_share_before": {
+      "sql": 0.25538020086083213,
+      "pandas": 0.25538020086083213,
+      "esit": true
+    },
+    "sub_opus_share_after": {
+      "sql": 0.16065573770491803,
+      "pandas": 0.16065573770491803,
+      "esit": true
+    }
+  }
 }

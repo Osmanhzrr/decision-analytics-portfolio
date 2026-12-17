@@ -1,0 +1,260 @@
+{
+  "numbers": {
+    "quality": [
+      {
+        "file": "en-Artificial_intelligence.json",
+        "rows": 1080,
+        "columns": 7,
+        "start": "2024-01-01",
+        "end": "2026-12-15",
+        "missing": 0,
+        "duplicates": 0,
+        "eligible": true
+      },
+      {
+        "file": "en-ChatGPT.json",
+        "rows": 1080,
+        "columns": 7,
+        "start": "2024-01-01",
+        "end": "2026-12-15",
+        "missing": 0,
+        "duplicates": 0,
+        "eligible": true
+      },
+      {
+        "file": "en-Claude_(language_model).json",
+        "rows": 1058,
+        "columns": 7,
+        "start": "2024-01-23",
+        "end": "2026-12-15",
+        "missing": 22,
+        "duplicates": 0,
+        "eligible": true
+      },
+      {
+        "file": "en-Gemini_(chatbot).json",
+        "rows": 1042,
+        "columns": 7,
+        "start": "2024-02-08",
+        "end": "2026-12-15",
+        "missing": 38,
+        "duplicates": 0,
+        "eligible": true
+      },
+      {
+        "file": "en-OpenAI.json",
+        "rows": 1080,
+        "columns": 7,
+        "start": "2024-01-01",
+        "end": "2026-12-15",
+        "missing": 0,
+        "duplicates": 0,
+        "eligible": true
+      },
+      {
+        "file": "tr-Büyük_dil_modeli.json",
+        "rows": 574,
+        "columns": 7,
+        "start": "2025-05-20",
+        "end": "2026-12-15",
+        "missing": 506,
+        "duplicates": 0,
+        "eligible": false
+      },
+      {
+        "file": "tr-ChatGPT.json",
+        "rows": 1080,
+        "columns": 7,
+        "start": "2024-01-01",
+        "end": "2026-12-15",
+        "missing": 0,
+        "duplicates": 0,
+        "eligible": true
+      },
+      {
+        "file": "tr-OpenAI.json",
+        "rows": 1080,
+        "columns": 7,
+        "start": "2024-01-01",
+        "end": "2026-12-15",
+        "missing": 0,
+        "duplicates": 0,
+        "eligible": true
+      },
+      {
+        "file": "tr-Yapay_zekâ.json",
+        "rows": 1080,
+        "columns": 7,
+        "start": "2024-01-01",
+        "end": "2026-12-15",
+        "missing": 0,
+        "duplicates": 0,
+        "eligible": true
+      }
+    ],
+    "pages": 8,
+    "rows": 8580,
+    "start": "2024-01-01",
+    "end": "2026-12-15",
+    "spikes": 22,
+    "summary": {
+      "half_life": {
+        "median": 2.0,
+        "p25": 1.0,
+        "p75": 2.75,
+        "min": 1.0,
+        "max": 15.0
+      },
+      "t70": {
+        "median": 6.5,
+        "p25": 3.25,
+        "p75": 15.25,
+        "min": 1.0,
+        "max": 22.0
+      },
+      "share3": {
+        "median": 51.04307796296611,
+        "p25": 34.312912915537055,
+        "p75": 74.83134347457298,
+        "min": 11.35693215339233,
+        "max": 97.14964370546319
+      },
+      "share7": {
+        "median": 75.04947714172488,
+        "p25": 48.3959647827632,
+        "p75": 95.08011777712528,
+        "min": 18.592746833246572,
+        "max": 100.0
+      }
+    },
+    "by_language": {
+      "en": {
+        "n": 12,
+        "half_life": {
+          "median": 2.0,
+          "p25": 1.0,
+          "p75": 2.25,
+          "min": 1.0,
+          "max": 3.0
+        },
+        "t70": {
+          "median": 6.5,
+          "p25": 3.75,
+          "p75": 10.75,
+          "min": 1.0,
+          "max": 21.0
+        },
+        "share3": {
+          "median": 51.04307796296611,
+          "p25": 33.832710853383524,
+          "p75": 71.04266103459113,
+          "min": 16.326697509229405,
+          "max": 94.66399226129509
+        },
+        "share7": {
+          "median": 78.37137550800864,
+          "p25": 55.33138087408167,
+          "p75": 91.59171327710519,
+          "min": 29.701154259544836,
+          "max": 100.0
+        }
+      },
+      "tr": {
+        "n": 10,
+        "half_life": {
+          "median": 2.0,
+          "p25": 1.0,
+          "p75": 2.75,
+          "min": 1.0,
+          "max": 15.0
+        },
+        "t70": {
+          "median": 9.5,
+          "p25": 3.5,
+          "p75": 15.25,
+          "min": 1.0,
+          "max": 22.0
+        },
+        "share3": {
+          "median": 52.89404765248622,
+          "p25": 36.19653964176932,
+          "p75": 78.7896160477189,
+          "min": 11.35693215339233,
+          "max": 97.14964370546319
+        },
+        "share7": {
+          "median": 68.38673483361379,
+          "p25": 45.597875652432776,
+          "p75": 94.47924233286183,
+          "min": 18.592746833246572,
+          "max": 100.0
+        }
+      }
+    },
+    "parameters": {
+      "baseline_days": 28,
+      "threshold": 3,
+      "minimum_views": 100,
+      "window_days": 28,
+      "separation_days": 28
+    },
+    "http_requests": 10,
+    "matched_spikes": 10,
+    "distinct_events": 8,
+    "event_aligned_n": 8,
+    "event_t70": {
+      "count": 8.0,
+      "mean": 10.0,
+      "std": 8.035634920242991,
+      "min": 3.0,
+      "25%": 3.75,
+      "50%": 6.5,
+      "75%": 15.25,
+      "max": 24.0
+    },
+    "recommend_days": 7,
+    "matched_by_language": {
+      "en": {
+        "n": 5,
+        "median_event_t70": 7.0,
+        "min": 3,
+        "max": 24
+      },
+      "tr": {
+        "n": 3,
+        "median_event_t70": 6.0,
+        "min": 3,
+        "max": 14
+      }
+    },
+    "raw_rows": 9154,
+    "raw_columns": 7,
+    "period_days": 1080,
+    "search_queries": 13,
+    "source_http_requests": 9,
+    "api_failed": 1
+  },
+  "protected": {
+    "README.md": "7c4ef5dba981c4e6b72b55c53c036383f8978f8f62d792412a7c057ac6736ffd",
+    "veri\\download-log.json": "c6e8ac9905f066e7c9997234d937157ed6bc8d2e4e495084b07dd507ed98e364",
+    "veri\\en-Artificial_intelligence.json": "b7a67524de48276450199170985359d106cfbe19dac818b4aed66611fb148a8e",
+    "veri\\en-ChatGPT.json": "14d590a22aa2e8f16e37cc3ffc3f32c9e8a88be1908b41e3c447968f6f590967",
+    "veri\\en-Claude_(language_model).json": "4fd90a04936658ca5c8fa0de969b56aeb21c186dcc8d8b3617348b191adc5283",
+    "veri\\en-Gemini_(chatbot).json": "a818d1581eb6f404f06446c2966ac21068fac7a1606652cff7eedddd59131ae3",
+    "veri\\en-OpenAI.json": "e7de24393b51881a682776c42f95217f7567611f44e10c1c01730246fef79fc2",
+    "veri\\events.json": "cdb2bb7166639f4d082527d4c458e845397b502081bcf090b60ad383ef5a2597",
+    "veri\\KAYNAK.md": "ce2cf25d2c027dbf9d4deea5fb9d7aece573c120d360550939fe4f822bdc22d8",
+    "veri\\source-0.html": "f91e4637fade6588d0fda9dd46369b6b105ea252ecd2990b8d087e2169c859ce",
+    "veri\\source-1.html": "0663347aeb2036b61b4c24748240d12f19d393977b3c165d010463a6b263e095",
+    "veri\\source-2.html": "ada70e40751b4362e03cd2928dc14ebb1b7073330c4d9f51fc5fab8b771f98d7",
+    "veri\\source-5.html": "7a5fac2de16330bff8951b5fc2713b06d90ae2c2992d15993fd1658f2de5ecb2",
+    "veri\\source-6.html": "f269a0a3b7972cd06b67eba77fd4c192cd6259160c048f46cb29692fd2fccc20",
+    "veri\\source-7.html": "f776f46075648029141992f2d9d0c36d068e86b4554e9bc33da24095ade93dfb",
+    "veri\\source-8.html": "c957e1e52245a13029277ffd73c952d4ab7b1a8ef2016949d4ba84af302fa7b6",
+    "veri\\source-log.json": "285d93ae95158d5089e694edfcd01a8c49d81727673f411ba3c47e53c492622f",
+    "veri\\tr-Büyük_dil_modeli.json": "be7a12cd7a08e2c919241345c9c42ebe41d352e971ec666a372f18407d3028ca",
+    "veri\\tr-ChatGPT.json": "344d1877cac8c392d3c223c9e759622a0985110681b5dfe19da4d7df7f6eda92",
+    "veri\\tr-OpenAI.json": "d8091a96cce48a7e1ddcdfe1c623938811be1490d948f21d1152408a140db2ca",
+    "veri\\tr-Yapay_zekâ.json": "8124d1cb6981bd052b1deee72ebd189fa254fa10e3466566b862a24839ee5ce8"
+  }
+}

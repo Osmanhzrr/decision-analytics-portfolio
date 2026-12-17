@@ -1,10 +1,10 @@
 {
   "status": "passed",
   "word_counts": {
-    "TR": 297,
+    "TR": 296,
     "EN": 293
   },
-  "readme_lines": 32,
+  "readme_lines": 28,
   "checks": [
     "Wilson boundary and symmetry",
     "token reconciliation",

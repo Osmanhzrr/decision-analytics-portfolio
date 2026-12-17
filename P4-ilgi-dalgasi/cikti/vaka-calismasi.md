@@ -1,4 +1,4 @@
-Olay günü üretime başla; ilk 7 gün içinde yayınla: tarihi belirgin eşlemelerde ek ilginin %70 eşiğine ulaşma süresinin medyanı 6.5 gün.
+Olay günü üretime başla; ilk 7 gün içinde yayınla: tarihi belirgin eşlemelerde ek ilginin %70 eşiğine ulaşma süresinin medyanı 6,5 gün.
 
 Bir içerik ekibinin sorunu yalnız ne yazacağını seçmek değil, sınırlı üretim kapasitesini ilginin yoğunlaştığı zamana yetiştirmek. Bu projede soruyu içerik takviminde kullanılabilecek bir son tarihe çevirdik. Şirket içi performans verisi kullandığımızı söylemedik; Wikipedia üzerinden açık veriyle dışarıdan bakış geliştirdik. Beklenen fayda aynı içeriğin daha fazla ilgi varken yayımlanmasıdır. Bunun gerçekleştiğini henüz ölçmedik.
 

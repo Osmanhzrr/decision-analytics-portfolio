@@ -45,7 +45,7 @@ long['yoy_pct'] = [yoy.loc[t,c] for t,c in zip(long.time,long.coicop18)]
 long['mom_gap_pp'] = [mom.loc[t,c]-mom.loc[t,'TOTAL'] for t,c in zip(long.time,long.coicop18)]
 long['yoy_gap_pp'] = [yoy.loc[t,c]-yoy.loc[t,'TOTAL'] for t,c in zip(long.time,long.coicop18)]
 long.to_csv(OUT/'aylik-gostergeler.csv', index=False, encoding='utf-8-sig')
-df.to_csv(ROOT/'veri/hicp-secili.csv',index=False,encoding='utf-8-sig')
+# Selected source CSV is immutable; analysis outputs go to cikti/.
 # Incomplete endpoints excluded; same complete change-years (2017-2025) in every category.
 # Relative price pressure = category m/m change minus headline HICP m/m change (removes the common
 # macro/inflation-regime and common calendar effects); then each category-year mean is removed too.
@@ -103,13 +103,15 @@ stats = dict(categories=len(names),series=wide.shape[1],rows=len(df),columns=len
     raw_mean_mom_pct={c:{str(mm):float(v) for mm,v in raw_effects[c].items()} for c in names},
     latest_general_mom=float(mom.TOTAL.iloc[-1]), latest_general_yoy=float(yoy.TOTAL.iloc[-1]),
     results=results)
+from ek_katman import sql_layer, presentation
+stats['sql_kontrol'] = sql_layer(ROOT, OUT, df, stats)
 (OUT/'sayilar.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
 plt.rcParams['font.family']='DejaVu Sans'
 fig,ax=plt.subplots(figsize=(13,5))
 im=ax.imshow(effects.T,aspect='auto',cmap='RdBu_r',vmin=-3,vmax=3)
 ax.set_xticks(range(12),months,rotation=35,ha='right'); ax.set_yticks(range(len(names)),names.values())
 for i,c in enumerate(names):
-    for j in range(12): ax.text(j,i,f'{effects.loc[j+1,c]:.1f}',ha='center',va='center',fontsize=8)
+    for j in range(12): ax.text(j,i,f'{effects.loc[j+1,c]:.1f}'.replace('.',','),ha='center',va='center',fontsize=8)
 ax.set_title('Göreli fiyat baskısı: kırmızı aylar promosyon, mavi aylar fiyat adımı adayı')
 ax.set_xlabel('Takvim ayı · 2017–2025 ortalaması (kategori − genel HICP, yıl ortalaması çıkarılmış)')
 fig.colorbar(im,ax=ax,label='Göreli aylık baskı (yüzde puan)')
@@ -246,46 +248,37 @@ Result: in {n_high} of seven categories the windows held in at least seven of ni
 
 Figure: `ay-etkisi.png`.
 ''')
-readme=f'''# {n_high} of {stats['categories']} FMCG categories have a repeatable price-pressure calendar; {n_low} do not
+readme=f'''# When to promote and when to raise prices? In {n_high} of {stats['categories']} Turkish FMCG categories the calendar repeats; in {n_low} it does not
 
-{hook_en}
+For each of {stats['categories']} grocery and household categories I asked one question: does relative price pressure fall in the same months every year? In {n_high} of them ({hi_names_en}) it does. I picked the windows from eight years and checked them on the ninth, and they held in at least 7 of 9 held-out years. In {n_low} categories no calendar is reliable, and the useful advice there is not to lock one in.
 
 ## Why it matters
-Category and revenue-growth teams must decide when to promote and when to take price steps.
-A calendar that fails in a held-out year is worse than none, so we tested before recommending.
-This is an outside-in view from public Turkish price indices, not company data.
+Category and revenue-growth teams have to decide when to run a promotion and when a price step will be absorbed. A calendar that fails in an unseen year is worse than none, so the result is tested before it is recommended. This is an outside-in view from public Turkish price indices (Eurostat HICP), not company data.
 
-## Answer
-One row per category: promotion window (high relative price pressure), price-step window (low pressure), confidence.
-See the [decision note](cikti/decision-note.md) and the [offline dashboard](cikti/pano.html).
+## What I found
+- {hook_en}
+- Confidence: {n_high} high, {n_mid} medium, {n_low} low. The dashboard lists the promotion window, the price-step window and the confidence for every category: [cikti/pano.html](cikti/pano.html).
+- What it is not: a sales result. There are no sales, volume or margin data here; the next step is a store-level pilot in the high-confidence categories.
 
-## How this was built
-The human decision owner framed the question and chose the model split (human-in-the-loop).
-Orchestrator (Claude Opus) wrote the brief (context engineering) and reviewed agent output.
-Implementer (OpenAI Codex) built the data pipeline and analysis (agentic coding).
-Independent second model (Claude Sonnet) re-ran it as a QA gate (cross-model verification).
-Each run leaves an audit trail: sources, checks, SHA256 of raw data (data provenance), one-command rebuild (reproducible pipeline).
+## What the checks caught
+- **Codex:** raw monthly means mistake Turkey's shifting inflation level for seasonality. Removing each category-year's average fixed it.
+- **Sonnet:** general price rises still leaked into the categories, and a strict 3-year holdout qualified 0 categories, which told a decision-maker nothing. Switching to relative pressure (category minus headline HICP) and leave-one-year-out testing turned "no recommendation" into a full category calendar.
 
-## What we caught
-Codex: raw monthly means mistake Turkey's changing inflation level for seasonality; fixed by demeaning each category-year.
-Sonnet: general price adjustments still leaked into categories, and a 3-year holdout gave 0 qualifying categories; fixed with relative pressure (category minus headline HICP) and leave-one-year-out tests.
+## How it was made
+I framed the question and chose the model split. Claude Opus wrote the briefs, OpenAI Codex built the pipeline and analysis, and Claude Sonnet re-ran it independently (multi-agent workflow, cross-model verification). Every run keeps its sources, checks and a hash of the raw data, and one command rebuilds everything ([audit](cikti/denetim.md)).
 
-## Data & method
-Eurostat HICP, Turkey, monthly, {stats['start']}–{stats['end']}, {stats['rows']} observations, 7 categories plus headline.
-Seasonal decomposition: relative price pressure, demeaned per category-year, month effects averaged over 2017–2025.
-Confidence from leave-one-year-out consistency: High at least 7/9 in both windows, Medium 6/9, Low below.
-Provenance in [veri/KAYNAK.md](veri/KAYNAK.md); numbers in [cikti/sayilar.json](cikti/sayilar.json); [audit](cikti/denetim.md).
-
-## Limits
-No sales, volume or margin data; indices are not consumer behaviour.
-Windows are test candidates, not causal effects. Thresholds are business rules, not significance tests.
+## Data, method and limits
+Eurostat HICP, Turkey, monthly, {stats['start']}–{stats['end']}, {stats['rows']} observations, {stats['categories']} categories plus the headline index. Relative price pressure, demeaned per category-year, month effects averaged over 2017–2025. Confidence: high is at least 7 of 9 held-out years in both windows, medium 6 of 9, low below that.
+Indices are not consumer behaviour, windows are candidates to test rather than causal effects, and the thresholds are business rules, not significance tests. See [provenance](veri/KAYNAK.md) and [numbers](cikti/sayilar.json).
 
 ## How to run
-`pip install pandas numpy matplotlib`, then `python analiz/run.py` (offline; rebuilds all files in `cikti/`).
+`pip install pandas numpy matplotlib`, then `python analiz/run.py` (offline; rebuilds everything in `cikti/`).
 '''
-(ROOT/'README.md').write_text(readme,encoding='utf-8')
+# README is maintained separately.
 imgs=''.join('<img alt="'+f+'" src="data:image/png;base64,'+base64.b64encode((OUT/f).read_bytes()).decode()+'">' for f in ['ay-etkisi.png','tutarlilik.png'])
 tbl=pd.DataFrame([{'Kategori':r['category'],'Promosyon penceresi':mstr(r['promo_months']),'Fiyat adımı penceresi':mstr(r['price_months']),'Yıl dışı tutarlılık (promo / fiyat)':f"{r['loo_high_years']}/9 · {r['loo_low_years']}/9",'Güven':r['confidence']} for r in results]).to_html(index=False)
 write('pano.html','<!doctype html><html lang="tr"><meta charset="utf-8"><title>FMCG karar panosu</title><style>body{font:16px system-ui;max-width:1150px;margin:40px auto;padding:20px;color:#173042}img{width:100%}td,th{padding:12px;border-bottom:1px solid #ccc}h1{font-size:26px}</style><h1>'+html.escape(hook)+'</h1><p>Açık veriyle dışarıdan bakış. Satış/hacim verisi yok; endeks tüketici davranışı değildir. Promosyon penceresi yüksek göreli baskı, fiyat adımı penceresi düşük göreli baskı aylarıdır.</p>'+tbl+imgs+'<p>'+html.escape(limits)+'</p></html>')
 print(json.dumps({k:stats[k] for k in ['categories','rows','start','end','high_conf_categories','mid_conf_categories','low_conf_categories','missing_selected']},ensure_ascii=False))
 print(table())
+
+presentation(ROOT, OUT)

@@ -5,7 +5,7 @@ Gerçek: Ham dolu gözlem sayıları {'shopping': 785, 'population': 409, 'categ
 
 Yakalanan şüpheli nokta (Codex): ölçü birimi. PC_IND dosya etiketine göre 'tüm bireylerin yüzdesi'; nüfusla çarpmaya uygun, I_BLT12 ile birlikte seçildi. 'Tabloda internet kullanıcısı paydası da var' iddiası dosyada doğrulanmadı (yalnız PC_IND çekildi). Y25_54 gibi iç içe yaş grupları toplamı şişirebilirdi; yalnız birbirini dışlayan yaşlar sıralandı. Kategori tablosunda toplam fiziksel ürünler ve hizmetler bulunuyor; bunlar ürün kategorisi sıralamasından çıkarıldı. Kategori penceresi üç ay, yaş penceresi on iki ay: birlikte çarpılmadı.
 
-Öneri: 45–54 ve 55–64 yaşlarını kazanım pilotunda önceliklendirin: AB düzeyine erişim karşılığı toplam 8.60 milyon kişilik teorik açık var.
+Öneri: 45–54 ve 55–64 yaşlarını kazanım pilotunda önceliklendirin: AB düzeyine erişim karşılığı toplam 8,60 milyon kişilik teorik açık var.
 Çıkarım: açık, kontrollü pilot için öncelik sinyali verir; dönüşüm olasılığını göstermez.
 Varsayım: AB oranı Türkiye için karşılaştırma çıpasıdır; ulaşılabilir hedef olduğu kanıtlanmadı. Negatif açık fırsatta sıfıra kırpılır, fark tablosunda korunur. Kapanma hızı doğrusal tahmin değil uç yıllar eğimidir.
 
@@ -18,3 +18,11 @@ Varsayım: AB oranı Türkiye için karşılaştırma çıpasıdır; ulaşılabi
 Tekrar üretim: python analiz/run.py; ham dosyaların SHA256 değerleri KAYNAK.md içindedir. Tüm sayısal çıktıların kaydı sayilar.json; iki PNG, üç CSV ve metinler aynı çalıştırmada üretilir.
 
 Çalıştırma izi: kategori yeterlilik assertion kontrolü iki kez başarısız oldu; son kategori yılı seçimiyle giderildi. JSON-stat boyutları category.index sayısal sırasına göre açılır; sözlük ekleme sırası kullanılmaz. Ayrıntılı kategori yılı 2024; yaş sıralaması 2025.
+
+## SQL çapraz kontrolü
+DuckDB yerel JSON-stat girdilerini okur; yaş nüfuslarını SQL içinde toplar. CTE ve pencere fonksiyonlarıyla üç iş sorgusu; sonuçlar cikti/sql altında. Mutlak tolerans 1e-9.
+- combined_top2_people: SQL 8596201.3658999987 / pandas 8596201.3658999987; eşit=True
+- age_45_54_people: SQL 4582040.2018999998 / pandas 4582040.2018999998; eşit=True
+- age_55_64_people: SQL 4014161.1639999999 / pandas 4014161.1639999999; eşit=True
+- clothing_gap_pp: SQL 12.5200000000 / pandas 12.5200000000; eşit=True
+Gerçek: dört kontrol geçti; yöntem ve önceki sonuç sayıları değişmedi. README ve veri/ yazma hedefleri korunur.

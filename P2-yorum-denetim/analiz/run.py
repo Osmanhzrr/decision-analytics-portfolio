@@ -11,6 +11,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, confusion_matrix
+from ek_katman import sql_audit, presentation
+
+def trn(x, spec='.1f'):
+    r = format(x, spec)
+    if spec == ',':
+        return r.replace(',', '.')
+    return r.replace('.', ',')
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'cikti'
@@ -157,6 +164,7 @@ pd.DataFrame(curve).to_csv(OUT/'butce-egrisi.csv',index=False,encoding='utf-8')
 pd.DataFrame({'source_row':d.iloc[test].source_row.to_numpy(),'true_label':y,'predicted_label':pred,'p_positive':p,'uncertainty_rank':np.argsort(order)+1,'error':errors}).to_csv(OUT/'test-tahminleri.csv',index=False,encoding='utf-8')
 pd.DataFrame({'repeat':np.arange(1,REPEATS+1),**{f'random_{b}':v for b,v in draws.items()},'bootstrap_ratio':boot,'bootstrap_difference':boot_diff}).to_csv(OUT/'tekrarlar.csv',index=False,encoding='utf-8')
 pd.DataFrame({'source_row':d.source_row,'split':np.where(d.index.isin(train),'train','test'),'normalized_sha256':d.key.map(lambda x:hashlib.sha256(x.encode()).hexdigest())}).to_csv(OUT/'bolumler.csv',index=False,encoding='utf-8')
+sql_audit(ROOT, stats)
 
 plt.rcParams.update({'font.family':'DejaVu Sans','figure.dpi':150})
 fig,ax=plt.subplots(figsize=(8,4.5))
@@ -164,28 +172,28 @@ bs=[r['budget'] for r in curve]
 ax.plot(bs,[r['uncertainty_error_share']*100 for r in curve],'-o',label='En düşük güven')
 ax.plot(bs,[r['random_error_share']*100 for r in curve],'-o',label='Rastgele ortalama')
 ax.fill_between(bs,[r['random_interval95'][0]/errors.sum()*100 for r in curve],[r['random_interval95'][1]/errors.sum()*100 for r in curve],alpha=.18,label='Rastgele %95 tekrarlama aralığı')
-ax.set(title=f"200 denetimde düşük güven seçimi {main['ratio_to_random_mean']:.1f} kat hata yakalıyor",xlabel='İnsan denetimi bütçesi (yorum)',ylabel='Test hatalarının yakalanan payı (%)')
+ax.set(title=f"200 denetimde düşük güven seçimi {trn(main['ratio_to_random_mean'],'.1f')} kat hata yakalıyor",xlabel='İnsan denetimi bütçesi (yorum)',ylabel='Test hatalarının yakalanan payı (%)')
 ax.legend(); ax.grid(alpha=.2); fig.tight_layout(); fig.savefig(OUT/'denetim-verimi.png'); plt.close(fig)
 fig,ax=plt.subplots(figsize=(6,4))
 matrix=np.array(stats['model']['confusion_matrix'])
 ax.imshow(matrix,cmap='Blues')
 for (i,j),value in np.ndenumerate(matrix): ax.text(j,i,str(value),ha='center',va='center',color='white' if value>matrix.max()/2 else 'black')
-ax.set(xticks=[0,1],yticks=[0,1],xticklabels=['Olumsuz','Olumlu'],yticklabels=['Olumsuz','Olumlu'],xlabel='Model etiketi',ylabel='Veri seti etiketi',title=f"Doğruluk %{stats['model']['accuracy']*100:.1f}; kalan hata denetime yönlendiriliyor")
+ax.set(xticks=[0,1],yticks=[0,1],xticklabels=['Olumsuz','Olumlu'],yticklabels=['Olumsuz','Olumlu'],xlabel='Model etiketi',ylabel='Veri seti etiketi',title=f"Doğruluk %{trn(stats['model']['accuracy']*100,'.1f')}; kalan hata denetime yönlendiriliyor")
 fig.tight_layout();fig.savefig(OUT/'karisiklik-matrisi.png');plt.close(fig)
 
 def reports(s):
     a=s['main']; m=s['model']; c=s['cleaning']; ci=s['bootstrap']['ratio_interval95']
-    hook=f"200 denetimi en düşük güvenli yorumlara yönlendirin: {a['uncertainty_errors']} hata, rastgele seçimde ortalama {a['random_mean']:.1f}; {a['ratio_to_random_mean']:.2f} kat verim."
+    hook=f"200 denetimi en düşük güvenli yorumlara yönlendirin: {a['uncertainty_errors']} hata, rastgele seçimde ortalama {trn(a['random_mean'],'.1f')}; {trn(a['ratio_to_random_mean'],'.2f')} kat verim."
     en=f"Route 200 reviews to the lowest-confidence predictions: {a['uncertainty_errors']} errors found versus {a['random_mean']:.1f} at random, a {a['ratio_to_random_mean']:.1f}× yield."
     limits='Tek veri seti ve sabit model; ürün/hizmet alanları karışık, yorum dönemi bilinmiyor. Etiketler bağımsız insan doğrusu değildir. Çoklu/nötr etiketler dışlandı; sonuç bu kolaylaşmış ikili alt kümeye aittir. Yakın kopya taraması yapıldı (denetim.md), şablon/dil tarzı etkisi yine de dışlanamaz. Olasılıklar kalibre edilmedi; güven yalnız sıralama puanıdır. İnsanların her etiketi doğru düzelttiği varsayıldı; süre, parasal etki ve canlı sistem başarısı ölçülmedi.'
     enlimits='One mixed-domain dataset, one fixed model, unknown review dates. Dataset labels are not independently verified human truth. Multi-label and neutral rows are excluded. A near-duplicate scan was run, but template or style effects cannot be ruled out. Probabilities are uncalibrated ranking scores. Perfect human correction is assumed; review time, financial impact and live performance were not measured.'
     table='| Bütçe | Düşük güven: hata | Rastgele ortalama [%95 tekrar aralığı] | Hata yakalama payı: düşük güven / rastgele |\n|---|---:|---:|---:|\n'
     for r in s['curves']:
-        table+=f"| {r['budget']} | {r['uncertainty_errors']} | {r['random_mean']:.1f} [{r['random_interval95'][0]:.0f}, {r['random_interval95'][1]:.0f}] | %{r['uncertainty_error_share']*100:.1f} / %{r['random_error_share']*100:.1f} |\n"
+        table+=f"| {r['budget']} | {r['uncertainty_errors']} | {trn(r['random_mean'],'.1f')} [{trn(r['random_interval95'][0],'.0f')}, {trn(r['random_interval95'][1],'.0f')}] | %{trn(r['uncertainty_error_share']*100,'.1f')} / %{trn(r['random_error_share']*100,'.1f')} |\n"
     theme_md=''
     for t in s['themes']:
-        theme_md+=f"\n### {t['name']}\nOlumsuz eğitim yorumlarında {t['training_count']}; tüm temiz olumsuz alt kümede {t['all_negative_count']} eşleşme (%{t['all_negative_share']*100:.1f}).\n"
-        theme_md+='Katsayı desteği: '+(', '.join(f"{q['term']} ({q['coefficient']:.2f})" for q in t['coefficient_evidence']) or 'İlk negatif katsayılarda doğrudan eşleşme yok; sözlük temelli keşifsel grup.')+'\n'
+        theme_md+=f"\n### {t['name']}\nOlumsuz eğitim yorumlarında {t['training_count']}; tüm temiz olumsuz alt kümede {t['all_negative_count']} eşleşme (%{trn(t['all_negative_share']*100,'.1f')}).\n"
+        theme_md+='Katsayı desteği: '+(', '.join(f"{q['term']} ({trn(q['coefficient'],'.2f')})" for q in t['coefficient_evidence']) or 'İlk negatif katsayılarda doğrudan eşleşme yok; sözlük temelli keşifsel grup.')+'\n'
         for e in t['examples']: theme_md+=f"\n> {e['text']}\n\nKaynak: ham CSV satır {e['source_row']} (eğitim).\n"
     write('karar-notu.md',f'''{hook}
 
@@ -194,10 +202,10 @@ Müşteri deneyimi / NLP ürün sorumlusu sınırlı insan denetimini nereye ay�
 ## Kısa cevap
 {hook} Önce bu yönlendirmeyi pilotta deneyin.
 ## Kanıt
-- Tam dosya: {s['raw']['rows']} × {s['raw']['columns']}; temiz ikili alt küme: {c['retained_rows']}; test: {m['test_rows']}. Doğruluk %{m['accuracy']*100:.1f}; toplam {m['total_errors']} etiket uyuşmazlığı.
-- Rastgele {s['random_repetitions']} tekrarda yakalanan hata aralığı [{a['random_interval95'][0]:.0f}, {a['random_interval95'][1]:.0f}]; düşük güven {a['uncertainty_errors']}. Sabit model test-havuzu bootstrap oran aralığı [{ci[0]:.2f}, {ci[1]:.2f}]; bu yeniden eğitim güven aralığı değildir.
-- Neden {a['ratio_to_random_mean']:.1f} kat gibi yüksek? Tabandaki hata oranı düşük (%{s['base_error_rate']*100:.1f}): rastgele 200 yorumda ~{a['random_mean']:.1f} hata çıkar, düşük güven kuyruğu ise tüm hataların %{s['errors_caught_share_200']*100:.0f}'ini test havuzunun %{s['test_pool_review_share_200']*100:.1f}'ine bakarak yakalar. Oran küçük paydadan büyür; asıl kazanç yakalanan hata payıdır.
-- Sızıntı kontrolü: {s['leakage']['prefix_chars']} karakterlik önek eşleşmesi {s['leakage']['prefix_overlap_rows']} test satırı; TF-IDF kosinüs ≥{s['leakage']['cosine_threshold']:.2f} yakın kopya {s['leakage']['near_duplicate_test_rows']} satır (%{s['leakage']['near_duplicate_share']*100:.1f}); bunlar çıkarılınca doğruluk %{s['leakage']['clean_accuracy']*100:.1f}, verim {s['leakage']['clean_ratio_200']:.1f} kat.
+- Tam dosya: {s['raw']['rows']} × {s['raw']['columns']}; temiz ikili alt küme: {c['retained_rows']}; test: {m['test_rows']}. Doğruluk %{trn(m['accuracy']*100,'.1f')}; toplam {m['total_errors']} etiket uyuşmazlığı.
+- Rastgele {s['random_repetitions']} tekrarda yakalanan hata aralığı [{trn(a['random_interval95'][0],'.0f')}, {trn(a['random_interval95'][1],'.0f')}]; düşük güven {a['uncertainty_errors']}. Sabit model test-havuzu bootstrap oran aralığı [{trn(ci[0],'.2f')}, {trn(ci[1],'.2f')}]; bu yeniden eğitim güven aralığı değildir.
+- Neden {trn(a['ratio_to_random_mean'],'.1f')} kat gibi yüksek? Tabandaki hata oranı düşük (%{trn(s['base_error_rate']*100,'.1f')}): rastgele 200 yorumda ~{trn(a['random_mean'],'.1f')} hata çıkar, düşük güven kuyruğu ise tüm hataların %{trn(s['errors_caught_share_200']*100,'.0f')}'ini test havuzunun %{trn(s['test_pool_review_share_200']*100,'.1f')}'ine bakarak yakalar. Oran küçük paydadan büyür; asıl kazanç yakalanan hata payıdır.
+- Sızıntı kontrolü: {s['leakage']['prefix_chars']} karakterlik önek eşleşmesi {s['leakage']['prefix_overlap_rows']} test satırı; TF-IDF kosinüs ≥{trn(s['leakage']['cosine_threshold'],'.2f')} yakın kopya {s['leakage']['near_duplicate_test_rows']} satır (%{trn(s['leakage']['near_duplicate_share']*100,'.1f')}); bunlar çıkarılınca doğruluk %{trn(s['leakage']['clean_accuracy']*100,'.1f')}, verim {trn(s['leakage']['clean_ratio_200'],'.1f')} kat.
 - Bütçe eğrisi ve hata yakalama payı: `denetim-verimi.png`. Şikâyet sözlüklerinin en yaygın grupları: {', '.join(t['name'] for t in s['themes'])}; örnekler `sikayet-konulari.md`.
 ## Bu analiz neyi söylemez
 {limits} Şikâyet grupları keşifseldir, gerçek konu sıklığı sıralaması değildir.
@@ -234,16 +242,16 @@ Karar çerçevesi ve brief orkestratörden geldi; Codex tam veri indirme, kalite
 - Kesik örnek arşiv kullanılmadı: tam UCI ZIP CRC kontrolü geçti; `dataset.txt` metin ve ürün başlıkları içeriyor, duygu etiketi yok. Etiket uydurmak yerine brief'teki We Bears alternatifine geçildi.
 - We Bears `sentiment` alanı tek etiket değil: örneğin `olumsuz,olumlu`. İlk etiketi almak farklı marka duygularını yanlış birleştirirdi. Yalnız tam `olumlu` / `olumsuz` satırlar alındı; nötr/çoklu/boş toplam {c['excluded_non_binary_or_blank']} satır dışlandı.
 - Aynı normalleştirilmiş metindeki çelişkili etiketler: {c['conflicting_keys']} anahtar / {c['conflicting_rows']} satır; yinelenen satır {c['duplicate_rows_removed']}. Kontrol bölmeden önce yapıldı; eğitim-test tam metin kesişimi {c['train_test_exact_overlap']}. Bu koşuda çıkarılacak tam tekrar/çelişki bulunmadı.
-- Yakın kopya / şablon taraması (Sonnet denetiminde eklendi): tam metin kesişimi 0 olsa da test satırlarının {s['leakage']['prefix_overlap_rows']} tanesi {s['leakage']['prefix_chars']} karakterlik önekle eğitimle örtüşüyor; TF-IDF en yakın komşu kosinüsünün medyanı {s['leakage']['median_nn_cosine']:.2f}, %95'i {s['leakage']['p95_nn_cosine']:.2f}; ≥{s['leakage']['cosine_threshold']:.2f} olan {s['leakage']['near_duplicate_test_rows']} satır (%{s['leakage']['near_duplicate_share']*100:.1f}), ≥0,80 olan {s['leakage']['nn_cosine_ge_80_rows']} satır. ≥0,90'lar çıkarılınca {s['leakage']['clean_test_rows']} test satırında doğruluk %{s['leakage']['clean_accuracy']*100:.2f}, düşük güven {s['leakage']['clean_uncertainty_errors_200']} hata, rastgele beklenen {s['leakage']['clean_random_expected_200']:.1f}, verim {s['leakage']['clean_ratio_200']:.1f} kat: yüksek doğruluk yakın kopya sızıntısıyla açıklanmıyor.
+- Yakın kopya / şablon taraması (Sonnet denetiminde eklendi): tam metin kesişimi 0 olsa da test satırlarının {s['leakage']['prefix_overlap_rows']} tanesi {s['leakage']['prefix_chars']} karakterlik önekle eğitimle örtüşüyor; TF-IDF en yakın komşu kosinüsünün medyanı {trn(s['leakage']['median_nn_cosine'],'.2f')}, %95'i {trn(s['leakage']['p95_nn_cosine'],'.2f')}; ≥{trn(s['leakage']['cosine_threshold'],'.2f')} olan {s['leakage']['near_duplicate_test_rows']} satır (%{trn(s['leakage']['near_duplicate_share']*100,'.1f')}), ≥0,80 olan {s['leakage']['nn_cosine_ge_80_rows']} satır. ≥0,90'lar çıkarılınca {s['leakage']['clean_test_rows']} test satırında doğruluk %{trn(s['leakage']['clean_accuracy']*100,'.2f')}, düşük güven {s['leakage']['clean_uncertainty_errors_200']} hata, rastgele beklenen {trn(s['leakage']['clean_random_expected_200'],'.1f')}, verim {trn(s['leakage']['clean_ratio_200'],'.1f')} kat: yüksek doğruluk yakın kopya sızıntısıyla açıklanmıyor.
 - Bankacılık kapsamı şirket/metin örüntüsüyle dışlandı: {c['excluded_banking']} satır. Örüntü eksik veya fazla dışlama yapabilir.
 - Yüksek doğruluk veri kalitesi garantisi değildir: en negatif katsayılı ifadelerden bazıları `daha`, `bazı`, `sunmalısınız`. Şablon/dil tarzı sinyali veya veri oluşturma etkisi olabilir; kaynak bunu açıklamıyor. Bu bir çıkarımdır, sentetik veri kanıtı değildir. Dış veri doğrulaması olmadan başarı genellenmez.
 - Companion kural dosyası ilk göreli yoldan okunamadı (PowerShell dosya bulunamadı); mutlak yoldan okundu. İlk analiz sıfır-payda kontrolünde durdu; düzeltmede PowerShell tırnak hatası ve raporda eski alan adı KeyError verdi; sonra giderildi. Ayrıntı `calistirma-izi.md` içindedir.
 
 ## Sayım ve tanım kontrolleri
-Ham: {s['raw']['rows']} × {s['raw']['columns']}; eksikler: {json.dumps(s['raw']['missing'],ensure_ascii=False)}. Ham etiket dağılımının tamamı `sayilar.json/raw/labels`; temiz dağılım {json.dumps(c['labels'],ensure_ascii=False)}. Eğitim {m['train_rows']}, test {m['test_rows']}; TF-IDF yalnız eğitimde öğrenildi; kelime/ikili kelime, min_df, max_df ve özellik sınırı `run.py` içindedir. Model C={m['C']}; sabit tohum {s['seed']}. Doğruluk %{m['accuracy']*100:.2f}; çoğunluk tabanı %{m['majority_baseline_accuracy']*100:.2f}. Matris satırları gerçek, sütunları model, sıra olumsuz/olumlu: {m['confusion_matrix']}.
+Ham: {s['raw']['rows']} × {s['raw']['columns']}; eksikler: {json.dumps(s['raw']['missing'],ensure_ascii=False)}. Ham etiket dağılımının tamamı `sayilar.json/raw/labels`; temiz dağılım {json.dumps(c['labels'],ensure_ascii=False)}. Eğitim {m['train_rows']}, test {m['test_rows']}; TF-IDF yalnız eğitimde öğrenildi; kelime/ikili kelime, min_df, max_df ve özellik sınırı `run.py` içindedir. Model C={m['C']}; sabit tohum {s['seed']}. Doğruluk %{trn(m['accuracy']*100,'.2f')}; çoğunluk tabanı %{trn(m['majority_baseline_accuracy']*100,'.2f')}. Matris satırları gerçek, sütunları model, sıra olumsuz/olumlu: {m['confusion_matrix']}.
 
 ## Belirsizliğin doğru yorumu
-{s['random_repetitions']} rastgele seçim test havuzundan yerine koymadan yapılır. %95 tekrar aralığı bir denetim kuyruğundaki sonuç değişkenliğidir; beklenen değerin güven aralığı değildir. Ana oran {a['uncertainty_errors']} / {a['random_mean']:.3f}; sıfır hata yakalayan rastgele tekrar sayısı {a['random_zero_draws']}. Tek tekrar paydası sıfırken oran hesaplanmaz. Ayrıca {s['bootstrap_repetitions']} test-havuzu bootstrap tekrarı test satırlarını yerine koyarak örnekler, düşük güven kuyruğunu yeniden sıralar ve rastgele kuralın beklenen hata sayısını tam olarak hesaplar (bütçe × havuz hata oranı). Bootstrap oran aralığı [{ci[0]:.2f}, {ci[1]:.2f}], hata farkı aralığı {s['bootstrap']['difference_interval95']}; pozitif fark payı {s['bootstrap']['fraction_difference_positive']:.3f} (p-değeri değildir). Sabit model koşullu duyarlılıktır; bağımsız yeni veri garantisi değildir. Ana oran tekrarlı rastgele ortalamayı, bootstrap oranı tam rastgele beklentiyi payda alır; küçük Monte Carlo farkı olabilir.
+{s['random_repetitions']} rastgele seçim test havuzundan yerine koymadan yapılır. %95 tekrar aralığı bir denetim kuyruğundaki sonuç değişkenliğidir; beklenen değerin güven aralığı değildir. Ana oran {a['uncertainty_errors']} / {trn(a['random_mean'],'.3f')}; sıfır hata yakalayan rastgele tekrar sayısı {a['random_zero_draws']}. Tek tekrar paydası sıfırken oran hesaplanmaz. Ayrıca {s['bootstrap_repetitions']} test-havuzu bootstrap tekrarı test satırlarını yerine koyarak örnekler, düşük güven kuyruğunu yeniden sıralar ve rastgele kuralın beklenen hata sayısını tam olarak hesaplar (bütçe × havuz hata oranı). Bootstrap oran aralığı [{trn(ci[0],'.2f')}, {trn(ci[1],'.2f')}], hata farkı aralığı {s['bootstrap']['difference_interval95']}; pozitif fark payı {trn(s['bootstrap']['fraction_difference_positive'],'.3f')} (p-değeri değildir). Sabit model koşullu duyarlılıktır; bağımsız yeni veri garantisi değildir. Ana oran tekrarlı rastgele ortalamayı, bootstrap oranı tam rastgele beklentiyi payda alır; küçük Monte Carlo farkı olabilir.
 
 {table}
 
@@ -252,7 +260,7 @@ Ham: {s['raw']['rows']} × {s['raw']['columns']}; eksikler: {json.dumps(s['raw']
 
 ## Bağımsız ikinci model denetimi (Claude Sonnet)
 **Kontrol edilen:** `run.py` temiz çalıştı; notlardaki sayılar `sayilar.json` ile karşılaştırıldı (hepsi oradan üretiliyor, elle yazılmış sayı yok); sızıntı ve oranın yorumu.
-**Bulunan:** (1) Yalnız tam metin kesişimine bakılmıştı; yakın kopya/şablon sızıntısı sınanmamıştı (%98,5 doğruluk için şüpheli). (2) {a['ratio_to_random_mean']:.1f} katlık oranın nedeni notta yoktu: taban hata oranı yalnız %{s['base_error_rate']*100:.1f}, rastgele 200 yorumda ~{a['random_mean']:.1f} hata çıkıyor.
+**Bulunan:** (1) Yalnız tam metin kesişimine bakılmıştı; yakın kopya/şablon sızıntısı sınanmamıştı (%98,5 doğruluk için şüpheli). (2) {trn(a['ratio_to_random_mean'],'.1f')} katlık oranın nedeni notta yoktu: taban hata oranı yalnız %{trn(s['base_error_rate']*100,'.1f')}, rastgele 200 yorumda ~{trn(a['random_mean'],'.1f')} hata çıkıyor.
 **Düzeltilen:** `run.py`'ye önek ve TF-IDF kosinüs taraması eklendi (`sayilar.json/leakage`): yakın kopyalar çıkarılsa da doğruluk ve verim değişmiyor (yukarıdaki madde). Karar notuna, decision-note'a, README'ye ve vaka çalışmasına taban oranı ve sızıntı sonucu yazıldı. Sonuç ve öneri değişmedi.
 **Açık:** %98,5 doğruluğun asıl nedeni (veri kolay/şablon dili mi) bilinmiyor; dış veri doğrulaması yok. Etiketler doğrulanmış değil: "hata" model–etiket uyuşmazlığıdır, kanıtlı etiket hatası değildir.
 
@@ -261,13 +269,13 @@ Ham: {s['raw']['rows']} × {s['raw']['columns']}; eksikler: {json.dumps(s['raw']
 ''')
     write('cv-satiri.md',f'''{hook}
 
-**TR:** AI-agent destekli iş akışında {s['raw']['rows']} Türkçe yorumu denetleyip TF-IDF + lojistik regresyon ve {s['random_repetitions']} tekrarlı karşılaştırmayla, {a['budget']} incelemede rastgele seçime göre {a['ratio_to_random_mean']:.2f} kat hata yakalayan insan denetimi yönlendirmesi geliştirdim.
+**TR:** AI-agent destekli iş akışında {s['raw']['rows']} Türkçe yorumu denetleyip TF-IDF + lojistik regresyon ve {s['random_repetitions']} tekrarlı karşılaştırmayla, {a['budget']} incelemede rastgele seçime göre {trn(a['ratio_to_random_mean'],'.2f')} kat hata yakalayan insan denetimi yönlendirmesi geliştirdim.
 
 **EN:** Built an AI-agent-assisted review-routing pipeline on {s['raw']['rows']} Turkish reviews using TF-IDF, logistic regression and {s['random_repetitions']} repeated comparisons, finding {a['ratio_to_random_mean']:.2f}× as many label errors as random selection with {a['budget']} reviews.
 
 ## Mülakat konuşma noktaları
-- **STAR:** Durum: model hataları için kısıtlı insan bütçesi vardı. Görev: aynı bütçenin yönünü ölçmekti. Eylem: Codex hattında çoklu etiketlerin ilk etikete indirgenmesi riskini yakalayıp açık filtre uyguladık, tekrarları bölmeden temizledik. Sonuç: temiz testte {a['uncertainty_errors']} hata; rastgele ortalama {a['random_mean']:.1f}. Bu bir insan etiket doğrulaması değildir.
-- Tekrar aralığı ile sabit model bootstrap aralığının farklı sorulara yanıt verdiğini, oran için [{ci[0]:.2f}, {ci[1]:.2f}] koşullu aralığını anlatabilirim.
+- **STAR:** Durum: model hataları için kısıtlı insan bütçesi vardı. Görev: aynı bütçenin yönünü ölçmekti. Eylem: Codex hattında çoklu etiketlerin ilk etikete indirgenmesi riskini yakalayıp açık filtre uyguladık, tekrarları bölmeden temizledik. Sonuç: temiz testte {a['uncertainty_errors']} hata; rastgele ortalama {trn(a['random_mean'],'.1f')}. Bu bir insan etiket doğrulaması değildir.
+- Tekrar aralığı ile sabit model bootstrap aralığının farklı sorulara yanıt verdiğini, oran için [{trn(ci[0],'.2f')}, {trn(ci[1],'.2f')}] koşullu aralığını anlatabilirim.
 - Sonuç şirket içinde uygulanmadı; kör etiket doğrulaması ve yorum başına inceleme süresi pilotun açık adımlarıdır. Sonnet çapraz model QA kapısı tamamlandı: yakın kopya sızıntısı taraması ekletti, sonuç değişmedi.
 ''')
     tr=f'''{hook}
@@ -278,9 +286,9 @@ Orkestratör karar sorusunu ve kabul ölçütlerini brief olarak kurdu. Uygulay�
 
 Asıl denetim anı etiket alanındaydı: bazı hücreler farklı markalara ait duyguları virgülle birleştiriyordu. İlk parçayı almak kolaydı ama yanlış hedef tanımı üretirdi. Çoklu ve nötr kayıtları dışladım, tam tekrar ve etiket çelişkisi bulunmadığını doğruladım ve yalnız tek anlamlı ikili etiketleri tuttum. Temizlikten sonra {c['retained_rows']} yorum kaldı; aynı metnin eğitim ve teste düşmediğini doğruladım. Bu tercih kapsamı daraltıyor; raporda bunu görünür tuttum.
 
-TF-IDF ve lojistik regresyonu eğitim verisinde kurdum. Test etiketlerine bakmadan, olasılığı eşik değerine en yakın yorumları denetim kuyruğuna aldım. Aynı bütçeyi rastgele seçime {s['random_repetitions']} kez dağıttım. Test doğruluğu %{m['accuracy']*100:.1f} olmasına rağmen hatalar eşit dağılmıyordu: düşük güven kuyruğu {a['uncertainty_errors']} uyuşmazlık yakalarken rastgele ortalama {a['random_mean']:.1f} yakaladı. Sabit model bootstrap oran aralığı [{ci[0]:.2f}, {ci[1]:.2f}] oldu.
+TF-IDF ve lojistik regresyonu eğitim verisinde kurdum. Test etiketlerine bakmadan, olasılığı eşik değerine en yakın yorumları denetim kuyruğuna aldım. Aynı bütçeyi rastgele seçime {s['random_repetitions']} kez dağıttım. Test doğruluğu %{trn(m['accuracy']*100,'.1f')} olmasına rağmen hatalar eşit dağılmıyordu: düşük güven kuyruğu {a['uncertainty_errors']} uyuşmazlık yakalarken rastgele ortalama {trn(a['random_mean'],'.1f')} yakaladı. Sabit model bootstrap oran aralığı [{trn(ci[0],'.2f')}, {trn(ci[1],'.2f')}] oldu.
 
-Olumsuz yorumlarda keşifsel konu sözlüklerini sayıp en yaygın grupları özgün örneklerle ilişkilendirdim. Bu gruplar kesin müşteri önceliği değildir; ürün sahibinin inceleyeceği ilk araştırma listesi. Sonuç bir canlı sistem tasarrufu da değildir. İnsan doğrulaması, farklı alan verisi ve inceleme süresi ölçümü sonraki kapıdır. Bağımsız Sonnet denetimi yakın kopya sızıntısı sorusunu ekletti: test satırlarının %{s['leakage']['near_duplicate_share']*100:.1f}'i eğitimdeki bir yoruma ≥0,90 benziyordu; bunları çıkarınca doğruluk %{s['leakage']['clean_accuracy']*100:.1f}, verim {s['leakage']['clean_ratio_200']:.1f} kat kaldı. Böylece ajan çıktısını bir başarı iddiasına değil, sınırları ve kanıtı açık bir pilot önerisine çevirdim.
+Olumsuz yorumlarda keşifsel konu sözlüklerini sayıp en yaygın grupları özgün örneklerle ilişkilendirdim. Bu gruplar kesin müşteri önceliği değildir; ürün sahibinin inceleyeceği ilk araştırma listesi. Sonuç bir canlı sistem tasarrufu da değildir. İnsan doğrulaması, farklı alan verisi ve inceleme süresi ölçümü sonraki kapıdır. Bağımsız Sonnet denetimi yakın kopya sızıntısı sorusunu ekletti: test satırlarının %{trn(s['leakage']['near_duplicate_share']*100,'.1f')}'i eğitimdeki bir yoruma ≥0,90 benziyordu; bunları çıkarınca doğruluk %{trn(s['leakage']['clean_accuracy']*100,'.1f')}, verim {trn(s['leakage']['clean_ratio_200'],'.1f')} kat kaldı. Böylece ajan çıktısını bir başarı iddiasına değil, sınırları ve kanıtı açık bir pilot önerisine çevirdim.
 
 Grafik: `denetim-verimi.png`.
 '''
@@ -299,59 +307,43 @@ Exploratory complaint dictionaries produced candidate themes with original Turki
 Figure: `denetim-verimi.png`.
 '''
     write('vaka-calismasi.md',tr+'\n---\n\n'+eng)
-    readme=f'''# Find {a['ratio_to_random_mean']:.1f}× more label errors with the same review budget
+    readme=f'''# Where should a 200-review budget go? To the model's doubtful predictions: {a['ratio_to_random_mean']:.1f}× more label errors found
 
-{en}
+A sentiment model labels {m['test_rows']:,} held-out Turkish reviews and gets {m['accuracy']*100:.1f}% right, but nobody can reread them all to find the rest. I asked where a fixed budget of 200 human reviews finds the most mistakes. Sending the 200 least confident predictions finds {a['uncertainty_errors']} wrong labels; picking 200 at random finds {a['random_mean']:.1f} on average.
 
 ## Why it matters
-A customer-experience / NLP product owner has limited human-review capacity.
-This is an outside view using public data; no company adoption or savings are claimed.
+Review capacity is the scarce thing, so the useful question is where it pays off. This rule needs no new model: rank predictions by distance from the decision threshold and review from the top. Across {s['random_repetitions']:,} random draws the central 95% range was [{a['random_interval95'][0]:.0f}, {a['random_interval95'][1]:.0f}] errors, and 200 reviews catch {s['errors_caught_share_200']*100:.0f}% of all errors in the test set. This is an outside view on public data; I claim no company adoption or savings.
 
-## Answer
-Pilot uncertainty sampling (the human-in-the-loop half of active learning; no retraining here): rank predictions by distance from the decision threshold.
-The fixed-model bootstrap yield-ratio interval is [{ci[0]:.2f}, {ci[1]:.2f}].
-See [decision note](cikti/decision-note.md), [offline dashboard](cikti/pano.html) and [budget curve](cikti/denetim-verimi.png).
+## What I found
+- **Yield:** {a['uncertainty_errors']} errors against {a['random_mean']:.1f}, a {a['ratio_to_random_mean']:.1f}× ratio. For the fixed model the bootstrap interval is [{ci[0]:.2f}, {ci[1]:.2f}].
+- **Why so high:** only {s['base_error_rate']*100:.1f}% of test rows are wrong, so random review is slow by nature; the ratio comes from a small denominator and the share of errors caught is the better number.
+- **Not leakage:** a near-duplicate scan found {s['leakage']['near_duplicate_share']*100:.1f}% of test rows nearly identical to training rows; removing them leaves accuracy at {s['leakage']['clean_accuracy']*100:.1f}% and the yield at {s['leakage']['clean_ratio_200']:.1f}×.
 
-## How this was built
-The candidate's intended role is AI orchestrator / human-in-the-loop decision owner; final acceptance by the decision owner is pending.
-Claude Opus is the orchestrator named in the brief: task framing and context engineering.
-OpenAI Codex implemented the data pipeline, agentic coding and reproducible evaluation.
-Claude Sonnet ran an independent cross-model verification (QA gate), see cikti/denetim.md.
-The audit trail records source hashes, filtering, predictions and repeated allocations.
+## What the checks caught
+- The full UCI archive held text with no sentiment labels, so I switched to the approved alternative instead of inventing a target.
+- Some cells held several comma-separated labels. Taking the first would have redefined the task, so those rows were excluded and said so.
+- Conflicting duplicate labels and exact-text overlap were checked before splitting; the independent Sonnet review added the near-duplicate scan.
 
-## What we caught
-The full UCI archive contains text without sentiment labels; the approved alternative was used.
-Multi-label cells cannot be treated as a single sentiment: they were excluded explicitly.
-Conflicting duplicate labels and exact-text leakage were checked before splitting; Sonnet added a near-duplicate scan ({s['leakage']['near_duplicate_share']*100:.1f}% of test rows near-identical, yield stays {s['leakage']['clean_ratio_200']:.1f}×).
-The {a['ratio_to_random_mean']:.1f}× is large because only {s['base_error_rate']*100:.1f}% of test rows are wrong: 200 reviews catch {s['errors_caught_share_200']*100:.0f}% of all errors.
-Details: [audit](cikti/denetim.md).
+## How it was made
+I framed the question and own the conclusion. Claude Opus wrote the briefs, OpenAI Codex built the pipeline, and Claude Sonnet re-ran it as an independent check (multi-agent workflow, cross-model verification). The trail, with source hashes and repeated allocations, is in [cikti/denetim.md](cikti/denetim.md); the answer in one page is the [decision note](cikti/decision-note.md).
 
-## Data & method
-We Bears / Hugging Face, publisher-declared Apache-2.0; [provenance](veri/KAYNAK.md).
-Full file: {s['raw']['rows']} rows; cleaned binary subset: {c['retained_rows']}; held-out test: {m['test_rows']}.
-TF-IDF + logistic regression; accuracy {m['accuracy']*100:.1f}%; stratified split.
-Random allocations and test-pool bootstrap each use {s['random_repetitions']} repetitions.
-All numerical claims are generated from [sayilar.json](cikti/sayilar.json).
-
-## Limits
-Mixed domains, unknown dates, unverified labels, template/style effects not ruled out (near-duplicate scan run) and uncalibrated probabilities.
-Complaint themes are dictionary-based proxies. Human adjudication and reviewer-time measurement remain open.
-No model retraining or active-learning improvement was evaluated.
+## Data, method and limits
+We Bears / Hugging Face, publisher-declared Apache-2.0 ([provenance](veri/KAYNAK.md)). Full file {s['raw']['rows']:,} rows; cleaned binary subset {c['retained_rows']:,}; test {m['test_rows']:,}. TF-IDF with logistic regression, stratified split, {s['random_repetitions']:,} random allocations and bootstrap draws.
+Mixed domains, unknown dates, unverified labels and uncalibrated probabilities. Complaint themes are dictionary proxies. No retraining or reviewer-time measurement was done, so the next step is blind label adjudication on domain data.
 
 ## How to run
-Install the packages in `requirements.txt` in your own Python environment.
-Run `python analiz/run.py`; all analytical outputs regenerate offline from `veri/`.
-Package versions and source SHA-256 are recorded in `cikti/sayilar.json`.
+Install `requirements.txt`, then `python analiz/run.py` (offline from `veri/`). Numbers live in [sayilar.json](cikti/sayilar.json); open the [dashboard](cikti/pano.html).
 '''
-    (ROOT/'README.md').write_text(readme,encoding='utf-8')
+    # README is maintained separately; reproduction must preserve its bytes.
     pics=''.join(f'<img alt="{name}" src="data:image/png;base64,{base64.b64encode((OUT/name).read_bytes()).decode()}">' for name in ['denetim-verimi.png','karisiklik-matrisi.png'])
-    rows=''.join(f"<tr><td>{r['budget']}</td><td>{r['uncertainty_errors']}</td><td>{r['random_mean']:.1f}</td><td>{r['ratio_to_random_mean']:.2f}×</td></tr>" for r in s['curves'])
+    rows=''.join(f"<tr><td>{r['budget']}</td><td>{r['uncertainty_errors']}</td><td>{trn(r['random_mean'],'.1f')}</td><td>{trn(r['ratio_to_random_mean'],'.2f')}×</td></tr>" for r in s['curves'])
     th=''.join('<h3>'+html.escape(t['name'])+f"</h3><p>Olumsuz eğitim yorumlarında {t['training_count']} sözlük eşleşmesi.</p>"+''.join('<blockquote>'+html.escape(e['text'])+f"<footer>CSV satır {e['source_row']} · eğitim</footer></blockquote>" for e in t['examples']) for t in s['themes'])
-    write('pano.html',f'''<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>İnsan denetimi nereye?</title><style>body{{max-width:1000px;margin:40px auto;padding:0 20px;font:17px/1.6 system-ui;color:#18314b;background:#f5f8fc}}img{{max-width:100%;background:white;margin:15px 0}}table{{border-collapse:collapse;width:100%}}td,th{{padding:10px;text-align:left;border-bottom:1px solid #ccd}}blockquote{{background:white;padding:18px;border-left:4px solid #2878a5}}footer{{font-size:13px}}h1{{line-height:1.2}}</style><h1>{html.escape(hook)}</h1><p>Açık veriyle dışarıdan bakış · NLP ürün sorumlusu için pilot önerisi.</p><p>Doğruluk %{m['accuracy']*100:.1f} · Test {m['test_rows']} yorum · Bootstrap oran aralığı [{ci[0]:.2f}, {ci[1]:.2f}] (sabit model).</p>{pics}<table><tr><th>Bütçe</th><th>Düşük güven hatası</th><th>Rastgele hata ort.</th><th>Oran</th></tr>{rows}</table><h2>Keşifsel şikâyet grupları</h2><p>Sözlük sıklığı; gruplar örtüşür ve kesin konu sıralaması değildir.</p>{th}<h2>Sınırlar</h2><p>{html.escape(limits)}</p><h2>Sonraki adım</h2><p>Kör insan etiket doğrulaması ve yorum başına inceleme süresi ölçülen pilot. Bağımsız ikinci model QA kapısı bekliyor.</p></html>''')
+    write('pano.html',f'''<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>İnsan denetimi nereye?</title><style>body{{max-width:1000px;margin:40px auto;padding:0 20px;font:17px/1.6 system-ui;color:#18314b;background:#f5f8fc}}img{{max-width:100%;background:white;margin:15px 0}}table{{border-collapse:collapse;width:100%}}td,th{{padding:10px;text-align:left;border-bottom:1px solid #ccd}}blockquote{{background:white;padding:18px;border-left:4px solid #2878a5}}footer{{font-size:13px}}h1{{line-height:1.2}}</style><h1>{html.escape(hook)}</h1><p>Açık veriyle dışarıdan bakış · NLP ürün sorumlusu için pilot önerisi.</p><p>Doğruluk %{trn(m['accuracy']*100,'.1f')} · Test {m['test_rows']} yorum · Bootstrap oran aralığı [{trn(ci[0],'.2f')}, {trn(ci[1],'.2f')}] (sabit model).</p>{pics}<table><tr><th>Bütçe</th><th>Düşük güven hatası</th><th>Rastgele hata ort.</th><th>Oran</th></tr>{rows}</table><h2>Keşifsel şikâyet grupları</h2><p>Sözlük sıklığı; gruplar örtüşür ve kesin konu sıralaması değildir.</p>{th}<h2>Sınırlar</h2><p>{html.escape(limits)}</p><h2>Sonraki adım</h2><p>Kör insan etiket doğrulaması ve yorum başına inceleme süresi ölçülen pilot. Bağımsız ikinci model QA kapısı bekliyor.</p></html>''')
     return tr,eng
 
 # Read back the single numerical source before producing prose.
 tr,eng=reports(json.loads((OUT/'sayilar.json').read_text(encoding='utf-8')))
+presentation(ROOT)
 # Acceptance checks use exported predictions and draws, not in-memory rankings.
 saved = pd.read_csv(OUT/'test-tahminleri.csv')
 saved_draws = pd.read_csv(OUT/'tekrarlar.csv')

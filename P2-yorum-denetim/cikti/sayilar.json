@@ -932,6 +932,34 @@
     "pandas": "2.2.3",
     "numpy": "2.2.3",
     "sklearn": "1.7.2",
-    "matplotlib": "3.10.3"
+    "matplotlib": "3.10.3",
+    "duckdb": "2.0.1"
+  },
+  "sql_kontrol": {
+    "uncertainty_errors_200": {
+      "sql": 49.0,
+      "pandas": 49,
+      "esit": true
+    },
+    "random_mean_200": {
+      "sql": 2.916,
+      "pandas": 2.916,
+      "esit": true
+    },
+    "yield_ratio_200": {
+      "sql": 16.803840877914954,
+      "pandas": 16.803840877914954,
+      "esit": true
+    },
+    "errors_caught_share_200": {
+      "sql": 0.6621621621621622,
+      "pandas": 0.6621621621621622,
+      "esit": true
+    },
+    "total_errors": {
+      "sql": 74.0,
+      "pandas": 74,
+      "esit": true
+    }
   }
 }

@@ -455,50 +455,6 @@ Mülakatta konuşulacaklar:
     write(OUT / 'sonuc-tablosu.md', hook + '\n\n' + table(s)
           + '\n\nDönem: ' + s['period'] + '. Oranlar yuvarlanmıştır; hesaplar tam hassasiyetle yapılır. '
           + 'Bütün adaylar `oncelik-siralamasi.csv`, hariçler dahil bütün meydanlar `tum-meydanlar.csv` dosyasındadır.')
-    write(ROOT / 'README.md', f'''# Three Anatolian airports for THY/AJet's next international routes: Ankara, Gaziantep, Diyarbakır
-
-Prioritize them: their combined international traffic grew {s['top3_growth_pct']:.1f}% (+{s['top3_increment']:,}), and Gaziantep and Diyarbakır hold up even without Ankara. Outside-in public-data screening for THY/AJet network planning and marketing; no company affiliation.
-
-## Why it matters
-Route development needs a defensible starting point before spending on market studies.
-Passenger movements reveal observed activity; they cannot identify unmet connecting demand.
-
-## Answer
-Investigate Ankara, Gaziantep and Diyarbakır first; retain Konya as a weight-sensitive reserve.
-The shortlist survives {s['grid_same_set']} of {s['grid_runs']} weight combinations, not a confidence probability.
-This recommends feasibility work, not route launch approval or incremental revenue.
-
-## How this was built
-The candidate/decision owner framed the question and will make the final decision.
-Claude supplied the context-engineered brief; OpenAI Codex built the reproducible pipeline.
-A source-research worker checked direct international route examples; it did not independently audit the model.
-Local assertions provide data quality checks and an audit trail; independent cross-model verification by Claude Sonnet is done (see cikti/denetim.md).
-The workflow separates human-in-the-loop decision ownership, agentic coding and source verification.
-
-## What we caught
-The first run stopped on an airport-name assertion: an explicit Şanlıurfa GAP/Gap alias fixed {s['audit']['alias_corrections']} releases.
-Monthly filenames hold cumulative data: subtract adjacent releases before measuring concentration.
-Hatay's {hatay['int_growth_pct']:.1f}% growth starts from {hatay['int25']:,} movements; a two-period scale floor separates low-base cases.
-The Sonnet audit found Ankara was {s['ankara_share_of_top3_int26_pct']:.1f}% of the headline volume and won on scale alone; the headline now leads with growth, and a without-Ankara run keeps Gaziantep and Diyarbakır in {s['no_ankara_inclusion_count']['Gaziantep']} and {s['no_ankara_inclusion_count']['Diyarbakır']} of {s['no_ankara_grid_runs']} weight runs.
-The Istanbul-transfer assumption cannot be established from airport totals.
-
-## Data & method
-Read all {s['file_count']} releases: {s['airport_count']} airports each; {s['airport_month_count']} airport-period records.
-Use Jan–Nov year-on-year growth, international share, domestic growth gap and busiest-three-month share.
-Exclude Istanbul and listed established tourism/Aegean markets (Ankara stays in; a without-Ankara re-rank is reported); require {s['threshold']:,} international movements in both periods.
-Rank {s['candidate_count']} candidates by growth/scale/season percentiles, weighted {s['weights']['growth']:.0%}/{s['weights']['scale']:.0%}/{s['weights']['season']:.0%}; vary weights and floors.
-See [provenance](veri/KAYNAK.md), [audit](cikti/denetim.md), [sensitivity](cikti/duyarlilik.md) and [all metrics](cikti/sayilar.json).
-
-## Limits
-Arrivals plus departures are movements, not unique travellers; no O&D, destination, fare or cost data.
-Figures are provisional; differenced releases include revisions and exclude December.
-Direct-service examples were checked; the complete AJet network was not audited. Public redistribution licensing is unverified.
-
-## How to run
-Install the packages listed in `analiz/requirements.txt` in an existing Python environment.
-Run `python analiz/run.py` from this folder; no network is required for regeneration.
-Open [the offline dashboard](cikti/pano.html), [TR decision](cikti/karar-notu.md), [EN decision](cikti/decision-note.md) or [case study](cikti/vaka-calismasi.md).
-''')
     # Standalone HTML: no executable scripts, external assets, fonts or CDNs.
     images = ''.join('<img alt="' + label + '" src="data:image/png;base64,' + base64.b64encode((OUT / fn).read_bytes()).decode() + '">' for fn, label in [('buyume.png', 'İç ve dış hat büyümesi'), ('sezon.png', 'Dönem içi aylık yayılım')])
     rows = ''.join('<tr>' + ''.join('<td>' + html.escape(v) + '</td>' for v in [r['airport'], n(r['int26']), '%' + p(r['int_growth_pct']), '%' + p(r['top3_share_pct']), p(r['score'])]) + '</tr>' for r in s['top3'])
@@ -509,23 +465,12 @@ Open [the offline dashboard](cikti/pano.html), [TR decision](cikti/karar-notu.md
 <section class="card"><h2>Kararı taşıyan göstergeler</h2><div class="scroll"><table><thead><tr><th>Meydan</th><th>Dış hat hareketi</th><th>Dış büyüme</th><th>Yoğun üç ay payı</th><th>Skor</th></tr></thead><tbody>{rows}</tbody></table></div>{images}</section>
 <section class="card"><h2>Kararın kırıldığı yer</h2><p>{html.escape(same)}</p><p>Birikimleri aylık sayma hatası fark alma ve toplam mutabakatıyla önlendi. Küçük payda sıçraması çift dönem ölçek eşiğiyle ayrıldı.</p></section>
 <section class="card"><h2>Sınırlar ve sonraki adım</h2><p>{html.escape(limits)}</p><p>Mevcut doğrudan uçuş örnekleri var; yeni varış pazarı ve ek frekans için O&D, tarife ve hat ekonomisini doğrulayın. Bağımsız Sonnet denetimi yapıldı; insanın nihai onayı bekliyor.</p></section><small>Kaynak: DHMİ YOLCU; yeniden üretim: python analiz/run.py. Kaynak URL'leri teslimdeki KAYNAK.md ve hat-kontrolu.json dosyalarındadır.</small></main></html>''')
-    write(DATA / 'KAYNAK.md', f'''# DHMİ kaynak ve kullanım kaydı
-
-Kurum: Devlet Hava Meydanları İşletmesi. Sayfa: {s['provenance']['page_url']}
-Yerel kopyalama: {s['provenance']['copied_on']}; özgün indirme zamanları aşağıda önceki HTTP günlüğünden taşınmıştır. Bu analiz koşusu dosyaları yeniden indirmedi. Adresler önceki araştırmada sayfadan bulunmuştur; bu koşuda URL tahmini yapılmadı.
-Lisans/kullanım: {s['provenance']['license']} Bu bir lisans bulunduğu iddiası değildir; GitHub'a ham dosya yükleme kararı verilmedi.
-
-| Dosya | Doğrudan URL | Özgün indirme (UTC) | HTTP | SHA-256 |
-|---|---|---|---:|---|
-''' + '\n'.join(f"| {x['file']} | {x['final_url']} | {x['time_utc']} | {x['status']} | `{x['sha256']}` |" for x in s['provenance']['files']) + '''
-
-Her satırın sayfa URL'si ve kullanım koşulu üstteki ortak kayıtla aynıdır. Tam HTTP kanıtı `provenance.json` içinde; ham dosyalar değişmeden kopyalanmıştır.
-`hat-kontrolu.json`: bu çalışmada web aramasıyla bulunan doğrudan uçuş örnekleri; alıntı yerine kısa olgusal özet ve URL saklandı. Tarifeler tarihli kanıttır, güncel operasyon garantisi değildir.
-''')
 
 
 def main():
     s = build_metrics()
+    from ek_katman import sql_layer, presentation
+    sql_layer(s, DATA, OUT, clean, EXCLUSIONS)
     tr_case, en_case = case_text(s)
     s['document_checks'] = {'case_tr_words': len(tr_case.split()),
                              'case_en_words': len(en_case.split())}
@@ -536,6 +481,7 @@ def main():
     s = json.loads((OUT / 'sayilar.json').read_text(encoding='utf-8'))
     plots(s)
     render(s)
+    presentation(s, OUT)
     write(OUT / 'ziyaret.md', '# Kaynak erişim izi\n\n'
           + 'Bu koşuda yerel DHMİ dosyaları okundu ve önceki indirme hashleriyle doğrulandı; resmî istatistik sayfası yeniden ziyaret edilmedi. Önceki HTTP kayıtları `veri/provenance.json` içindedir. Aşağıdaki sayfalar bu çalışma ve kaynak araştırma alt ajanı tarafından kontrol edildi.\n\n'
           + '\n'.join(f"- {x['url']} | {x['status']} | {x['finding']}" for x in s['route_check'].get('visits', []))

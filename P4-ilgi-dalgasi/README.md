@@ -1,41 +1,45 @@
-# Publish within 7 days of a dated AI event
+# How fast does attention fade after an AI news event? Most of it arrives inside a week
 
-Start production immediately; the deadline is provisional.
+![Publish within 7 days of a dated event; start production immediately](cikti/hero.png)
+
+**[Open the one-page dashboard](cikti/dashboard.html)** · [Turkish dashboard](cikti/pano.html) · reproducible with `python analiz/run.py`
+
+
+A story that lands after the peak reaches a smaller audience, and content teams have limited production capacity. Using Wikipedia pageviews around 8 dated AI events, I measured when the extra attention arrives: 70% of it comes in a median of 6.5 days, and the median half-life of a peak is 2 days. My recommendation is to start production on the event day and treat 7 days as a provisional deadline.
 
 ## Why it matters
-Content teams have limited production capacity and need to reach attention before it fades.
-This is an outside view using public data, with no claimed commercial uplift.
+The question every content desk faces is how long a story stays worth writing. This gives a number to plan against instead of a feeling. It comes from public data only, with no claimed commercial uplift, and Wikipedia attention is a proxy, not social reach.
 
-## Answer
-The sourced, dated sample reaches 70% of excess attention in a median 7 days.
-Median excess half-life across detected peaks is 2 days.
-See [decision note](cikti/decision-note.md) and [dashboard](cikti/pano.html).
+## What I found
+- Across 22 separated peaks in 8 articles (8,580 daily records, 2024-01-01 to 2026-12-15), extra attention has a median half-life of 2 days.
+- Across the peaks, a median 51% of the extra attention arrives in the first three days and 75% within a week.
+- Only 8 peaks could be tied to a dated, sourced event (8 distinct events), and the 6.5-day figure rests on that small sample.
+- The English and Turkish editions differ (peak-inclusive 70% window: English 6.5 days, Turkish 9.5), so this is not a country comparison.
 
-## How this was built
-The candidate owns the decision framing and final decision.
-Claude's orchestrator brief defined the worker task (context engineering).
-Codex implemented the reproducible pipeline and agentic coding work.
-Independent Claude Sonnet cross-model verification re-ran the pipeline and opened event sources (QA gate).
-Raw responses, source logs, and derived tables provide an audit trail.
+## What the checks caught
+- The independent Sonnet review found a Musk-bid source dated four days after the event (the February 14 rejection, not the February 10 bid); I replaced it.
+- A news date for the Ghibli image wave was not the date the development began, so it stays visible as context but is excluded from event timing.
+- A short article series and a missing page (the Turkish Gemini article returned 404) were reported, not padded with zeros. Large peaks I could not explain stay listed as unexplained.
 
-## What we caught
-Sonnet caught a Musk-bid source dated 4 days after the event (Feb 14 rejection vs Feb 10 bid); fixed.
-A news date for the Ghibli wave was not an event onset date; we excluded it from event timing.
-A short article series and a missing title were not silently treated as complete data.
-Unexplained large peaks remain visible in the report.
+## How this was built with AI
+I framed the decision and own the conclusion. The work ran as a layered, auditable workflow rather than one prompt:
 
-## Data & method
-Wikimedia CC0 daily user pageviews, 2024-01-01 to 2026-12-15.
-8 eligible articles, 8,580 records; preceding median baseline and separated peaks.
-Event detection (3x rolling-median anomaly threshold) and decay/half-life analysis; positive excess accumulated over a fixed post-peak window.
-Definitions and censoring rules: [method](cikti/yöntem.md).
+| # | Layer | What it did in this project |
+| --- | --- | --- |
+| 1 | **Decision frame** (me) | How long a news story stays worth writing; the output must be a plannable deadline, not a feeling. |
+| 2 | **Orchestration** (Claude Opus) | Briefed the split between event-aligned deadlines and peak metrics, and routed the build and the audit to different models. |
+| 3 | **Pipeline build** (OpenAI Codex) | Pulled the Wikimedia series, built the peak detector and the event timing, with a trace report per run. |
+| 4 | **Reproducible run** | `python analiz/run.py` regenerates every number, chart and table from `veri/`. |
+| 5 | **SQL ⇄ pandas cross-check** | 4 headline numbers (recommended days, event time to 70%, half-life, 7-day share) computed twice, in DuckDB SQL and in pandas: all equal. |
+| 6 | **Independent review** (Claude Sonnet) | Opened the event sources and found one dated four days after the event it described; replaced it before the 6.5-day figure was kept. |
 
-## Limits
-Wikipedia attention is not social reach; event matches are interpretive.
-Language samples differ. Historical peaks do not provide a real-time forecast.
-The recommendation needs a prospective publishing pilot.
+The Sonnet review covered the analysis; the SQL and dashboard layer was added afterwards and is verified by the cross-check above, not by a second model. The trail is in [cikti/denetim.md](cikti/denetim.md).
+
+**Tools:** Python · pandas · DuckDB SQL · matplotlib · Claude (Code, multi-agent orchestration) · OpenAI Codex · cross-model review.
+
+## Data, method and limits
+Wikimedia CC0 daily user pageviews. A peak is a day above three times the rolling median of the preceding days; extra attention is the positive excess over that baseline within a fixed window. Definitions and censoring rules: [method](cikti/yöntem.md).
+Event matches are interpretive and the sample is small; past peaks are not a real-time forecast. The deadline needs a prospective test against a team's own publishing delays and reach.
 
 ## How to run
-Install pandas, numpy, matplotlib. Run `python analiz/run.py` offline.
-Optional refresh scripts use the network; the main run never downloads data.
-All reported results are generated in `cikti/sayilar.json`.
+Install pandas, numpy and matplotlib, then `python analiz/run.py` (offline; refresh scripts that use the network are optional). See the [decision note](cikti/decision-note.md), [dashboard](cikti/pano.html) and [numbers](cikti/sayilar.json).

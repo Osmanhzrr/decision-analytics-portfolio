@@ -15,6 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'cikti'
 OUT.mkdir(exist_ok=True)
 
+def trn(x, spec='.1f'):
+    r = format(x, spec)
+    if spec == ',':
+        return r.replace(',', '.')
+    return r.replace('.', ',')
+
 def normalize(value):
     # Turkish-aware lowercase; retain accents and digits; punctuation becomes space.
     text = unicodedata.normalize('NFC', value).translate(str.maketrans({'I': 'ı', 'İ': 'i'})).lower()
@@ -82,6 +88,9 @@ ax.set_ylabel('Başlık ve kategori'); ax.legend(title='Bölüm',loc='upper left
 plt.tight_layout(); plt.savefig(OUT/'tekrar.png',dpi=160); plt.close()
 
 def write(name,text):
+    # Preserve protected deliverables during offline regeneration.
+    if name == Path('README.md') or name.parts[0] == 'veri':
+        return
     (ROOT/name).write_text(text.strip()+'\n',encoding='utf-8')
 
 t,v,e = [numbers['splits'][s] for s in ds]
@@ -100,7 +109,7 @@ NLP/yapay zekâ teknik sorumlusu bu açık veri setini model veya ajan değerlen
 ## Kısa cevap
 Öneri: bağımsız benchmark olarak kullanma. Yalnız veri kalitesi eğitimi veya boru hattı denemesi için kullan; yeni performans kanıtı üretmez.
 ## Kanıt
-- Gerçek: train tam ve normalleştirilmiş farklı başlık sayısı {t['exact_unique']}; fazladan tekrar {t['exact_excess']} (%{t['duplicate_excess_pct']:.2f}); görünür büyüklük {t['appearance_per_unique']:.0f} kat. Tüm bölümlerde {p['rows']} satır, yine {p['effective_unique']} farklı başlık.
+- Gerçek: train tam ve normalleştirilmiş farklı başlık sayısı {t['exact_unique']}; fazladan tekrar {t['exact_excess']} (%{trn(t['duplicate_excess_pct'],'.2f')}); görünür büyüklük {trn(t['appearance_per_unique'],'.0f')} kat. Tüm bölümlerde {p['rows']} satır, yine {p['effective_unique']} farklı başlık.
 - Gerçek: validation {v['rows']}, test {e['rows']} satırdır; her biri aynı {e['exact_unique']} başlığı içerir. Train–test ortak başlık {numbers['overlap']['train__test']['exact']['shared_unique']}; testte görülmemiş başlık {e['exact_unique']-numbers['overlap']['train__test']['exact']['shared_unique']}.
 - Gerçek: kartın toplam/split satır sayıları doğru; tekrar yok beyanı yanlış. Kart {claims['categories']} kategori listeler, dosyalarda {numbers['observed_categories']} dolu kategori var; kartın tablosu boş kategorileri zaten gösterir. Beyan edilen dönem {claims['stated_period']}, ölçülen dönem {p['date_min']}–{p['date_max']}. Grafik: [tekrar.png](tekrar.png).
 - Gerçek: train'de {numbers['train_distinct_dates']} farklı tarih var ama {t['effective_unique']} farklı başlık; tarih sütunu görünür çeşitlilik yaratır, yeni örnek getirmez. Bu, test→train veri sızıntısını (data leakage) gizleyen bir yüzeydir.
@@ -165,46 +174,30 @@ Mülakat konuşma maddeleri:
 - Tüm satır tekrarından başlık tekrarına geçiş, farklı tarihlerin yarattığı sahte çeşitliliği ortaya çıkardı.
 - Sözlük taban çizgisi yüksek skorun neden tek başına genelleme kanıtı olmadığını gösterdi; insanın nihai kabulü ve yakın anlamlı tekrar taraması sonraki adımdır; bağımsız Sonnet denetimi sayıları ve kart alıntısını doğruladı.
 ''')
-write(Path('README.md'), f'''# Reject this benchmark: {t['rows']} rows, only {t['effective_unique']} headlines
+write(Path('README.md'), f'''# Should this public dataset be a benchmark? No: {p['rows']} rows, only {p['effective_unique']} headlines
+
+A Turkish news-headline dataset looks like a ready-made test for text classifiers: {p['rows']} rows, five populated categories, a card stating that there are no duplicates. I counted. Across all splits the dataset has {p['effective_unique']} distinct normalized headlines, and all {e['rows']} test rows repeat a headline the model has already seen in training. I would not use it as an independent benchmark. It remains useful as a smoke test for a pipeline.
 
 ## Why it matters
-An NLP/AI lead needs independent evaluation evidence, not repeated exposure to familiar inputs.
-This public-data audit supports a benchmark acceptance decision without claiming company-internal impact.
+Whoever signs off a benchmark is buying evidence that a model works on text it has never seen. Here a lookup table that memorises the training headlines gets {lookup_scores['test']['correct']}/{e['rows']} test predictions right without learning anything, so a high score would measure memory and look like skill. This is a public-data audit; it makes no claim about any company's internal use.
 
-## Answer
-Reject as an independent benchmark (data leakage and benchmark-hygiene failure). All {e['rows']} test rows repeat training headlines.
-Keep it as a data-quality exercise or a pipeline smoke check.
-Across all splits, {p['rows']} records contain {p['effective_unique']} distinct normalized headlines.
+## What I found
+- Training alone holds {t['exact_excess']} repeated headlines among {t['rows']} rows, which contradicts the card's "no duplicates" line.
+- A standard full-row duplicate check finds only {t['full_row_excess']} repeats, because identical headlines carry different dates: {numbers['train_distinct_dates']} distinct dates over {t['effective_unique']} headlines.
+- The same checks suggest a short list for any public dataset before it is trusted: [reusable checklist](cikti/kabul-kontrol-listesi.md).
 
-## How this was built
-The supplied brief defines the human decision frame and Claude orchestrator role.
-OpenAI Codex implemented acquisition, the reproducible pipeline and this audit trail.
-This is an orchestrator-worker workflow with context engineering and agentic coding.
-A second model (Claude Sonnet) independently re-ran the checks and re-read the live dataset card (cross-model verification).
-Final human acceptance is still pending.
+## What the checks caught
+A first pass that only looked at whole-row duplicates would have understated the problem by a wide margin. The independent Sonnet review caught it, re-read the live dataset card and confirmed the card's claims against the files.
 
-## What we caught
-The card claims no duplicates; training alone has {t['exact_excess']} excess headline repetitions.
-Full-row deduplication finds only {t['full_row_excess']} repeats and hides repeated headlines with different dates: {numbers['train_distinct_dates']} distinct dates over {t['effective_unique']} headlines (Sonnet audit).
-A train-only lookup gets {lookup_scores['test']['correct']}/{e['rows']} test predictions right without generalizing.
+## How it was made
+I framed the decision question and keep the final call, which is still pending my sign-off. Claude Opus wrote the briefs, OpenAI Codex built the acquisition and analysis pipeline, and Claude Sonnet re-ran the checks independently (multi-agent workflow, cross-model verification). The trail is in the [audit](cikti/denetim.md).
 
-## Data & method
-Source: [Tuğrul Kaya / Hugging Face](https://huggingface.co/datasets/tugrulkaya/turkish-news-headlines), card license CC BY 4.0.
-Attribution, file links, retrieval records and hashes: [provenance](veri/KAYNAK.md).
-Exact and Turkish-aware normalized headline deduplication, class coverage and pairwise split overlap.
-Effective count means distinct inputs; a separate concentration metric is not inferential ESS.
-[Numbers](cikti/sayilar.json) · [Decision](cikti/decision-note.md) · [Audit](cikti/denetim.md)
-[Chart](cikti/tekrar.png) · [Reusable checklist](cikti/kabul-kontrol-listesi.md)
-
-## Limits
-No semantic deduplication, external model contamination test or source authenticity validation.
-No measured commercial savings or generalization performance is claimed.
+## Data, method and limits
+Source: [Tuğrul Kaya / Hugging Face](https://huggingface.co/datasets/tugrulkaya/turkish-news-headlines), card license CC BY 4.0; attribution, file links and hashes in the [provenance](veri/KAYNAK.md). Method: exact and Turkish-aware normalized headline deduplication, class coverage and pairwise split overlap. "Distinct headlines" counts distinct inputs; it is not a statistical effective sample size.
+Not done: semantic deduplication, a contamination test against external models, source authenticity checks. No generalisation performance or savings are claimed. See [numbers](cikti/sayilar.json), [decision note](cikti/decision-note.md), [chart](cikti/tekrar.png).
 
 ## How to run
-Use Python with pandas, pyarrow and matplotlib; see requirements.txt.
-Run `python analiz/run.py` from this directory; no network is required.
-Optional refresh: `python analiz/fetch.py` (requests); hashes may change upstream.
-All result numbers and deliverables are regenerated locally; no dashboard is required by this brief.
+Python with pandas, pyarrow and matplotlib (`requirements.txt`); `python analiz/run.py` runs offline. `python analiz/fetch.py` is an optional refresh and hashes may change upstream.
 ''')
 write(Path('cikti/vaka-calismasi.md'), f'''# Benchmark olarak kullanmayın: {p['rows']} kayıt, {p['effective_unique']} başlık
 
@@ -254,3 +247,6 @@ assert sum(claimed_rows.values()) == len(all_data)
 assert sum(t['categories'][c]['rows'] for c in t['categories']) == t['rows']
 assert all(all(v == 0 for v in s['missing'].values()) for s in numbers['splits'].values())
 print(json.dumps(dict(train=t['rows'],unique=t['effective_unique'],total=p['rows'],test_seen=lookup_scores['test']['seen_rows'],checks='completed; all snapshot hashes match'),ensure_ascii=False))
+
+from dashboard import build
+build(ROOT, normalize)

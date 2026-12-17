@@ -4,6 +4,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ROOT=pathlib.Path(__file__).resolve().parents[1]; V=ROOT/'veri'; O=ROOT/'cikti';O.mkdir(exist_ok=True)
+def trn(x, spec='.1f'):
+    return format(x, spec).translate({ord(','): '.', ord('.'): ','})
+
 def read(name):
  d=json.loads((V/(name+'.json')).read_text(encoding='utf-8')); ids=d['id']; cats=[sorted(d['dimension'][k]['category']['index'],key=d['dimension'][k]['category']['index'].get) for k in ids]; rows=[]
  for ix,keys in enumerate(itertools.product(*cats)):
@@ -40,26 +43,29 @@ nums['third_segment_people_latest']=float(latest.iloc[2].opportunity_people)
 nums['top2_stable_years']=[y for y in years if set(nums['top2_by_year'][y])==set(nums['top2_by_year'][years[-1]])]
 nums['catchall_category_flag']={'indic_is':'I_BOPG','TR':float(cats[cats.indic_is=='I_BOPG'].TR.iloc[0]) if (cats.indic_is=='I_BOPG').any() else None}
 (O/'sayilar.json').write_text(json.dumps(nums,ensure_ascii=False,indent=2),encoding='utf-8')
-r1,r2=latest.iloc[0],latest.iloc[1]; category=cats.iloc[0]; label=lambda r:r.ind_type[1:].replace('_','–');million=lambda x:f'{x/1e6:.2f}'
-hook=f'{label(r1)} ve {label(r2)} yaşlarını kazanım pilotunda önceliklendirin: AB düzeyine erişim karşılığı toplam {million(nums["combined_top2_people"])} milyon kişilik teorik açık var.'
+r1,r2=latest.iloc[0],latest.iloc[1]; category=cats.iloc[0]; label=lambda r:r.ind_type[1:].replace('_','–');million=lambda x:f'{x/1e6:.2f}';million_tr=lambda x:f'{x/1e6:.2f}'.replace('.',',')
+hook=f'{label(r1)} ve {label(r2)} yaşlarını kazanım pilotunda önceliklendirin: AB düzeyine erişim karşılığı toplam {million_tr(nums["combined_top2_people"])} milyon kişilik teorik açık var.'
 enhook=f'Prioritise ages {label(r1)} and {label(r2)} for acquisition testing: their combined EU benchmark gap equals {million(nums["combined_top2_people"])} million people.'
 plt.rcParams.update({'font.family':'DejaVu Sans','figure.dpi':150})
 fig,ax=plt.subplots(figsize=(9,4.7));ax.barh([label(r) for _,r in latest.iterrows()],latest.opportunity_people/1e6,color='#126b86');ax.invert_yaxis();ax.set(xlabel='AB oranına erişim karşılığı (milyon kişi)',ylabel='Yaş grubu',title=f'{label(r1)} yaş grubu en büyük nüfus ağırlıklı açığı taşıyor');fig.tight_layout();fig.savefig(O/'firsat.png');plt.close(fig)
 fig,ax=plt.subplots(figsize=(9,4.7))
 for k,g in a.groupby('ind_type'):ax.plot(g.time,g.gap_pp,marker='o',label=k[1:].replace('_','–'))
 ax.set(xlabel='Anket yılı',ylabel='AB-27 − Türkiye (yüzde puan)',title='Yaş gruplarında açığın yönünü tek yıl değil zaman gösteriyor');ax.legend(ncol=3);fig.tight_layout();fig.savefig(O/'fark-trendi.png');plt.close(fig)
-def write(path,text): (ROOT/path).write_text(text.strip()+'\n',encoding='utf-8')
+def write(path,text):
+ # Preserve immutable inputs and the separately maintained README.
+ if path.parts[0] == 'veri' or path == pathlib.Path('README.md'): return
+ (ROOT/path).write_text(text.strip()+'\n',encoding='utf-8')
 stab='İlk iki yaş sıralaması yalnız '+', '.join(nums['top2_stable_years'])+' yıllarında aynıdır; diğer yıllarda ikinci sırada başka grup vardı (nums.top2_by_year).'
-bopg=f"“Diğer fiziksel ürünler” (I_BOPG) Türkiye’de %{nums['catchall_category_flag']['TR']:.2f} görünüyor; kapsam/tanım farkı olası, kategori önerisine alınmadı."
+bopg=f"“Diğer fiziksel ürünler” (I_BOPG) Türkiye’de %{trn(nums['catchall_category_flag']['TR'],'.2f')} görünüyor; kapsam/tanım farkı olası, kategori önerisine alınmadı."
 limits='Açık veriyle dışarıdan bakış. Bu bir kazanılabilir müşteri veya gelir tahmini değildir; AB oranına erişim senaryosudur. Anket oranlarının örnekleme hataları için standart hata mevcut değil; güven aralığı üretilmedi. AB-27 ağırlıklı yayımlanmış toplamdır. Nüfus yıl başına, alışveriş son on iki aya aittir; saha zamanı farklı olabilir. Kategoriler son üç ayı kapsar; yaş × kategori etkileşimi ölçülmedi. Son ortak yıl verisi gecikmelidir. '+stab+' '+bopg+' Gelir, erişim, lojistik ve satın alma gücü farkları nedensel olarak kontrol edilmedi.'
-proof='\n'.join(f'- {label(r)}: TR %{r.TR:.2f}, AB %{r.EU27_2020:.2f}; fark {r.gap_pp:.2f} yüzde puan; nüfus {r.population:,.0f}; senaryo {r.opportunity_people:,.0f} kişi; yıllık açık kapanması {r.gap_closing_pp_per_year:.2f} puan (eksi = açılma).' for _,r in latest.head(2).iterrows())
-catproof='\n'.join(f'- {r.indic_is}: {r.label}; TR %{r.TR:.2f}, AB %{r.EU27_2020:.2f}, açık {r.gap_pp:.2f} puan.' for _,r in cats.head(3).iterrows())
+proof='\n'.join(f'- {label(r)}: TR %{trn(r.TR,'.2f')}, AB %{trn(r.EU27_2020,'.2f')}; fark {trn(r.gap_pp,'.2f')} yüzde puan; nüfus {trn(r.population,',.0f')}; senaryo {trn(r.opportunity_people,',.0f')} kişi; yıllık açık kapanması {trn(r.gap_closing_pp_per_year,'.2f')} puan (eksi = açılma).' for _,r in latest.head(2).iterrows())
+catproof='\n'.join(f'- {r.indic_is}: {r.label}; TR %{trn(r.TR,'.2f')}, AB %{trn(r.EU27_2020,'.2f')}, açık {trn(r.gap_pp,'.2f')} puan.' for _,r in cats.head(3).iterrows())
 write(pathlib.Path('cikti/karar-notu.md'),f'''{hook}
 
 ## Soru
 E-ticaret büyüme ekibi yeni müşteri kazanım araştırmasını hangi yaşa yöneltmeli?
 ## Kısa cevap
-{hook} Kategori pilotu adayı: {category.indic_is} ({category.label}), {category.gap_pp:.2f} puan açık.
+{hook} Kategori pilotu adayı: {category.indic_is} ({category.label}), {trn(category.gap_pp,'.2f')} puan açık.
 ## Kanıt
 {proof}
 - Grafikler: firsat.png ve fark-trendi.png; dönem {years[0]}–{years[-1]}. Fark kapanması uç yıllar arasındaki yıllık ortalama değişimdir.
@@ -86,7 +92,7 @@ External open-data view, not company intelligence. These are benchmark-equivalen
 Run a controlled acquisition pilot; measure incremental buyers, acquisition cost and repeat purchase before allocating budget at scale.
 ''')
 imgs=''.join('<img style="width:100%;max-width:950px" src="data:image/png;base64,'+base64.b64encode((O/n).read_bytes()).decode()+'">' for n in ['firsat.png','fark-trendi.png'])
-write(pathlib.Path('cikti/pano.html'),'<html lang="tr"><meta charset="utf-8"><title>E-ticaret fırsatı</title><body style="font:16px sans-serif;max-width:1100px;margin:40px auto"><h1>'+hook+'</h1><p>'+limits+'</p>'+imgs+latest.to_html(index=False,float_format=lambda x:f'{x:,.2f}')+'<p>Kategori önerisi: '+category.label+f' ({category.gap_pp:.2f} puan).</p></body></html>')
+write(pathlib.Path('cikti/pano.html'),'<html lang="tr"><meta charset="utf-8"><title>E-ticaret fırsatı</title><body style="font:16px sans-serif;max-width:1100px;margin:40px auto"><h1>'+hook+'</h1><p>'+limits+'</p>'+imgs+latest.to_html(index=False,float_format=lambda x:trn(x,',.2f'))+'<p>Kategori önerisi: '+category.label+f' ({trn(category.gap_pp,'.2f')} puan).</p></body></html>')
 write(pathlib.Path('cikti/denetim.md'),f'''# Yapay zekâyla nasıl yaptım
 Claude orkestratör brief'i ve karar çerçevesini sağladı; Codex veri hattını, kontrolleri ve teslimleri üretti. Bağımsız ikinci model (Claude Sonnet) denetimi aşağıdaki bölümdedir; insan nihai onayı bu notta gözlenmedi.
 
@@ -106,7 +112,7 @@ Varsayım: AB oranı Türkiye için karşılaştırma çıpasıdır; ulaşılabi
 
 Tekrar üretim: python analiz/run.py; ham dosyaların SHA256 değerleri KAYNAK.md içindedir. Tüm sayısal çıktıların kaydı sayilar.json; iki PNG, üç CSV ve metinler aynı çalıştırmada üretilir.
 ''')
-write(pathlib.Path('cikti/cv-satiri.md'),f'''TR: Codex + Claude çoklu model iş akışıyla Eurostat veri hattı kurup (market sizing / segment prioritization) {len(groups)} yaş grubunu {len(years)} yılda denetledim ve öncelikli yaşlarda {million(nums['combined_top2_people'])} milyon kişilik benchmark açığını karar pilotuna çevirdim.
+write(pathlib.Path('cikti/cv-satiri.md'),f'''TR: Codex + Claude çoklu model iş akışıyla Eurostat veri hattı kurup (market sizing / segment prioritization) {len(groups)} yaş grubunu {len(years)} yılda denetledim ve öncelikli yaşlarda {million_tr(nums['combined_top2_people'])} milyon kişilik benchmark açığını karar pilotuna çevirdim.
 
 EN: Built an AI-agent-assisted Eurostat pipeline across {len(groups)} age groups and {len(years)} years, translating a {million(nums['combined_top2_people'])} million-person benchmark gap into an acquisition test recommendation.
 
@@ -121,50 +127,32 @@ print(hook);print(latest.to_string(index=False));print(cats.head(3)[['indic_is',
 
 
 # Narrative outputs use the computed results above.
-write(pathlib.Path('README.md'),f'''# Prioritise ages {label(r1)} and {label(r2)}: {million(nums['combined_top2_people'])}m benchmark-equivalent people
+write(pathlib.Path('README.md'),f'''# Where is the online-shopping gap biggest in people, not points? Ages {label(r1)} and {label(r2)}: {million(nums['combined_top2_people'])} million
+
+Eurostat's survey data compares online shopping in Turkey with the EU average by age group. Turned into people, the gap is largest for ages {label(r1)} ({million(r1.opportunity_people)} million people) and {label(r2)} ({million(r2.opportunity_people)} million), {million(nums['combined_top2_people'])} million together. A growth team choosing where to test acquisition spend needs that people count, because the biggest gap in percentage points is not always the biggest gap in people.
 
 ## Why it matters
-An e-commerce growth team must choose where to test acquisition spending.
-This is an external open-data view for a marketplace or logistics team.
+Acquisition budgets are finite and each experiment takes time, so the first test should go where the headroom is largest. This puts a number on that headroom for six disjoint age groups. It is an external open-data view for a marketplace or logistics team, and the EU benchmark is a scenario for prioritising, not a forecast of customers, revenue or ROI.
 
-## Answer
-{enhook}
-The largest gap in percentage points is not necessarily the largest gap in people.
-Physical category candidate: {category.label}, {category.gap_pp:.2f} pp behind the EU in {category_year}.
-The category recommendation is separate from the age recommendation.
+## What I found
+- **Ages {label(r1)}:** Turkey {r1.TR:.2f}% vs EU {r1.EU27_2020:.2f}% shopping online, a {r1.gap_pp:.2f}-point gap on {r1.population:,.0f} people.
+- **Ages {label(r2)}:** Turkey {r2.TR:.2f}% vs EU {r2.EU27_2020:.2f}%, a {r2.gap_pp:.2f}-point gap on {r2.population:,.0f} people.
+- **Category to test separately:** {category.label}, {category.gap_pp:.2f} points behind the EU in {category_year}. This is a hypothesis for a message test, not an age-by-category result.
 
-## How this was built
-The candidate's supplied framework defines the business decision.
-Claude supplied the orchestration brief and acceptance criteria.
-OpenAI Codex implemented the reproducible pipeline and data quality checks.
-This is an orchestrator-worker workflow with a local audit trail.
-An independent Claude Sonnet QA gate re-ran the pipeline (cross-model verification); final human approval is the candidate's.
-No company adoption, realised acquisition or independent verification is claimed.
+## What the checks caught
+- A shopping rate among internet users cannot be multiplied by the whole population without changing who is counted. I used the all-individuals unit and left out overlapping age groups.
+- The independent Sonnet review found the top-2 ranking holds only in the last two years; in 2022–23 ages 35–44 were second. I treat the ranking as recent, not permanent.
+- An "other physical goods" row at 0.39% in Turkey looked like a definition artefact, so I did not recommend it. A category check also stopped the run when detailed goods were missing for the latest year; I set the category year to {category_year} rather than treat gaps as zeros.
 
-## What we caught
-Using an internet-user denominator with total population would distort the estimate.
-We selected PC_IND, and excluded overlapping age groups.
-A category assertion stopped execution when detailed physical goods were absent in {years[-1]}.
-Sonnet: the top-2 age ranking holds only in the last two years (2022–23 had 35–44 second), and a 0.39% 'other physical goods' row looked like a definition artefact, so it was not recommended.
+## How it was made
+I framed the decision and own the conclusion. Claude Opus wrote the briefs and acceptance criteria, OpenAI Codex built the pipeline and data checks, and Claude Sonnet re-ran it independently (multi-agent workflow, cross-model verification). No company adoption or realised acquisition is claimed.
 
-## Data & method
-Eurostat isoc_ec_ib20, demo_pjan and isoc_ec_ibgs; {years[0]}–{years[-1]}.
-{len(groups)} disjoint age groups; annual EU minus Turkey differences.
-TAM-style gap analysis (market sizing): benchmark-equivalent people = max(EU percentage − TR percentage, zero) / hundred × population.
-Gap closure is the annualised difference between the first and last observations.
-Raw JSON, exact API requests and hashes: veri/KAYNAK.md and veri/http-log.json.
-All result values are generated in cikti/sayilar.json.
-
-## Limits
-Survey estimates, lagged releases and mismatched population/reference dates.
-The benchmark is a scenario, not a forecast of customers, revenue or ROI.
-No age-by-category interaction, causal identification or survey confidence intervals.
+## Data, method and limits
+Eurostat isoc_ec_ib20, demo_pjan and isoc_ec_ibgs, {years[0]}–{years[-1]}; annual EU minus Turkey differences, people = max(EU % − TR %, 0) × population. Raw responses, exact API requests and hashes: [veri/KAYNAK.md](veri/KAYNAK.md); results: [cikti/sayilar.json](cikti/sayilar.json).
+These are survey estimates with lagged releases and mismatched reference dates, no survey confidence intervals, and no age-by-category interaction or causal identification.
 
 ## How to run
-`python analiz/run.py` with Python, pandas and matplotlib installed.
-The analysis runs offline from veri/; fetch.py is an optional network refresh.
-Open cikti/pano.html for the self-contained dashboard.
-Read cikti/karar-notu.md or cikti/decision-note.md for the decision memo.
+`python analiz/run.py` with Python, pandas and matplotlib (offline from `veri/`; `fetch.py` is an optional refresh). Open the [dashboard](cikti/pano.html), [karar notu](cikti/karar-notu.md) or [decision note](cikti/decision-note.md).
 ''')
 tr=f'''{hook}
 
@@ -174,7 +162,7 @@ Claude tarafından verilen brief karar çerçevesini ve kabul ölçütlerini bel
 
 Denetimde ilk kritik nokta paydaydı. İnternet kullanıcılarının alışveriş oranını tüm nüfusla çarpmak, farklı evrenleri karıştıracaktı. Bu nedenle tüm bireyler birimini kullandım. İç içe yaş gruplarını da sıralamadan çıkardım; aynı kişinin farklı toplamlara yeniden girmesini önledim. Kategori kontrolü ayrıca çalışmayı durdurdu: ayrıntılı fiziksel ürünler son yaş yılıyla eşleşmiyordu. Eksik hücreleri sıfır saymak yerine kategorileri {category_year} yılıyla açıkça ayırdım. Sonnet iki şey daha yakaladı: sıralama yalnız son iki yılda kararlı (2022–2023'te ikinci sırada 35–44 vardı) ve %0,39'luk 'diğer fiziksel ürünler' satırı muhtemelen tanım artefaktı; ikisini de sınırlara yazdım.
 
-Sonuçta {label(r1)} yaşının {million(r1.opportunity_people)} milyon, {label(r2)} yaşının {million(r2.opportunity_people)} milyon kişilik benchmark karşılığı taşıdığını gördük. En yüksek yüzdesel farkla en yüksek kişi karşılığının aynı karar olmadığını görünür kıldık. Kategori tarafında {category.indic_is} için {category.gap_pp:.2f} puanlık fark bir mesaj denemesi adayı sundu; bu kategorinin seçilen yaşlarda özellikle etkili olduğunu ölçmedik.
+Sonuçta {label(r1)} yaşının {million_tr(r1.opportunity_people)} milyon, {label(r2)} yaşının {million_tr(r2.opportunity_people)} milyon kişilik benchmark karşılığı taşıdığını gördük. En yüksek yüzdesel farkla en yüksek kişi karşılığının aynı karar olmadığını görünür kıldık. Kategori tarafında {category.indic_is} için {trn(category.gap_pp,'.2f')} puanlık fark bir mesaj denemesi adayı sundu; bu kategorinin seçilen yaşlarda özellikle etkili olduğunu ölçmedik.
 
 Önerimiz bütçeyi otomatik dağıtmak değil, bu yaşlarda kontrollü kazanım pilotunu önceliklendirmek. Anket belirsizliği, satın alma gücü, lojistik erişim ve mevcut müşteri yoğunluğu sonucu değiştirebilir. Gerçek etki ancak artımsal müşteri, edinim maliyeti ve tekrar satın alma birlikte ölçüldüğünde görülecek. Grafik: firsat.png.'''
 en=f'''{enhook}
@@ -205,3 +193,6 @@ https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan | 
 https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ibgs | açıldı | kategori oranları, tam sorgu veri/http-log.json
 Arama sonuçlarında Eurostat tablo sayfaları ve Statistics Explained bulundu; ayrıca HTTP ile açılmadı. API sorguları standart endpoint ile oluşturuldu (URL tahmini), yanıtları doğrulandı. Engel/CAPTCHA yok.
 ''')
+
+from presentation import build_extensions
+build_extensions(ROOT, read, groups, physical)

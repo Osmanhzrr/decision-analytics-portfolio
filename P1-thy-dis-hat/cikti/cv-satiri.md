@@ -8,3 +8,7 @@ Mülakatta konuşulacaklar:
 - Karar çerçevesi: kamu verisiyle yeni hattın kârlılığını tahmin etmedim; talep araştırmasının nerede başlayacağını belirledim. İnsan karar sahipliği, orkestratör brief'i ve Codex uygulaması ayrıdır; bağımsız Sonnet denetimi yapıldı (denetim.md).
 - STAR — Durum: ajanın ilk veri hattı Ağustos dosyasında ad eşleştirme kontrolüyle durdu. Görev: sessizce satır kaybetmeden aynı meydanları izlemek. Eylem: ham adları karşılaştırdım, Şanlıurfa GAP/Gap farkını açık alias ile düzelttim; bütün toplam ve eşleşme kontrollerini tekrar çalıştırdım. Sonuç: 4 yayındaki yazım farkı giderildi, 638 meydan-dönem kaydı korundu. Bu, AI çıktısını çalıştırmadan doğru kabul etmeme örneğidir.
 - Karar belirsizliği: Ağırlık ızgarasında 33 senaryonun 23 tanesinde aynı üçlü kaldı; büyüme ağırlığı yükselince Konya Gaziantep'in yerini alıyor. Bu nedenle sabit üçlü iddiası yerine Konya'yı yedek aday tuttum; operasyon etkisi için O&D ve maliyet gerektiğini açıkça yazdım.
+
+**SQL (TR):** DuckDB SQL (CTE ve pencere fonksiyonları: LAG, RANK) ile havalimanı büyüme ve öncelik sıralamasını yeniden hesapladım; dört ana sayıyı pandas ile çapraz doğruladım (hepsi eşit).
+
+**SQL (EN):** Re-computed airport growth and the priority ranking in DuckDB SQL (CTEs, LAG and RANK window functions) and cross-checked four headline numbers against pandas (all equal).

@@ -7550,6 +7550,28 @@
     "qa_status": "Yerel veri ve teslim kontrolleri uygulandı; bağımsız Sonnet QA ve insanın nihai karar onayı bekliyor.",
     "no_actions": "Git commit/push, klasör dışına yazma, indirilmiş kod çalıştırma veya kurum adına işlem yapılmadı."
   },
+  "sql_kontrol": {
+    "top3_total_int26": {
+      "sql": 4377755.0,
+      "pandas": 4377755,
+      "esit": true
+    },
+    "top3_increment": {
+      "sql": 469454.0,
+      "pandas": 469454,
+      "esit": true
+    },
+    "top3_growth_pct": {
+      "sql": 12.011715576666182,
+      "pandas": 12.011715576666182,
+      "esit": true
+    },
+    "ankara_share_of_top3_int26_pct": {
+      "sql": 84.57590705738444,
+      "pandas": 84.57590705738444,
+      "esit": true
+    }
+  },
   "document_checks": {
     "case_tr_words": 330,
     "case_en_words": 289

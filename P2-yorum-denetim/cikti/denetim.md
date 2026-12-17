@@ -37,3 +37,18 @@ Tek veri seti ve sabit model; ürün/hizmet alanları karışık, yorum dönemi 
 
 ## Yeniden üretim ve kaynak izi
 `python analiz/run.py` ağ gerektirmeden ham CSV'den tüm analitik çıktıları üretir. SHA-256: `6bfe241729718ce142c995064c0ee2194f470a5dd881f202f1588d7246c7a95b`. Paket sürümleri `sayilar.json/versions`; bölme anahtarları `bolumler.csv`, tahminler `test-tahminleri.csv`, tekrarlar `tekrarlar.csv`, HTTP indirme izi `veri/http-log.json`, kaynak/lisans `veri/KAYNAK.md`. İnsan denetimi (pilot) yapılmadı; bağımsız ikinci model denetimi tamamlandı.
+
+
+## SQL çapraz kontrolü
+
+DuckDB ham CSV’yi doğrudan, tahmin ve rastgele tekrar CSV’lerini ayrı tablolara yükler. Model SQL’de yeniden eğitilmez. Bağımsız SQL sıralaması olasılığın 0,5’e uzaklığını ve eşitlikte dışa aktarım sırasını kullanır; pandas aynı kararlı sırayı yeniden hesaplar. Mutlak tolerans 1e-9; uyuşmazlıkta betik durur. Ana oran tekrarlı rastgele ortalamayı payda alır.
+
+| Sayı | SQL | pandas | Eşit |
+|---|---:|---:|---|
+| uncertainty_errors_200 | 49 | 49 | True |
+| random_mean_200 | 2.916 | 2.916 | True |
+| yield_ratio_200 | 16.8038408779 | 16.8038408779 | True |
+| errors_caught_share_200 | 0.662162162162 | 0.662162162162 | True |
+| total_errors | 74 | 74 | True |
+
+Sonuç: tüm kontroller geçti; yöntem ve önceki analiz sonuçları değişmedi. Sorgu çıktıları `sql/` altında. Bu SQL/görsel eklemesi için yeni Claude Sonnet incelemesi yapılmadı. `dashboard.png` tarayıcı başlatmama sınırı nedeniyle üretilmedi; HTML bağımsız ve çevrimdışıdır.

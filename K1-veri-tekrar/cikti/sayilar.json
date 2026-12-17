@@ -297,10 +297,33 @@
   "versions": {
     "python": "3.13.1",
     "pandas": "2.2.3",
-    "matplotlib": "3.10.3"
+    "matplotlib": "3.10.3",
+    "duckdb": "2.0.1"
   },
   "train_distinct_dates": 338,
   "pooled_distinct_dates": 356,
   "checklist_items": 5,
-  "independent_model_reviews_completed": 0
+  "independent_model_reviews_completed": 0,
+  "sql_kontrol": {
+    "train_rows": {
+      "sql": 1050,
+      "pandas": 1050,
+      "esit": true
+    },
+    "train_distinct_headlines": {
+      "sql": 15,
+      "pandas": 15,
+      "esit": true
+    },
+    "train_excess_repetitions": {
+      "sql": 1035,
+      "pandas": 1035,
+      "esit": true
+    },
+    "test_seen_rows": {
+      "sql": 225,
+      "pandas": 225,
+      "esit": true
+    }
+  }
 }

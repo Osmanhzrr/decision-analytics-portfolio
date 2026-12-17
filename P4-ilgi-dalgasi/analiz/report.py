@@ -13,14 +13,15 @@ def generate(R,peaks,s):
  m.to_csv(O/'matched-events.csv',index=False,encoding='utf-8-sig')
  def wr(name,txt):(O/name).write_text(txt,encoding='utf-8')
  def n(x):return f'{x:.1f}'.rstrip('0').rstrip('.')
+ def nt(x):return n(x).replace('.',',')
  x=s['recommend_days']; h=s['summary']['half_life'];t=s['summary']['t70'];a=s['summary']['share3'];b=s['summary']['share7'];en=s['by_language']['en'];tr=s['by_language']['tr']
- hook=f'Olay günü üretime başla; ilk {x} gün içinde yayınla: tarihi belirgin eşlemelerde ek ilginin %70 eşiğine ulaşma süresinin medyanı {n(clean.event_t70.median())} gün.'
+ hook=f'Olay günü üretime başla; ilk {x} gün içinde yayınla: tarihi belirgin eşlemelerde ek ilginin %70 eşiğine ulaşma süresinin medyanı {nt(clean.event_t70.median())} gün.'
  limit='Wikipedia görüntülenmesi sosyal medya erişimi değildir. Bu bir açık veriyle dışarıdan bakıştır; ek görüntülenme, sabit geçmiş medyana göre pozitif farktır, içerik yayınlamanın nedensel getirisi değildir. Eşlemeler yorumdur; eşleşmeyen büyük tepeler saklanır. Dil, ülke veya hedef kitle demek değildir. Tepe ve sonrasını görmek geriye dönük bilgi gerektirir; pencere bir son tarih önerisi, optimum yayın günü testi değildir.'
  method='Önce API’den günlük kullanıcı görüntülenmelerini aldık. Önceki günlerden hesaplanan hareketli medyanı baz aldık; eşik aşan günleri sayfa içinde ayırdık. Ham veriyi kontrol edip kısa seriyi dışladık. Büyük tepeleri haber tarihleriyle eşledik ve baz üzerindeki ilginin kümülatif dağılımını ölçtük.'
- evidence=f'''- {s['pages']} sayfa, {s['rows']:,} günlük kayıt; {s['start']}–{s['end']}. Kısmi seriler sıfırla doldurulmadı.
+ evidence=f'''- {s['pages']} sayfa, {format(s['rows'],',').replace(',','.')} günlük kayıt; {s['start']}–{s['end']}. Kısmi seriler sıfırla doldurulmadı.
 - {s['spikes']} ayrık tepe; {len(m)} kaynaklı sayfa-tepe eşlemesi, {s['distinct_events']} farklı olay kaynağı. Aynı olayın iki dilde görünmesi bağımsız olay değildir.
-- Ek ilgi yarı ömrü medyan {n(h['median'])} gün; gözlenen aralık {n(h['min'])}–{n(h['max'])}. İlk üç günlük ek ilgi medyan %{n(a['median'])}; ilk hafta %{n(b['median'])}.
-- Tepe dahil %70 süresi medyan {n(t['median'])} gün (çeyrekler {n(t['p25'])}–{n(t['p75'])}); EN {n(en['t70']['median'])}, TR {n(tr['t70']['median'])}. Bkz. pencere.png. Bu fark ülke karşılaştırması değildir.'''
+- Ek ilgi yarı ömrü medyan {nt(h['median'])} gün; gözlenen aralık {nt(h['min'])}–{nt(h['max'])}. İlk üç günlük ek ilgi medyan %{nt(a['median'])}; ilk hafta %{nt(b['median'])}.
+- Tepe dahil %70 süresi medyan {nt(t['median'])} gün (çeyrekler {nt(t['p25'])}–{nt(t['p75'])}); EN {nt(en['t70']['median'])}, TR {nt(tr['t70']['median'])}. Bkz. pencere.png. Bu fark ülke karşılaştırması değildir.'''
  wr('karar-notu.md',f'''# Soru
 {hook}
 
@@ -60,8 +61,8 @@ Run a prospective pilot using the team's own publishing delays and reach. No com
 ''')
  plt.rcParams.update({'font.family':'DejaVu Sans'})
  fig,ax=plt.subplots(figsize=(9,5)); ax.boxplot([peaks[peaks.language==l].t70 for l in ['en','tr']],tick_labels=['İngilizce','Türkçe'],showmeans=True);ax.set(title=f'İlk {x} günde yayını hedefle; dil bazında pencere değişiyor',ylabel='Tepe dahil %70 ek ilgiye ulaşan gün (28 günlük pencere)');fig.tight_layout();fig.savefig(O/'pencere.png',dpi=160);plt.close(fig)
- fig,ax=plt.subplots(figsize=(9,5));ax.hist(peaks.half_life,bins=range(1,int(peaks.half_life.max())+2),align='left',color='#267b88');ax.set(title=f'Üretime hemen başla: ek ilgi yarı ömrü medyan {n(h["median"])} gün',xlabel='Tepeden sonra ilk yarılanma günü',ylabel='Sayfa-tepe sayısı');fig.tight_layout();fig.savefig(O/'yari-omur.png',dpi=160);plt.close(fig)
- table=m[['page','peak','event','half_life','t70','event_t70']].to_html(index=False)
+ fig,ax=plt.subplots(figsize=(9,5));ax.hist(peaks.half_life,bins=range(1,int(peaks.half_life.max())+2),align='left',color='#267b88');ax.set(title=f'Üretime hemen başla: ek ilgi yarı ömrü medyan {nt(h["median"])} gün',xlabel='Tepeden sonra ilk yarılanma günü',ylabel='Sayfa-tepe sayısı');fig.tight_layout();fig.savefig(O/'yari-omur.png',dpi=160);plt.close(fig)
+ table=m[['page','peak','event','half_life','t70','event_t70']].to_html(index=False,decimal=',')
  wr('pano.html','<!doctype html><html lang="tr"><meta charset="utf-8"><title>İlgi dalgası</title><style>body{max-width:1050px;margin:40px auto;font:17px system-ui;color:#183341}img{width:100%}td,th{padding:8px;border-bottom:1px solid #ccc}table{font-size:13px}</style><h1>'+hook+'</h1><p>'+limit+'</p>'+''.join('<img alt="İlgi penceresi grafiği" src="data:image/png;base64,'+base64.b64encode((O/f).read_bytes()).decode()+'">' for f in ['pencere.png','yari-omur.png'])+table+'</html>')
  lines=['# Olay eşlemeleri','Gerçek: kaynak olayın varlığını/tarihini bildirir. Çıkarım: sayfa tepesini bu olaya bağlamak. Kaynaklar yerleşik web aramasıyla bulundu; Python erişim durumu veri/source-log.json içinde.','|Sayfa|Tepe|Olay tarihi|Olay ve kaynak|Yarı ömür|Tepe %70 günü|','|---|---|---|---|---|---|']
  for _,r in m.iterrows():lines.append(f'|{r.page}|{r.peak}|{r.event_date}|[{r.event}]({r.url})|{r.half_life}|{r.t70}|')
@@ -95,7 +96,7 @@ Orkestratörün brief'i uygulandı; Codex ham veri hattını, hesapları ve tesl
 ## Denetim izi
 Ham HTTP kayıtları veri/download-log.json ve veri/source-log.json; hesaplanmış kalite tablosu sayilar.json; tepe detayları spikes.csv; kaynaklı eşlemeler matched-events.csv. API çağrıları sırayla ve aralarında bekleyerek yapıldı. Ağdan kod indirilmedi. Hiçbir commit/push yapılmadı. Sonnet QA sonucu bu raporun kanıtı değildir.
 ''')
- wr('cv-satiri.md',f'''TR: Codex + Claude çoklu model iş akışıyla (cross-model verification) tekrar üretilebilir bir hatla {s['pages']} Wikipedia sayfasındaki {s['rows']:,} günlük kaydı denetleyip içerik ekipleri için ilk {x} günlük geçici yayın penceresi önerisi geliştirdim.
+ wr('cv-satiri.md',f'''TR: Codex + Claude çoklu model iş akışıyla (cross-model verification) tekrar üretilebilir bir hatla {s['pages']} Wikipedia sayfasındaki {format(s['rows'],',').replace(',','.')} günlük kaydı denetleyip içerik ekipleri için ilk {x} günlük geçici yayın penceresi önerisi geliştirdim.
 
 EN: Built and audited an AI-agent-assisted reproducible pipeline across {s['rows']:,} daily observations from {s['pages']} Wikipedia articles, deriving a provisional {x}-day content-timing deadline from event/anomaly detection and half-life analysis, verified by a second model.
 
@@ -124,55 +125,41 @@ We compared daily views with a preceding median, separated candidate peaks, and 
 
 The resulting deadline is a planning heuristic, not an optimal posting time. Wikipedia is not social media, language editions are not national audiences, and cross-language copies of an event are not independent evidence. The next decision is whether to test the rule prospectively against the team's actual publication delays and reach. Figure: pencere.png.'''
  wr('vaka-calismasi.md',trstory+'\n\n---\n\n'+enstory)
- readme=f'''# Publish within {x} days of a dated AI event
+ readme=f'''# How fast does attention fade after an AI news event? Most of it arrives inside a week
 
-Start production immediately; the deadline is provisional.
+A story that lands after the peak reaches a smaller audience, and content teams have limited production capacity. Using Wikipedia pageviews around {s['event_aligned_n']} dated AI events, I measured when the extra attention arrives: 70% of it comes in a median of {n(clean.event_t70.median())} days, and the median half-life of a peak is {n(h['median'])} days. My recommendation is to start production on the event day and treat {x} days as a provisional deadline.
 
 ## Why it matters
-Content teams have limited production capacity and need to reach attention before it fades.
-This is an outside view using public data, with no claimed commercial uplift.
+The question every content desk faces is how long a story stays worth writing. This gives a number to plan against instead of a feeling. It comes from public data only, with no claimed commercial uplift, and Wikipedia attention is a proxy, not social reach.
 
-## Answer
-The sourced, dated sample reaches 70% of excess attention in a median {x} days.
-Median excess half-life across detected peaks is {n(h['median'])} days.
-See [decision note](cikti/decision-note.md) and [dashboard](cikti/pano.html).
+## What I found
+- Across {s['spikes']} separated peaks in {s['pages']} articles ({s['rows']:,} daily records, {s['start']} to {s['end']}), extra attention has a median half-life of {n(h['median'])} days.
+- Across the peaks, a median {n(a['median'])}% of the extra attention arrives in the first three days and {n(b['median'])}% within a week.
+- Only {s['event_aligned_n']} peaks could be tied to a dated, sourced event ({s['distinct_events']} distinct events), and the {n(clean.event_t70.median())}-day figure rests on that small sample.
+- The English and Turkish editions differ (peak-inclusive 70% window: English {n(en['t70']['median'])} days, Turkish {n(tr['t70']['median'])}), so this is not a country comparison.
 
-## How this was built
-The candidate owns the decision framing and final decision.
-Claude's orchestrator brief defined the worker task (context engineering).
-Codex implemented the reproducible pipeline and agentic coding work.
-Independent Claude Sonnet cross-model verification re-ran the pipeline and opened event sources (QA gate).
-Raw responses, source logs, and derived tables provide an audit trail.
+## What the checks caught
+- The independent Sonnet review found a Musk-bid source dated four days after the event (the February 14 rejection, not the February 10 bid); I replaced it.
+- A news date for the Ghibli image wave was not the date the development began, so it stays visible as context but is excluded from event timing.
+- A short article series and a missing page (the Turkish Gemini article returned 404) were reported, not padded with zeros. Large peaks I could not explain stay listed as unexplained.
 
-## What we caught
-Sonnet caught a Musk-bid source dated 4 days after the event (Feb 14 rejection vs Feb 10 bid); fixed.
-A news date for the Ghibli wave was not an event onset date; we excluded it from event timing.
-A short article series and a missing title were not silently treated as complete data.
-Unexplained large peaks remain visible in the report.
+## How it was made
+I framed the question and own the conclusion. Claude Opus wrote the briefs, OpenAI Codex built the pipeline, and Claude Sonnet re-ran it and opened the event sources independently (multi-agent workflow, cross-model verification). Raw API responses and source logs stay in `veri/` for data lineage.
 
-## Data & method
-Wikimedia CC0 daily user pageviews, {s['start']} to {s['end']}.
-{s['pages']} eligible articles, {s['rows']:,} records; preceding median baseline and separated peaks.
-Event detection (3x rolling-median anomaly threshold) and decay/half-life analysis; positive excess accumulated over a fixed post-peak window.
-Definitions and censoring rules: [method](cikti/yöntem.md).
-
-## Limits
-Wikipedia attention is not social reach; event matches are interpretive.
-Language samples differ. Historical peaks do not provide a real-time forecast.
-The recommendation needs a prospective publishing pilot.
+## Data, method and limits
+Wikimedia CC0 daily user pageviews. A peak is a day above three times the rolling median of the preceding days; extra attention is the positive excess over that baseline within a fixed window. Definitions and censoring rules: [method](cikti/yöntem.md).
+Event matches are interpretive and the sample is small; past peaks are not a real-time forecast. The deadline needs a prospective test against a team's own publishing delays and reach.
 
 ## How to run
-Install pandas, numpy, matplotlib. Run `python analiz/run.py` offline.
-Optional refresh scripts use the network; the main run never downloads data.
-All reported results are generated in `cikti/sayilar.json`.
+Install pandas, numpy and matplotlib, then `python analiz/run.py` (offline; refresh scripts that use the network are optional). See the [decision note](cikti/decision-note.md), [dashboard](cikti/pano.html) and [numbers](cikti/sayilar.json).
 '''
- (R/'README.md').write_text(readme,encoding='utf-8')
+ # README is maintained separately; analysis must not overwrite it.
  logs=json.loads((V/'download-log.json').read_text(encoding='utf-8'));src=json.loads((V/'source-log.json').read_text(encoding='utf-8')) if (V/'source-log.json').exists() else []
  lines=['# Kaynak ve kullanım koşulları','Wikimedia Foundation; API verisi CC0 1.0. Politika: https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html . Kişisel bilgi içermeyen InterestWindowResearch istemci adı; sıralı çağrılar ve bekleme.','API URLleri dokümante edilmiş şablondan oluşturuldu (URL tahmini, başarılı yanıtlarla doğrulandı). Bugünün kısmi gününü kullanmamak için son tamamlanmış UTC gün hedeflendi.','|Dosya|Sayfa URL|Doğrudan URL|İndirme|Durum|','|---|---|---|---|---|']
  for q in logs:lines.append(f'|{q["file"]}|https://{q["file"][:2]}.wikipedia.org/wiki/{q["file"][3:-5]}|{q["url"]}|{q.get("downloaded","2026-12-16")}|{q["status"]}|')
  lines+=['','events.json: web aramasıyla bulunan kaynaklı analist eşlemesi, türetilmiş proje verisi; kaynak sayfalar kendi yayıncı haklarına tabidir, CC0 değiller. download-log.json ve source-log.json: yerel erişim kayıtları. source-*.html: yalnız denetim için sayfa kopyaları; yayıncı hakları saklıdır, analiz bunların metnini kullanmaz.']
  for q in src:lines.append(f'- {q.get("file","dosya yok")} | {q["url"]} | 2026-12-16 | {q["status"]}')
- (V/'KAYNAK.md').write_text('\n'.join(lines),encoding='utf-8')
+ # Raw-data documentation is read-only during analysis.
  visits=['# ZİYARET','API adresleri URL tahmini: dokümantasyon şablonundan oluşturuldu; yanıtlarla doğrulandı.']
  for q in logs:visits.append(f'{q["url"]} | {q["status"]} | {q.get("rows",q.get("error"))}')
  for q in src:visits.append(f'{q["url"]} | {q["status"]} | {q.get("bytes",q.get("error"))}')

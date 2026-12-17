@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "run_command": "python analiz/run.py",
+  "exit_code": 0,
+  "previous_results_unchanged": true,
+  "protected_sha256": {
+    "README.md": "cc114dd856f3d703df090201e84fd11ed646c77c119d838502798ae8e19b2c18",
+    "veri\\KAYNAK.md": "63f4b74b311c8a63495955e60609a261d6a0a6e6746f9107cb74486da108d0c3",
+    "veri\\model-kayitlari.csv": "fc43d5b5b78d1dcc248ebfa9c5cf34aad3405f4b76efbcf1e2f05f8d2b94ee1a",
+    "veri\\runs-ozet.csv": "aa39de2608c09e744331f195c89ba37d5b6b674a6eeb0451a1af834f94e1454e",
+    "veri\\SISTEM.md": "2366d96b09c781229dc43745d858f402ffa822c5681e37e3a6600a57098f8446"
+  },
+  "protected_files_unchanged": true,
+  "hero_pixels": [
+    1600,
+    900
+  ],
+  "hero_dpi": [
+    199.9996,
+    199.9996
+  ],
+  "dashboard_sections": 7,
+  "recommendation_rows": 3,
+  "external_assets": [],
+  "sql_checks": 14,
+  "dashboard_screenshot": "Skipped: browser launch prohibited; HTML screenshot renderer not used.",
+  "initial_validation_fix": "Six section elements found; wrapped the decision header as the seventh section; rerun passed."
+}

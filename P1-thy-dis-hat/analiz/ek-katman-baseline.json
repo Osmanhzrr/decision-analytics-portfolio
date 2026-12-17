@@ -1,0 +1,7576 @@
+{
+  "numbers": {
+    "analysis_date": "2026-12-16",
+    "period": "2026 Ocak–Kasım / 2025 aynı dönem",
+    "files": [
+      {
+        "file": "dhmi-202601.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 146,
+        "max_rate_error_pp": 2.842170943040401e-14,
+        "sha256": "6390cbb6801bf1f28078da11bf6bd156ed9fe6728bc4dffbc68e447a6e4898cf",
+        "aliases": [],
+        "period_2025": "2025 OCAK SONU",
+        "period_2026": "2026 OCAK SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202602.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 147,
+        "max_rate_error_pp": 2.842170943040401e-14,
+        "sha256": "0b4fa2fd734030c32a1f4dff63394dd5d2ada22c6faf13de6596d152b91002c0",
+        "aliases": [],
+        "period_2025": "2025 ŞUBAT SONU",
+        "period_2026": "2026 ŞUBAT SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202603.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 147,
+        "max_rate_error_pp": 2.842170943040401e-14,
+        "sha256": "2448a33e63b250163ded4d90d5ad082077e774011d94c0ce6409c196b6dd5e93",
+        "aliases": [],
+        "period_2025": "2025 MART SONU",
+        "period_2026": "2026 MART SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202604.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 148,
+        "max_rate_error_pp": 2.842170943040401e-14,
+        "sha256": "3e782935ce02da76363c79834a59a785cd33cb4ea909abf0f592a169fe4a83c6",
+        "aliases": [],
+        "period_2025": "2025 NİSAN SONU",
+        "period_2026": "2026 NİSAN SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202605.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 148,
+        "max_rate_error_pp": 2.842170943040401e-14,
+        "sha256": "79a908598d7d789c10a53a1cdc5837e4e3a7229f0bb416e2f706d8aa06574307",
+        "aliases": [],
+        "period_2025": "2025 MAYIS SONU",
+        "period_2026": "2026 MAYIS SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202606.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 148,
+        "max_rate_error_pp": 2.842170943040401e-14,
+        "sha256": "62b7cd94d771bd90d16f52b0ae0ba616679778baccbe8e2339de9477d2d0ad13",
+        "aliases": [],
+        "period_2025": "2025 HAZİRAN SONU",
+        "period_2026": "2026 HAZİRAN SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202607.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 148,
+        "max_rate_error_pp": 2.842170943040401e-14,
+        "sha256": "02321939b711353dd53fafe3e93f732d21c84f2d8859dc32ae826a636bffb040",
+        "aliases": [],
+        "period_2025": "2025 TEMMUZ SONU",
+        "period_2026": "2026 TEMMUZ SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202608.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 148,
+        "max_rate_error_pp": 1.4210854715202004e-14,
+        "sha256": "25e722e5f971524ea511b2998b8c7ebf4172d6d56783ae3c9eeed91a86ce30ee",
+        "aliases": [
+          {
+            "raw": "Şanlıurfa Gap",
+            "canonical": "Şanlıurfa GAP"
+          }
+        ],
+        "period_2025": "2025 AĞUSTOS SONU",
+        "period_2026": "2026 YILI AĞUSTOS SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202609.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 149,
+        "max_rate_error_pp": 2.842170943040401e-14,
+        "sha256": "717831e3dda1d2e2c9fdd88ede51c85bdf3e32eaf24118e11fd9d33aeb43bc55",
+        "aliases": [
+          {
+            "raw": "Şanlıurfa Gap",
+            "canonical": "Şanlıurfa GAP"
+          }
+        ],
+        "period_2025": "2025 EYLÜL SONU",
+        "period_2026": "2026 YILI EYLÜL SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202610.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 149,
+        "max_rate_error_pp": 1.4210854715202004e-14,
+        "sha256": "761e7cfc02a33d2e17e79ff8bdaa21f56a91aa97e32d3bdeac3294350dc0feae",
+        "aliases": [
+          {
+            "raw": "Şanlıurfa Gap",
+            "canonical": "Şanlıurfa GAP"
+          }
+        ],
+        "period_2025": "2025 EKİM SONU",
+        "period_2026": "2026 YILI EKİM SONU\n(Kesin Olmayan)"
+      },
+      {
+        "file": "dhmi-202611.xlsx",
+        "sheet": "YOLCU",
+        "sheet_rows": 69,
+        "sheet_columns": 10,
+        "airports": 58,
+        "missing_numeric_cells": 0,
+        "rate_checks": 151,
+        "max_rate_error_pp": 2.2737367544323206e-13,
+        "sha256": "54de8a23914de5c95ea86bfc64672f61ac2ddf72add61b95d41f23a2837faece",
+        "aliases": [
+          {
+            "raw": "Şanlıurfa Gap",
+            "canonical": "Şanlıurfa GAP"
+          }
+        ],
+        "period_2025": "2025 KASIM SONU",
+        "period_2026": "2026 KASIM SONU\n(Kesin Olmayan)"
+      }
+    ],
+    "file_count": 11,
+    "airport_count": 58,
+    "airport_month_count": 638,
+    "numeric_fields_per_airport": 9,
+    "raw_columns_with_name": 10,
+    "numeric_missing": 0,
+    "negative_monthly_cells": 0,
+    "active_airports_2026": 52,
+    "candidate_count": 12,
+    "threshold": 50000,
+    "weights": {
+      "growth": 0.45,
+      "scale": 0.25,
+      "season": 0.3
+    },
+    "weight_scenarios": [
+      {
+        "name": "Temel",
+        "weights": {
+          "growth": 0.45,
+          "scale": 0.25,
+          "season": 0.3
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true,
+        "same_order": true
+      },
+      {
+        "name": "Büyüme ağırlıklı",
+        "weights": {
+          "growth": 0.6,
+          "scale": 0.15,
+          "season": 0.25
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Konya"
+        ],
+        "same_set": false,
+        "same_order": false
+      },
+      {
+        "name": "Sezon ağırlıklı",
+        "weights": {
+          "growth": 0.3,
+          "scale": 0.25,
+          "season": 0.45
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true,
+        "same_order": true
+      },
+      {
+        "name": "Ölçek ağırlıklı",
+        "weights": {
+          "growth": 0.35,
+          "scale": 0.4,
+          "season": 0.25
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true,
+        "same_order": true
+      },
+      {
+        "name": "Eşit ağırlık",
+        "weights": {
+          "growth": 0.3333333333333333,
+          "scale": 0.3333333333333333,
+          "season": 0.3333333333333333
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true,
+        "same_order": true
+      }
+    ],
+    "threshold_scenarios": [
+      {
+        "threshold": 25000,
+        "candidates": 16,
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ]
+      },
+      {
+        "threshold": 50000,
+        "candidates": 12,
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ]
+      },
+      {
+        "threshold": 100000,
+        "candidates": 9,
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ]
+      }
+    ],
+    "grid": [
+      {
+        "weights": {
+          "growth": 0.3,
+          "scale": 0.25,
+          "season": 0.45
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.3,
+          "scale": 0.3,
+          "season": 0.4
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Çukurova"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.3,
+          "scale": 0.35,
+          "season": 0.35
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Çukurova"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.3,
+          "scale": 0.4,
+          "season": 0.3
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Çukurova"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.35,
+          "scale": 0.2,
+          "season": 0.45
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.35,
+          "scale": 0.25,
+          "season": 0.4
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.35,
+          "scale": 0.3,
+          "season": 0.35
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.35,
+          "scale": 0.35,
+          "season": 0.3
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.35,
+          "scale": 0.4,
+          "season": 0.25
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.4,
+          "scale": 0.15,
+          "season": 0.45
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.4,
+          "scale": 0.2,
+          "season": 0.4
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.4,
+          "scale": 0.25,
+          "season": 0.35
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.4,
+          "scale": 0.3,
+          "season": 0.3
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.4,
+          "scale": 0.35,
+          "season": 0.25
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.4,
+          "scale": 0.4,
+          "season": 0.2
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.45,
+          "scale": 0.15,
+          "season": 0.4
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.45,
+          "scale": 0.2,
+          "season": 0.35
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.45,
+          "scale": 0.25,
+          "season": 0.3
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.45,
+          "scale": 0.3,
+          "season": 0.25
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Gaziantep"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.45,
+          "scale": 0.35,
+          "season": 0.2
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Gaziantep"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.45,
+          "scale": 0.4,
+          "season": 0.15
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Gaziantep"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.5,
+          "scale": 0.15,
+          "season": 0.35
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Gaziantep",
+          "Diyarbakır"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.5,
+          "scale": 0.2,
+          "season": 0.3
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Gaziantep"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.5,
+          "scale": 0.25,
+          "season": 0.25
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Gaziantep"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.5,
+          "scale": 0.3,
+          "season": 0.2
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Gaziantep"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.5,
+          "scale": 0.35,
+          "season": 0.15
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Konya"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.55,
+          "scale": 0.15,
+          "season": 0.3
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Gaziantep"
+        ],
+        "same_set": true
+      },
+      {
+        "weights": {
+          "growth": 0.55,
+          "scale": 0.2,
+          "season": 0.25
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Konya"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.55,
+          "scale": 0.25,
+          "season": 0.2
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Konya"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.55,
+          "scale": 0.3,
+          "season": 0.15
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Konya"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.6,
+          "scale": 0.15,
+          "season": 0.25
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Konya"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.6,
+          "scale": 0.2,
+          "season": 0.2
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Konya"
+        ],
+        "same_set": false
+      },
+      {
+        "weights": {
+          "growth": 0.6,
+          "scale": 0.25,
+          "season": 0.15
+        },
+        "top3": [
+          "Ankara Esenboğa",
+          "Diyarbakır",
+          "Konya"
+        ],
+        "same_set": false
+      }
+    ],
+    "grid_runs": 33,
+    "grid_same_set": 23,
+    "grid_inclusion_count": {
+      "Ankara Esenboğa": 33,
+      "Gaziantep": 26,
+      "Diyarbakır": 30,
+      "Çukurova": 3,
+      "Konya": 7
+    },
+    "season_2025_top3": [
+      "Ankara Esenboğa",
+      "Diyarbakır",
+      "Gaziantep"
+    ],
+    "uniform_top3_benchmark_pct": 27.272727272727273,
+    "exclusions": {
+      "İstanbul Atatürk": "İstanbul kapsam dışı",
+      "İstanbul": "İstanbul kapsam dışı",
+      "İstanbul Sabiha Gökçen": "İstanbul kapsam dışı",
+      "Antalya": "Yerleşik turizm dış hat meydanı",
+      "Muğla Dalaman": "Yerleşik turizm dış hat meydanı",
+      "Muğla Milas-Bodrum": "Yerleşik turizm dış hat meydanı",
+      "Gazipaşa Alanya": "Yerleşik turizm dış hat meydanı",
+      "İzmir Adnan Menderes": "Yerleşik yüksek hacimli Ege dış hat pazarı"
+    },
+    "sheet_notes_by_file": [
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ],
+      [
+        "(*)İşaretli havalimanlarından  Zonguldak Çaycuma,Gazipaşa Alanya,Zafer ve Aydın Çıldır Havalimanları DHMİ denetimli özel şirket tarafından işletilmektedir. İstanbul Sabiha Gökçen Havalimanı Savunma Sanayii Başkanlığı denetiminde özel şirket tarafından,Eskişehir Hasan Polatkan Havalimanı, Eskişehir Teknik Üniversitesi tarafından, İstanbul ve Çukurova Havalimanı DHMİ denetimi ve gözetimi altında özel şirket tarafından işletilmekte olduğundan DHMİ toplamında hariç tutulmuştur.",
+        "(**) Yıl içerisinde geçmiş aylarda yapılan revizeler mevcut ay verilerine yansıtılmıştır."
+      ]
+    ],
+    "airports": [
+      {
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "total25": 0,
+        "dom26": 0,
+        "int26": 0,
+        "total26": 0,
+        "int_growth_pct": null,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": null,
+        "int_increment": 0,
+        "top3_share_pct": null,
+        "top3_share_2025_pct": null,
+        "exclusion": "İstanbul kapsam dışı"
+      },
+      {
+        "airport": "İstanbul",
+        "dom25": 16604977,
+        "int25": 61135940,
+        "total25": 77740917,
+        "dom26": 16234618,
+        "int26": 62266478,
+        "total26": 78501096,
+        "int_growth_pct": 1.8492199515,
+        "dom_growth_pct": -2.2304095935,
+        "growth_gap_pp": 4.0796295449,
+        "int_share_pct": 79.319246702,
+        "int_increment": 1130538,
+        "top3_share_pct": 30.9160444244,
+        "top3_share_2025_pct": 30.4735152514,
+        "exclusion": "İstanbul kapsam dışı"
+      },
+      {
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 19441155,
+        "int25": 24766131,
+        "total25": 44207286,
+        "dom26": 21428386,
+        "int26": 25551245,
+        "total26": 46979631,
+        "int_growth_pct": 3.1701116335,
+        "dom_growth_pct": 10.221774375,
+        "growth_gap_pp": -7.0516627415,
+        "int_share_pct": 54.3879218634,
+        "int_increment": 785114,
+        "top3_share_pct": 31.5604034167,
+        "top3_share_2025_pct": 30.5742588538,
+        "exclusion": "İstanbul kapsam dışı"
+      },
+      {
+        "airport": "Ankara Esenboğa",
+        "dom25": 9479210,
+        "int25": 3289138,
+        "total25": 12768348,
+        "dom26": 9994241,
+        "int26": 3702526,
+        "total26": 13696767,
+        "int_growth_pct": 12.5682777676,
+        "dom_growth_pct": 5.4332692281,
+        "growth_gap_pp": 7.1350085395,
+        "int_share_pct": 27.0321164111,
+        "int_increment": 413388,
+        "top3_share_pct": 35.5153481704,
+        "top3_share_2025_pct": 34.0191563869,
+        "exclusion": ""
+      },
+      {
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 6935196,
+        "int25": 4800082,
+        "total25": 11735278,
+        "dom26": 7661836,
+        "int26": 4757965,
+        "total26": 12419801,
+        "int_growth_pct": -0.8774225107,
+        "dom_growth_pct": 10.477569776,
+        "growth_gap_pp": -11.3549922867,
+        "int_share_pct": 38.3095107563,
+        "int_increment": -42117,
+        "top3_share_pct": 40.7506570561,
+        "top3_share_2025_pct": 41.0925480023,
+        "exclusion": "Yerleşik yüksek hacimli Ege dış hat pazarı"
+      },
+      {
+        "airport": "Antalya",
+        "dom25": 6346658,
+        "int25": 31582483,
+        "total25": 37929141,
+        "dom26": 6887671,
+        "int26": 29542805,
+        "total26": 36430476,
+        "int_growth_pct": -6.4582572561,
+        "dom_growth_pct": 8.5243761362,
+        "growth_gap_pp": -14.9826333923,
+        "int_share_pct": 81.0936563113,
+        "int_increment": -2039678,
+        "top3_share_pct": 48.4206763711,
+        "top3_share_2025_pct": 46.4872188802,
+        "exclusion": "Yerleşik turizm dış hat meydanı"
+      },
+      {
+        "airport": "Gazipaşa Alanya",
+        "dom25": 403178,
+        "int25": 551716,
+        "total25": 954894,
+        "dom26": 382848,
+        "int26": 485631,
+        "total26": 868479,
+        "int_growth_pct": -11.9780829267,
+        "dom_growth_pct": -5.0424378314,
+        "growth_gap_pp": -6.9356450953,
+        "int_share_pct": 55.917414238,
+        "int_increment": -66085,
+        "top3_share_pct": 51.9952391837,
+        "top3_share_2025_pct": 49.9492492514,
+        "exclusion": "Yerleşik turizm dış hat meydanı"
+      },
+      {
+        "airport": "Muğla Dalaman",
+        "dom25": 1867394,
+        "int25": 3615736,
+        "total25": 5483130,
+        "dom26": 2124462,
+        "int26": 3189796,
+        "total26": 5314258,
+        "int_growth_pct": -11.7801742163,
+        "dom_growth_pct": 13.7661361234,
+        "growth_gap_pp": -25.5463103396,
+        "int_share_pct": 60.0233560358,
+        "int_increment": -425940,
+        "top3_share_pct": 53.2201118818,
+        "top3_share_2025_pct": 51.4546692568,
+        "exclusion": "Yerleşik turizm dış hat meydanı"
+      },
+      {
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 2437034,
+        "int25": 1811458,
+        "total25": 4248492,
+        "dom26": 2656577,
+        "int26": 1776558,
+        "total26": 4433135,
+        "int_growth_pct": -1.9266248514,
+        "dom_growth_pct": 9.00861457,
+        "growth_gap_pp": -10.9352394214,
+        "int_share_pct": 40.07452965,
+        "int_increment": -34900,
+        "top3_share_pct": 59.173694301,
+        "top3_share_2025_pct": 57.229756362,
+        "exclusion": "Yerleşik turizm dış hat meydanı"
+      },
+      {
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "total25": 0,
+        "dom26": 0,
+        "int26": 0,
+        "total26": 0,
+        "int_growth_pct": null,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": null,
+        "int_increment": 0,
+        "top3_share_pct": null,
+        "top3_share_2025_pct": null,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Çukurova",
+        "dom25": 3800193,
+        "int25": 1194204,
+        "total25": 4994397,
+        "dom26": 3837723,
+        "int26": 1067723,
+        "total26": 4905446,
+        "int_growth_pct": -10.5912390178,
+        "dom_growth_pct": 0.9875814202,
+        "growth_gap_pp": -11.578820438,
+        "int_share_pct": 21.7660738697,
+        "int_increment": -126481,
+        "top3_share_pct": 35.3449349691,
+        "top3_share_2025_pct": 33.849660527,
+        "exclusion": ""
+      },
+      {
+        "airport": "Trabzon",
+        "dom25": 2806172,
+        "int25": 827157,
+        "total25": 3633329,
+        "dom26": 2825790,
+        "int26": 838304,
+        "total26": 3664094,
+        "int_growth_pct": 1.3476280803,
+        "dom_growth_pct": 0.699101837,
+        "growth_gap_pp": 0.6485262433,
+        "int_share_pct": 22.8788890241,
+        "int_increment": 11147,
+        "top3_share_pct": 70.3357016071,
+        "top3_share_2025_pct": 68.3981396518,
+        "exclusion": ""
+      },
+      {
+        "airport": "Erzurum",
+        "dom25": 1139846,
+        "int25": 12439,
+        "total25": 1152285,
+        "dom26": 1120248,
+        "int26": 14797,
+        "total26": 1135045,
+        "int_growth_pct": 18.9565077579,
+        "dom_growth_pct": -1.7193550708,
+        "growth_gap_pp": 20.6758628286,
+        "int_share_pct": 1.303648754,
+        "int_increment": 2358,
+        "top3_share_pct": 48.3408799081,
+        "top3_share_2025_pct": 44.553420693,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Gaziantep",
+        "dom25": 2400268,
+        "int25": 422137,
+        "total25": 2822405,
+        "dom26": 2414380,
+        "int26": 445169,
+        "total26": 2859549,
+        "int_growth_pct": 5.4560486288,
+        "dom_growth_pct": 0.5879343473,
+        "growth_gap_pp": 4.8681142814,
+        "int_share_pct": 15.5678045734,
+        "int_increment": 23032,
+        "top3_share_pct": 34.1041267474,
+        "top3_share_2025_pct": 31.9114410724,
+        "exclusion": ""
+      },
+      {
+        "airport": "Adıyaman",
+        "dom25": 356394,
+        "int25": 2083,
+        "total25": 358477,
+        "dom26": 340788,
+        "int26": 2456,
+        "total26": 343244,
+        "int_growth_pct": 17.9068650984,
+        "dom_growth_pct": -4.378861597,
+        "growth_gap_pp": 22.2857266954,
+        "int_share_pct": 0.7155259815,
+        "int_increment": 373,
+        "top3_share_pct": 80.5781758958,
+        "top3_share_2025_pct": 77.1003360538,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 361788,
+        "int25": 901,
+        "total25": 362689,
+        "dom26": 368166,
+        "int26": 1965,
+        "total26": 370131,
+        "int_growth_pct": 118.0910099889,
+        "dom_growth_pct": 1.762910876,
+        "growth_gap_pp": 116.3280991129,
+        "int_share_pct": 0.5308931162,
+        "int_increment": 1064,
+        "top3_share_pct": 55.7251908397,
+        "top3_share_2025_pct": 67.9245283019,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Amasya Merzifon",
+        "dom25": 125253,
+        "int25": 12699,
+        "total25": 137952,
+        "dom26": 120327,
+        "int26": 12842,
+        "total26": 133169,
+        "int_growth_pct": 1.1260729191,
+        "dom_growth_pct": -3.932839932,
+        "growth_gap_pp": 5.0589128511,
+        "int_share_pct": 9.6433854726,
+        "int_increment": 143,
+        "top3_share_pct": 70.8845974147,
+        "top3_share_2025_pct": 75.2500196866,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "total25": 0,
+        "dom26": 0,
+        "int26": 0,
+        "total26": 0,
+        "int_growth_pct": null,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": null,
+        "int_increment": 0,
+        "top3_share_pct": null,
+        "top3_share_2025_pct": null,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 219030,
+        "int25": 51970,
+        "total25": 271000,
+        "dom26": 277978,
+        "int26": 71956,
+        "total26": 349934,
+        "int_growth_pct": 38.4568020012,
+        "dom_growth_pct": 26.9132082363,
+        "growth_gap_pp": 11.5435937648,
+        "int_share_pct": 20.5627346871,
+        "int_increment": 19986,
+        "top3_share_pct": 55.6034243149,
+        "top3_share_2025_pct": 53.0940927458,
+        "exclusion": ""
+      },
+      {
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "total25": 0,
+        "dom26": 0,
+        "int26": 0,
+        "total26": 0,
+        "int_growth_pct": null,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": null,
+        "int_increment": 0,
+        "top3_share_pct": null,
+        "top3_share_2025_pct": null,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Batman",
+        "dom25": 670966,
+        "int25": 3370,
+        "total25": 674336,
+        "dom26": 759457,
+        "int26": 4179,
+        "total26": 763636,
+        "int_growth_pct": 24.0059347181,
+        "dom_growth_pct": 13.1885967396,
+        "growth_gap_pp": 10.8173379785,
+        "int_share_pct": 0.5472502606,
+        "int_increment": 809,
+        "top3_share_pct": 65.4941373534,
+        "top3_share_2025_pct": 72.3738872404,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Bingöl",
+        "dom25": 172959,
+        "int25": 667,
+        "total25": 173626,
+        "dom26": 40001,
+        "int26": 163,
+        "total26": 40164,
+        "int_growth_pct": -75.5622188906,
+        "dom_growth_pct": -76.872553611,
+        "growth_gap_pp": 1.3103347204,
+        "int_share_pct": 0.4058360721,
+        "int_increment": -504,
+        "top3_share_pct": 100.0,
+        "top3_share_2025_pct": 100.0,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Bursa Yenişehir",
+        "dom25": 181263,
+        "int25": 47070,
+        "total25": 228333,
+        "dom26": 136439,
+        "int26": 31117,
+        "total26": 167556,
+        "int_growth_pct": -33.892075632,
+        "dom_growth_pct": -24.7287091133,
+        "growth_gap_pp": -9.1633665188,
+        "int_share_pct": 18.5711045859,
+        "int_increment": -15953,
+        "top3_share_pct": 59.2827072019,
+        "top3_share_2025_pct": 39.5071170597,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Çanakkale",
+        "dom25": 178742,
+        "int25": 2685,
+        "total25": 181427,
+        "dom26": 109591,
+        "int26": 2296,
+        "total26": 111887,
+        "int_growth_pct": -14.4878957169,
+        "dom_growth_pct": -38.6876055991,
+        "growth_gap_pp": 24.1997098822,
+        "int_share_pct": 2.0520703924,
+        "int_increment": -389,
+        "top3_share_pct": 67.1602787456,
+        "top3_share_2025_pct": 85.251396648,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "total25": 0,
+        "dom26": 0,
+        "int26": 0,
+        "total26": 0,
+        "int_growth_pct": null,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": null,
+        "int_increment": 0,
+        "top3_share_pct": null,
+        "top3_share_2025_pct": null,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Denizli Çardak",
+        "dom25": 390202,
+        "int25": 28447,
+        "total25": 418649,
+        "dom26": 414354,
+        "int26": 12393,
+        "total26": 426747,
+        "int_growth_pct": -56.4347734383,
+        "dom_growth_pct": 6.1896146099,
+        "growth_gap_pp": -62.6243880482,
+        "int_share_pct": 2.9040625945,
+        "int_increment": -16054,
+        "top3_share_pct": 53.0783506818,
+        "top3_share_2025_pct": 47.0137448589,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Diyarbakır",
+        "dom25": 1924130,
+        "int25": 197026,
+        "total25": 2121156,
+        "dom26": 2000727,
+        "int26": 230060,
+        "total26": 2230787,
+        "int_growth_pct": 16.7663151056,
+        "dom_growth_pct": 3.9808640788,
+        "growth_gap_pp": 12.7854510268,
+        "int_share_pct": 10.3129523348,
+        "int_increment": 33034,
+        "top3_share_pct": 38.3221768234,
+        "top3_share_2025_pct": 36.3231248668,
+        "exclusion": ""
+      },
+      {
+        "airport": "Elazığ",
+        "dom25": 937602,
+        "int25": 76137,
+        "total25": 1013739,
+        "dom26": 1042228,
+        "int26": 75857,
+        "total26": 1118085,
+        "int_growth_pct": -0.3677581202,
+        "dom_growth_pct": 11.1588925792,
+        "growth_gap_pp": -11.5266506994,
+        "int_share_pct": 6.7845467921,
+        "int_increment": -280,
+        "top3_share_pct": 39.7418827531,
+        "top3_share_2025_pct": 39.7888017652,
+        "exclusion": ""
+      },
+      {
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 426483,
+        "int25": 2498,
+        "total25": 428981,
+        "dom26": 410178,
+        "int26": 3482,
+        "total26": 413660,
+        "int_growth_pct": 39.3915132106,
+        "dom_growth_pct": -3.823130113,
+        "growth_gap_pp": 43.2146433236,
+        "int_share_pct": 0.8417540976,
+        "int_increment": 984,
+        "top3_share_pct": 72.5157955198,
+        "top3_share_2025_pct": 74.9799839872,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 100080,
+        "total25": 100080,
+        "dom26": 13,
+        "int26": 106625,
+        "total26": 106638,
+        "int_growth_pct": 6.5397681855,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": 99.9878092237,
+        "int_increment": 6545,
+        "top3_share_pct": 37.7444314185,
+        "top3_share_2025_pct": 36.9314548361,
+        "exclusion": ""
+      },
+      {
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 167693,
+        "int25": 0,
+        "total25": 167693,
+        "dom26": 4441,
+        "int26": 0,
+        "total26": 4441,
+        "int_growth_pct": null,
+        "dom_growth_pct": -97.351708181,
+        "growth_gap_pp": null,
+        "int_share_pct": 0.0,
+        "int_increment": 0,
+        "top3_share_pct": null,
+        "top3_share_2025_pct": null,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Hatay",
+        "dom25": 414053,
+        "int25": 18842,
+        "total25": 432895,
+        "dom26": 891227,
+        "int26": 140049,
+        "total26": 1031276,
+        "int_growth_pct": 643.2809680501,
+        "dom_growth_pct": 115.2446667456,
+        "growth_gap_pp": 528.0363013045,
+        "int_share_pct": 13.5801667061,
+        "int_increment": 121207,
+        "top3_share_pct": 35.9309955801,
+        "top3_share_2025_pct": 100.0,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 356029,
+        "int25": 0,
+        "total25": 356029,
+        "dom26": 330681,
+        "int26": 2018,
+        "total26": 332699,
+        "int_growth_pct": null,
+        "dom_growth_pct": -7.119644748,
+        "growth_gap_pp": null,
+        "int_share_pct": 0.6065542728,
+        "int_increment": 2018,
+        "top3_share_pct": 100.0,
+        "top3_share_2025_pct": null,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 53426,
+        "int25": 9713,
+        "total25": 63139,
+        "dom26": 42146,
+        "int26": 10585,
+        "total26": 52731,
+        "int_growth_pct": 8.9776588078,
+        "dom_growth_pct": -21.1133156141,
+        "growth_gap_pp": 30.0909744219,
+        "int_share_pct": 20.0735810055,
+        "int_increment": 872,
+        "top3_share_pct": 56.1076995749,
+        "top3_share_2025_pct": 53.9586121693,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Kahramanmaraş",
+        "dom25": 299736,
+        "int25": 1995,
+        "total25": 301731,
+        "dom26": 315975,
+        "int26": 1727,
+        "total26": 317702,
+        "int_growth_pct": -13.4335839599,
+        "dom_growth_pct": 5.4177676355,
+        "growth_gap_pp": -18.8513515954,
+        "int_share_pct": 0.543591164,
+        "int_increment": -268,
+        "top3_share_pct": 100.0,
+        "top3_share_2025_pct": 100.0,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Kapadokya",
+        "dom25": 702969,
+        "int25": 5465,
+        "total25": 708434,
+        "dom26": 779920,
+        "int26": 6108,
+        "total26": 786028,
+        "int_growth_pct": 11.7657822507,
+        "dom_growth_pct": 10.9465709014,
+        "growth_gap_pp": 0.8192113493,
+        "int_share_pct": 0.7770715547,
+        "int_increment": 643,
+        "top3_share_pct": 59.80681074,
+        "top3_share_2025_pct": 72.1500457457,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Kars Harakani",
+        "dom25": 559342,
+        "int25": 302,
+        "total25": 559644,
+        "dom26": 572160,
+        "int26": 5047,
+        "total26": 577207,
+        "int_growth_pct": 1571.1920529801,
+        "dom_growth_pct": 2.2916212264,
+        "growth_gap_pp": 1568.9004317538,
+        "int_share_pct": 0.8743830203,
+        "int_increment": 4745,
+        "top3_share_pct": 84.1093719041,
+        "top3_share_2025_pct": 100.0,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Kastamonu",
+        "dom25": 51802,
+        "int25": 2773,
+        "total25": 54575,
+        "dom26": 40212,
+        "int26": 3994,
+        "total26": 44206,
+        "int_growth_pct": 44.0317345835,
+        "dom_growth_pct": -22.3736535269,
+        "growth_gap_pp": 66.4053881104,
+        "int_share_pct": 9.0349726282,
+        "int_increment": 1221,
+        "top3_share_pct": 81.1216825238,
+        "top3_share_2025_pct": 71.5470609448,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Kayseri",
+        "dom25": 2044867,
+        "int25": 508108,
+        "total25": 2552975,
+        "dom26": 2125241,
+        "int26": 493441,
+        "total26": 2618682,
+        "int_growth_pct": -2.8865910397,
+        "dom_growth_pct": 3.9305245769,
+        "growth_gap_pp": -6.8171156166,
+        "int_share_pct": 18.8431050429,
+        "int_increment": -14667,
+        "top3_share_pct": 42.5017377964,
+        "top3_share_2025_pct": 39.2664551631,
+        "exclusion": ""
+      },
+      {
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 3241,
+        "total25": 3241,
+        "dom26": 627,
+        "int26": 2276,
+        "total26": 2903,
+        "int_growth_pct": -29.7747608763,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": 78.4016534619,
+        "int_increment": -965,
+        "top3_share_pct": 88.3567662566,
+        "top3_share_2025_pct": 87.7815489047,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Konya",
+        "dom25": 701410,
+        "int25": 180219,
+        "total25": 881629,
+        "dom26": 765585,
+        "int26": 210647,
+        "total26": 976232,
+        "int_growth_pct": 16.8839023632,
+        "dom_growth_pct": 9.1494275816,
+        "growth_gap_pp": 7.7344747817,
+        "int_share_pct": 21.5775553352,
+        "int_increment": 30428,
+        "top3_share_pct": 43.4171860981,
+        "top3_share_2025_pct": 38.5136972239,
+        "exclusion": ""
+      },
+      {
+        "airport": "Malatya",
+        "dom25": 768719,
+        "int25": 11645,
+        "total25": 780364,
+        "dom26": 766813,
+        "int26": 12845,
+        "total26": 779658,
+        "int_growth_pct": 10.3048518678,
+        "dom_growth_pct": -0.2479449578,
+        "growth_gap_pp": 10.5527968255,
+        "int_share_pct": 1.6475172447,
+        "int_increment": 1200,
+        "top3_share_pct": 47.4114441417,
+        "top3_share_2025_pct": 45.0665521683,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 768305,
+        "int25": 4628,
+        "total25": 772933,
+        "dom26": 918422,
+        "int26": 9130,
+        "total26": 927552,
+        "int_growth_pct": 97.2774416595,
+        "dom_growth_pct": 19.5387248554,
+        "growth_gap_pp": 77.7387168041,
+        "int_share_pct": 0.9843113917,
+        "int_increment": 4502,
+        "top3_share_pct": 79.9671412924,
+        "top3_share_2025_pct": 79.5592048401,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 595115,
+        "int25": 2312,
+        "total25": 597427,
+        "dom26": 566979,
+        "int26": 2793,
+        "total26": 569772,
+        "int_growth_pct": 20.8044982699,
+        "dom_growth_pct": -4.7278257144,
+        "growth_gap_pp": 25.5323239843,
+        "int_share_pct": 0.4901960784,
+        "int_increment": 481,
+        "top3_share_pct": 82.6351593269,
+        "top3_share_2025_pct": 80.1038062284,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Ordu-Giresun",
+        "dom25": 1018890,
+        "int25": 42526,
+        "total25": 1061416,
+        "dom26": 1037400,
+        "int26": 37274,
+        "total26": 1074674,
+        "int_growth_pct": -12.3500917086,
+        "dom_growth_pct": 1.8166828608,
+        "growth_gap_pp": -14.1667745694,
+        "int_share_pct": 3.4684006499,
+        "int_increment": -5252,
+        "top3_share_pct": 40.1727745882,
+        "top3_share_2025_pct": 39.6063584631,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Rize-Artvin",
+        "dom25": 1032467,
+        "int25": 30763,
+        "total25": 1063230,
+        "dom26": 1198634,
+        "int26": 28466,
+        "total26": 1227100,
+        "int_growth_pct": -7.4667620193,
+        "dom_growth_pct": 16.0941705643,
+        "growth_gap_pp": -23.5609325836,
+        "int_share_pct": 2.3197783392,
+        "int_increment": -2297,
+        "top3_share_pct": 91.4353966135,
+        "top3_share_2025_pct": 82.9372948022,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Samsun Çarşamba",
+        "dom25": 1320024,
+        "int25": 179260,
+        "total25": 1499284,
+        "dom26": 1396753,
+        "int26": 168570,
+        "total26": 1565323,
+        "int_growth_pct": -5.9634051099,
+        "dom_growth_pct": 5.8126973449,
+        "growth_gap_pp": -11.7761024548,
+        "int_share_pct": 10.7690233901,
+        "int_increment": -10690,
+        "top3_share_pct": 44.2652903838,
+        "top3_share_2025_pct": 42.6508981368,
+        "exclusion": ""
+      },
+      {
+        "airport": "Siirt",
+        "dom25": 65517,
+        "int25": 0,
+        "total25": 65517,
+        "dom26": 11326,
+        "int26": 0,
+        "total26": 11326,
+        "int_growth_pct": null,
+        "dom_growth_pct": -82.712883679,
+        "growth_gap_pp": null,
+        "int_share_pct": 0.0,
+        "int_increment": 0,
+        "top3_share_pct": null,
+        "top3_share_2025_pct": null,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Sinop",
+        "dom25": 105168,
+        "int25": 591,
+        "total25": 105759,
+        "dom26": 101020,
+        "int26": 433,
+        "total26": 101453,
+        "int_growth_pct": -26.7343485618,
+        "dom_growth_pct": -3.9441655256,
+        "growth_gap_pp": -22.7901830361,
+        "int_share_pct": 0.4267986161,
+        "int_increment": -158,
+        "top3_share_pct": 100.0,
+        "top3_share_2025_pct": 100.0,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 456210,
+        "int25": 7698,
+        "total25": 463908,
+        "dom26": 445921,
+        "int26": 14248,
+        "total26": 460169,
+        "int_growth_pct": 85.0870355937,
+        "dom_growth_pct": -2.2553210144,
+        "growth_gap_pp": 87.3423566081,
+        "int_share_pct": 3.0962537676,
+        "int_increment": 6550,
+        "top3_share_pct": 53.0530600786,
+        "top3_share_2025_pct": 69.3167056378,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Şanlıurfa GAP",
+        "dom25": 943698,
+        "int25": 20633,
+        "total25": 964331,
+        "dom26": 934933,
+        "int26": 26979,
+        "total26": 961912,
+        "int_growth_pct": 30.7565550332,
+        "dom_growth_pct": -0.9287928977,
+        "growth_gap_pp": 31.6853479309,
+        "int_share_pct": 2.8047264199,
+        "int_increment": 6346,
+        "top3_share_pct": 71.1368101116,
+        "top3_share_2025_pct": 72.122328309,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 390785,
+        "int25": 241,
+        "total25": 391026,
+        "dom26": 390292,
+        "int26": 4521,
+        "total26": 394813,
+        "int_growth_pct": 1775.9336099585,
+        "dom_growth_pct": -0.1261563264,
+        "growth_gap_pp": 1776.0597662849,
+        "int_share_pct": 1.1450990722,
+        "int_increment": 4280,
+        "top3_share_pct": 90.2676399027,
+        "top3_share_2025_pct": 100.0,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 26881,
+        "int25": 468,
+        "total25": 27349,
+        "dom26": 17935,
+        "int26": 520,
+        "total26": 18455,
+        "int_growth_pct": 11.1111111111,
+        "dom_growth_pct": -33.2800119043,
+        "growth_gap_pp": 44.3911230154,
+        "int_share_pct": 2.8176645895,
+        "int_increment": 52,
+        "top3_share_pct": 100.0,
+        "top3_share_2025_pct": 100.0,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Tokat",
+        "dom25": 155598,
+        "int25": 4100,
+        "total25": 159698,
+        "dom26": 171135,
+        "int26": 6576,
+        "total26": 177711,
+        "int_growth_pct": 60.3902439024,
+        "dom_growth_pct": 9.9853468554,
+        "growth_gap_pp": 50.4048970471,
+        "int_share_pct": 3.700389959,
+        "int_increment": 2476,
+        "top3_share_pct": 67.9744525547,
+        "top3_share_2025_pct": 82.0731707317,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "total25": 0,
+        "dom26": 0,
+        "int26": 0,
+        "total26": 0,
+        "int_growth_pct": null,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": null,
+        "int_increment": 0,
+        "top3_share_pct": null,
+        "top3_share_2025_pct": null,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Van Ferit Melen",
+        "dom25": 1036053,
+        "int25": 5051,
+        "total25": 1041104,
+        "dom26": 1579239,
+        "int26": 11447,
+        "total26": 1590686,
+        "int_growth_pct": 126.6283904177,
+        "dom_growth_pct": 52.4283989333,
+        "growth_gap_pp": 74.1999914845,
+        "int_share_pct": 0.7196266265,
+        "int_increment": 6396,
+        "top3_share_pct": 56.2156023412,
+        "top3_share_2025_pct": 64.0863195407,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Zafer",
+        "dom25": 35754,
+        "int25": 33917,
+        "total25": 69671,
+        "dom26": 30998,
+        "int26": 40002,
+        "total26": 71000,
+        "int_growth_pct": 17.9408556181,
+        "dom_growth_pct": -13.3020081669,
+        "growth_gap_pp": 31.242863785,
+        "int_share_pct": 56.3408450704,
+        "int_increment": 6085,
+        "top3_share_pct": 43.9303034848,
+        "top3_share_2025_pct": 42.064451455,
+        "exclusion": "Ölçek eşiği altında"
+      },
+      {
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 29131,
+        "int25": 102392,
+        "total25": 131523,
+        "dom26": 26380,
+        "int26": 91240,
+        "total26": 117620,
+        "int_growth_pct": -10.8914758966,
+        "dom_growth_pct": -9.4435481103,
+        "growth_gap_pp": -1.4479277863,
+        "int_share_pct": 77.5718415236,
+        "int_increment": -11152,
+        "top3_share_pct": 51.0214818062,
+        "top3_share_2025_pct": 47.1970466443,
+        "exclusion": ""
+      }
+    ],
+    "ranking": [
+      {
+        "airport": "Ankara Esenboğa",
+        "dom25": 9479210,
+        "int25": 3289138,
+        "total25": 12768348,
+        "dom26": 9994241,
+        "int26": 3702526,
+        "total26": 13696767,
+        "int_growth_pct": 12.5682777676,
+        "dom_growth_pct": 5.4332692281,
+        "growth_gap_pp": 7.1350085395,
+        "int_share_pct": 27.0321164111,
+        "int_increment": 413388,
+        "top3_share_pct": 35.5153481704,
+        "top3_share_2025_pct": 34.0191563869,
+        "exclusion": "",
+        "growth_rank": 0.75,
+        "scale_rank": 1.0,
+        "season_rank": 0.8333333333,
+        "score": 83.75
+      },
+      {
+        "airport": "Gaziantep",
+        "dom25": 2400268,
+        "int25": 422137,
+        "total25": 2822405,
+        "dom26": 2414380,
+        "int26": 445169,
+        "total26": 2859549,
+        "int_growth_pct": 5.4560486288,
+        "dom_growth_pct": 0.5879343473,
+        "growth_gap_pp": 4.8681142814,
+        "int_share_pct": 15.5678045734,
+        "int_increment": 23032,
+        "top3_share_pct": 34.1041267474,
+        "top3_share_2025_pct": 31.9114410724,
+        "exclusion": "",
+        "growth_rank": 0.5833333333,
+        "scale_rank": 0.6666666667,
+        "season_rank": 1.0,
+        "score": 72.9166666667
+      },
+      {
+        "airport": "Diyarbakır",
+        "dom25": 1924130,
+        "int25": 197026,
+        "total25": 2121156,
+        "dom26": 2000727,
+        "int26": 230060,
+        "total26": 2230787,
+        "int_growth_pct": 16.7663151056,
+        "dom_growth_pct": 3.9808640788,
+        "growth_gap_pp": 12.7854510268,
+        "int_share_pct": 10.3129523348,
+        "int_increment": 33034,
+        "top3_share_pct": 38.3221768234,
+        "top3_share_2025_pct": 36.3231248668,
+        "exclusion": "",
+        "growth_rank": 0.8333333333,
+        "scale_rank": 0.5833333333,
+        "season_rank": 0.6666666667,
+        "score": 72.0833333333
+      },
+      {
+        "airport": "Konya",
+        "dom25": 701410,
+        "int25": 180219,
+        "total25": 881629,
+        "dom26": 765585,
+        "int26": 210647,
+        "total26": 976232,
+        "int_growth_pct": 16.8839023632,
+        "dom_growth_pct": 9.1494275816,
+        "growth_gap_pp": 7.7344747817,
+        "int_share_pct": 21.5775553352,
+        "int_increment": 30428,
+        "top3_share_pct": 43.4171860981,
+        "top3_share_2025_pct": 38.5136972239,
+        "exclusion": "",
+        "growth_rank": 0.9166666667,
+        "scale_rank": 0.5,
+        "season_rank": 0.4166666667,
+        "score": 66.25
+      },
+      {
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 100080,
+        "total25": 100080,
+        "dom26": 13,
+        "int26": 106625,
+        "total26": 106638,
+        "int_growth_pct": 6.5397681855,
+        "dom_growth_pct": null,
+        "growth_gap_pp": null,
+        "int_share_pct": 99.9878092237,
+        "int_increment": 6545,
+        "top3_share_pct": 37.7444314185,
+        "top3_share_2025_pct": 36.9314548361,
+        "exclusion": "",
+        "growth_rank": 0.6666666667,
+        "scale_rank": 0.3333333333,
+        "season_rank": 0.75,
+        "score": 60.8333333333
+      },
+      {
+        "airport": "Çukurova",
+        "dom25": 3800193,
+        "int25": 1194204,
+        "total25": 4994397,
+        "dom26": 3837723,
+        "int26": 1067723,
+        "total26": 4905446,
+        "int_growth_pct": -10.5912390178,
+        "dom_growth_pct": 0.9875814202,
+        "growth_gap_pp": -11.578820438,
+        "int_share_pct": 21.7660738697,
+        "int_increment": -126481,
+        "top3_share_pct": 35.3449349691,
+        "top3_share_2025_pct": 33.849660527,
+        "exclusion": "",
+        "growth_rank": 0.1666666667,
+        "scale_rank": 0.9166666667,
+        "season_rank": 0.9166666667,
+        "score": 57.9166666667
+      },
+      {
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 219030,
+        "int25": 51970,
+        "total25": 271000,
+        "dom26": 277978,
+        "int26": 71956,
+        "total26": 349934,
+        "int_growth_pct": 38.4568020012,
+        "dom_growth_pct": 26.9132082363,
+        "growth_gap_pp": 11.5435937648,
+        "int_share_pct": 20.5627346871,
+        "int_increment": 19986,
+        "top3_share_pct": 55.6034243149,
+        "top3_share_2025_pct": 53.0940927458,
+        "exclusion": "",
+        "growth_rank": 1.0,
+        "scale_rank": 0.0833333333,
+        "season_rank": 0.1666666667,
+        "score": 52.0833333333
+      },
+      {
+        "airport": "Kayseri",
+        "dom25": 2044867,
+        "int25": 508108,
+        "total25": 2552975,
+        "dom26": 2125241,
+        "int26": 493441,
+        "total26": 2618682,
+        "int_growth_pct": -2.8865910397,
+        "dom_growth_pct": 3.9305245769,
+        "growth_gap_pp": -6.8171156166,
+        "int_share_pct": 18.8431050429,
+        "int_increment": -14667,
+        "top3_share_pct": 42.5017377964,
+        "top3_share_2025_pct": 39.2664551631,
+        "exclusion": "",
+        "growth_rank": 0.3333333333,
+        "scale_rank": 0.75,
+        "season_rank": 0.5,
+        "score": 48.75
+      },
+      {
+        "airport": "Trabzon",
+        "dom25": 2806172,
+        "int25": 827157,
+        "total25": 3633329,
+        "dom26": 2825790,
+        "int26": 838304,
+        "total26": 3664094,
+        "int_growth_pct": 1.3476280803,
+        "dom_growth_pct": 0.699101837,
+        "growth_gap_pp": 0.6485262433,
+        "int_share_pct": 22.8788890241,
+        "int_increment": 11147,
+        "top3_share_pct": 70.3357016071,
+        "top3_share_2025_pct": 68.3981396518,
+        "exclusion": "",
+        "growth_rank": 0.5,
+        "scale_rank": 0.8333333333,
+        "season_rank": 0.0833333333,
+        "score": 45.8333333333
+      },
+      {
+        "airport": "Elazığ",
+        "dom25": 937602,
+        "int25": 76137,
+        "total25": 1013739,
+        "dom26": 1042228,
+        "int26": 75857,
+        "total26": 1118085,
+        "int_growth_pct": -0.3677581202,
+        "dom_growth_pct": 11.1588925792,
+        "growth_gap_pp": -11.5266506994,
+        "int_share_pct": 6.7845467921,
+        "int_increment": -280,
+        "top3_share_pct": 39.7418827531,
+        "top3_share_2025_pct": 39.7888017652,
+        "exclusion": "",
+        "growth_rank": 0.4166666667,
+        "scale_rank": 0.1666666667,
+        "season_rank": 0.5833333333,
+        "score": 40.4166666667
+      },
+      {
+        "airport": "Samsun Çarşamba",
+        "dom25": 1320024,
+        "int25": 179260,
+        "total25": 1499284,
+        "dom26": 1396753,
+        "int26": 168570,
+        "total26": 1565323,
+        "int_growth_pct": -5.9634051099,
+        "dom_growth_pct": 5.8126973449,
+        "growth_gap_pp": -11.7761024548,
+        "int_share_pct": 10.7690233901,
+        "int_increment": -10690,
+        "top3_share_pct": 44.2652903838,
+        "top3_share_2025_pct": 42.6508981368,
+        "exclusion": "",
+        "growth_rank": 0.25,
+        "scale_rank": 0.4166666667,
+        "season_rank": 0.3333333333,
+        "score": 31.6666666667
+      },
+      {
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 29131,
+        "int25": 102392,
+        "total25": 131523,
+        "dom26": 26380,
+        "int26": 91240,
+        "total26": 117620,
+        "int_growth_pct": -10.8914758966,
+        "dom_growth_pct": -9.4435481103,
+        "growth_gap_pp": -1.4479277863,
+        "int_share_pct": 77.5718415236,
+        "int_increment": -11152,
+        "top3_share_pct": 51.0214818062,
+        "top3_share_2025_pct": 47.1970466443,
+        "exclusion": "",
+        "growth_rank": 0.0833333333,
+        "scale_rank": 0.25,
+        "season_rank": 0.25,
+        "score": 17.5
+      }
+    ],
+    "top3": [
+      {
+        "airport": "Ankara Esenboğa",
+        "dom25": 9479210,
+        "int25": 3289138,
+        "total25": 12768348,
+        "dom26": 9994241,
+        "int26": 3702526,
+        "total26": 13696767,
+        "int_growth_pct": 12.5682777676,
+        "dom_growth_pct": 5.4332692281,
+        "growth_gap_pp": 7.1350085395,
+        "int_share_pct": 27.0321164111,
+        "int_increment": 413388,
+        "top3_share_pct": 35.5153481704,
+        "top3_share_2025_pct": 34.0191563869,
+        "exclusion": "",
+        "growth_rank": 0.75,
+        "scale_rank": 1.0,
+        "season_rank": 0.8333333333,
+        "score": 83.75
+      },
+      {
+        "airport": "Gaziantep",
+        "dom25": 2400268,
+        "int25": 422137,
+        "total25": 2822405,
+        "dom26": 2414380,
+        "int26": 445169,
+        "total26": 2859549,
+        "int_growth_pct": 5.4560486288,
+        "dom_growth_pct": 0.5879343473,
+        "growth_gap_pp": 4.8681142814,
+        "int_share_pct": 15.5678045734,
+        "int_increment": 23032,
+        "top3_share_pct": 34.1041267474,
+        "top3_share_2025_pct": 31.9114410724,
+        "exclusion": "",
+        "growth_rank": 0.5833333333,
+        "scale_rank": 0.6666666667,
+        "season_rank": 1.0,
+        "score": 72.9166666667
+      },
+      {
+        "airport": "Diyarbakır",
+        "dom25": 1924130,
+        "int25": 197026,
+        "total25": 2121156,
+        "dom26": 2000727,
+        "int26": 230060,
+        "total26": 2230787,
+        "int_growth_pct": 16.7663151056,
+        "dom_growth_pct": 3.9808640788,
+        "growth_gap_pp": 12.7854510268,
+        "int_share_pct": 10.3129523348,
+        "int_increment": 33034,
+        "top3_share_pct": 38.3221768234,
+        "top3_share_2025_pct": 36.3231248668,
+        "exclusion": "",
+        "growth_rank": 0.8333333333,
+        "scale_rank": 0.5833333333,
+        "season_rank": 0.6666666667,
+        "score": 72.0833333333
+      }
+    ],
+    "monthly": [
+      {
+        "month": 1,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "İstanbul",
+        "dom25": 1256814,
+        "int25": 5212732,
+        "dom26": 1329833,
+        "int26": 5580975
+      },
+      {
+        "month": 1,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1582298,
+        "int25": 2089204,
+        "dom26": 1752332,
+        "int26": 2437642
+      },
+      {
+        "month": 1,
+        "airport": "Ankara Esenboğa",
+        "dom25": 824175,
+        "int25": 260739,
+        "dom26": 902348,
+        "int26": 341962
+      },
+      {
+        "month": 1,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 586312,
+        "int25": 253751,
+        "dom26": 689814,
+        "int26": 288833
+      },
+      {
+        "month": 1,
+        "airport": "Antalya",
+        "dom25": 489534,
+        "int25": 513242,
+        "dom26": 547435,
+        "int26": 526842
+      },
+      {
+        "month": 1,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 33461,
+        "int25": 9391,
+        "dom26": 25474,
+        "int26": 9208
+      },
+      {
+        "month": 1,
+        "airport": "Muğla Dalaman",
+        "dom25": 72626,
+        "int25": 8536,
+        "dom26": 79429,
+        "int26": 9624
+      },
+      {
+        "month": 1,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 98770,
+        "int25": 4463,
+        "dom26": 104214,
+        "int26": 4549
+      },
+      {
+        "month": 1,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Çukurova",
+        "dom25": 365031,
+        "int25": 97467,
+        "dom26": 373674,
+        "int26": 99440
+      },
+      {
+        "month": 1,
+        "airport": "Trabzon",
+        "dom25": 220131,
+        "int25": 19563,
+        "dom26": 233320,
+        "int26": 21590
+      },
+      {
+        "month": 1,
+        "airport": "Erzurum",
+        "dom25": 116744,
+        "int25": 900,
+        "dom26": 126338,
+        "int26": 3090
+      },
+      {
+        "month": 1,
+        "airport": "Gaziantep",
+        "dom25": 207042,
+        "int25": 44640,
+        "dom26": 210767,
+        "int26": 48884
+      },
+      {
+        "month": 1,
+        "airport": "Adıyaman",
+        "dom25": 31541,
+        "int25": 440,
+        "dom26": 31122,
+        "int26": 913
+      },
+      {
+        "month": 1,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 26968,
+        "int25": 126,
+        "dom26": 34968,
+        "int26": 342
+      },
+      {
+        "month": 1,
+        "airport": "Amasya Merzifon",
+        "dom25": 11181,
+        "int25": 3229,
+        "dom26": 11090,
+        "int26": 3459
+      },
+      {
+        "month": 1,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 9045,
+        "int25": 2447,
+        "dom26": 10968,
+        "int26": 3581
+      },
+      {
+        "month": 1,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Batman",
+        "dom25": 53841,
+        "int25": 1136,
+        "dom26": 70143,
+        "int26": 1516
+      },
+      {
+        "month": 1,
+        "airport": "Bingöl",
+        "dom25": 17714,
+        "int25": 332,
+        "dom26": 15541,
+        "int26": 163
+      },
+      {
+        "month": 1,
+        "airport": "Bursa Yenişehir",
+        "dom25": 18689,
+        "int25": 5985,
+        "dom26": 14081,
+        "int26": 8622
+      },
+      {
+        "month": 1,
+        "airport": "Çanakkale",
+        "dom25": 9650,
+        "int25": 742,
+        "dom26": 9724,
+        "int26": 607
+      },
+      {
+        "month": 1,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Denizli Çardak",
+        "dom25": 36732,
+        "int25": 2358,
+        "dom26": 37902,
+        "int26": 2419
+      },
+      {
+        "month": 1,
+        "airport": "Diyarbakır",
+        "dom25": 168036,
+        "int25": 16553,
+        "dom26": 122432,
+        "int26": 15554
+      },
+      {
+        "month": 1,
+        "airport": "Elazığ",
+        "dom25": 77249,
+        "int25": 5115,
+        "dom26": 90369,
+        "int26": 8300
+      },
+      {
+        "month": 1,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 32714,
+        "int25": 549,
+        "dom26": 34056,
+        "int26": 1150
+      },
+      {
+        "month": 1,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 8606,
+        "dom26": 0,
+        "int26": 11776
+      },
+      {
+        "month": 1,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 6753,
+        "int25": 0,
+        "dom26": 2075,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Hatay",
+        "dom25": 32385,
+        "int25": 0,
+        "dom26": 61839,
+        "int26": 9152
+      },
+      {
+        "month": 1,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 28153,
+        "int25": 0,
+        "dom26": 28874,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 4504,
+        "int25": 977,
+        "dom26": 4726,
+        "int26": 1295
+      },
+      {
+        "month": 1,
+        "airport": "Kahramanmaraş",
+        "dom25": 21436,
+        "int25": 552,
+        "dom26": 21289,
+        "int26": 173
+      },
+      {
+        "month": 1,
+        "airport": "Kapadokya",
+        "dom25": 36319,
+        "int25": 356,
+        "dom26": 41538,
+        "int26": 851
+      },
+      {
+        "month": 1,
+        "airport": "Kars Harakani",
+        "dom25": 53200,
+        "int25": 0,
+        "dom26": 58383,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Kastamonu",
+        "dom25": 4269,
+        "int25": 569,
+        "dom26": 4508,
+        "int26": 1097
+      },
+      {
+        "month": 1,
+        "airport": "Kayseri",
+        "dom25": 165000,
+        "int25": 41384,
+        "dom26": 181395,
+        "int26": 42811
+      },
+      {
+        "month": 1,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 894,
+        "dom26": 0,
+        "int26": 494
+      },
+      {
+        "month": 1,
+        "airport": "Konya",
+        "dom25": 57612,
+        "int25": 21794,
+        "dom26": 67127,
+        "int26": 26071
+      },
+      {
+        "month": 1,
+        "airport": "Malatya",
+        "dom25": 68276,
+        "int25": 2288,
+        "dom26": 76501,
+        "int26": 3062
+      },
+      {
+        "month": 1,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 65561,
+        "int25": 1769,
+        "dom26": 83203,
+        "int26": 5390
+      },
+      {
+        "month": 1,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 40663,
+        "int25": 868,
+        "dom26": 40413,
+        "int26": 1641
+      },
+      {
+        "month": 1,
+        "airport": "Ordu-Giresun",
+        "dom25": 88503,
+        "int25": 3200,
+        "dom26": 104056,
+        "int26": 5183
+      },
+      {
+        "month": 1,
+        "airport": "Rize-Artvin",
+        "dom25": 87597,
+        "int25": 2177,
+        "dom26": 107310,
+        "int26": 1905
+      },
+      {
+        "month": 1,
+        "airport": "Samsun Çarşamba",
+        "dom25": 113002,
+        "int25": 13903,
+        "dom26": 128600,
+        "int26": 14095
+      },
+      {
+        "month": 1,
+        "airport": "Siirt",
+        "dom25": 5887,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Sinop",
+        "dom25": 9030,
+        "int25": 0,
+        "dom26": 9797,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 41184,
+        "int25": 1878,
+        "dom26": 34681,
+        "int26": 2946
+      },
+      {
+        "month": 1,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 83072,
+        "int25": 6219,
+        "dom26": 90003,
+        "int26": 10464
+      },
+      {
+        "month": 1,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 32508,
+        "int25": 0,
+        "dom26": 31195,
+        "int26": 220
+      },
+      {
+        "month": 1,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2288,
+        "int25": 0,
+        "dom26": 2377,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Tokat",
+        "dom25": 12307,
+        "int25": 1323,
+        "dom26": 12516,
+        "int26": 2207
+      },
+      {
+        "month": 1,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 1,
+        "airport": "Van Ferit Melen",
+        "dom25": 145391,
+        "int25": 1335,
+        "dom26": 143817,
+        "int26": 2941
+      },
+      {
+        "month": 1,
+        "airport": "Zafer",
+        "dom25": 4101,
+        "int25": 3993,
+        "dom26": 4193,
+        "int26": 6421
+      },
+      {
+        "month": 1,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 2900,
+        "int25": 4671,
+        "dom26": 2355,
+        "int26": 3462
+      },
+      {
+        "month": 2,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "İstanbul",
+        "dom25": 1100910,
+        "int25": 4616268,
+        "dom26": 1167984,
+        "int26": 4692989
+      },
+      {
+        "month": 2,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1282825,
+        "int25": 1936444,
+        "dom26": 1551469,
+        "int26": 2174752
+      },
+      {
+        "month": 2,
+        "airport": "Ankara Esenboğa",
+        "dom25": 742326,
+        "int25": 237648,
+        "dom26": 765736,
+        "int26": 266302
+      },
+      {
+        "month": 2,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 532646,
+        "int25": 218140,
+        "dom26": 565414,
+        "int26": 213788
+      },
+      {
+        "month": 2,
+        "airport": "Antalya",
+        "dom25": 433347,
+        "int25": 480773,
+        "dom26": 442056,
+        "int26": 432757
+      },
+      {
+        "month": 2,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 22040,
+        "int25": 5838,
+        "dom26": 21005,
+        "int26": 6026
+      },
+      {
+        "month": 2,
+        "airport": "Muğla Dalaman",
+        "dom25": 60990,
+        "int25": 7689,
+        "dom26": 73468,
+        "int26": 7853
+      },
+      {
+        "month": 2,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 78822,
+        "int25": 4283,
+        "dom26": 91427,
+        "int26": 3361
+      },
+      {
+        "month": 2,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Çukurova",
+        "dom25": 312533,
+        "int25": 83390,
+        "dom26": 300674,
+        "int26": 73783
+      },
+      {
+        "month": 2,
+        "airport": "Trabzon",
+        "dom25": 182273,
+        "int25": 14772,
+        "dom26": 189477,
+        "int26": 12109
+      },
+      {
+        "month": 2,
+        "airport": "Erzurum",
+        "dom25": 99850,
+        "int25": 1141,
+        "dom26": 108463,
+        "int26": 1148
+      },
+      {
+        "month": 2,
+        "airport": "Gaziantep",
+        "dom25": 174320,
+        "int25": 39203,
+        "dom26": 178149,
+        "int26": 30161
+      },
+      {
+        "month": 2,
+        "airport": "Adıyaman",
+        "dom25": 27239,
+        "int25": 869,
+        "dom26": 27604,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 22035,
+        "int25": 0,
+        "dom26": 27640,
+        "int26": 105
+      },
+      {
+        "month": 2,
+        "airport": "Amasya Merzifon",
+        "dom25": 9280,
+        "int25": 3672,
+        "dom26": 9940,
+        "int26": 1389
+      },
+      {
+        "month": 2,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 8282,
+        "int25": 4058,
+        "dom26": 9726,
+        "int26": 1007
+      },
+      {
+        "month": 2,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Batman",
+        "dom25": 49770,
+        "int25": 745,
+        "dom26": 53127,
+        "int26": 174
+      },
+      {
+        "month": 2,
+        "airport": "Bingöl",
+        "dom25": 12319,
+        "int25": 149,
+        "dom26": 14026,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Bursa Yenişehir",
+        "dom25": 16210,
+        "int25": 6892,
+        "dom26": 12981,
+        "int26": 4162
+      },
+      {
+        "month": 2,
+        "airport": "Çanakkale",
+        "dom25": 9723,
+        "int25": 482,
+        "dom26": 9146,
+        "int26": 323
+      },
+      {
+        "month": 2,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Denizli Çardak",
+        "dom25": 30422,
+        "int25": 1152,
+        "dom26": 34456,
+        "int26": 829
+      },
+      {
+        "month": 2,
+        "airport": "Diyarbakır",
+        "dom25": 146436,
+        "int25": 15487,
+        "dom26": 150964,
+        "int26": 11242
+      },
+      {
+        "month": 2,
+        "airport": "Elazığ",
+        "dom25": 66449,
+        "int25": 4223,
+        "dom26": 74573,
+        "int26": 2867
+      },
+      {
+        "month": 2,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 25298,
+        "int25": 940,
+        "dom26": 27138,
+        "int26": 191
+      },
+      {
+        "month": 2,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 8423,
+        "dom26": 0,
+        "int26": 7231
+      },
+      {
+        "month": 2,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 5695,
+        "int25": 0,
+        "dom26": 2366,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Hatay",
+        "dom25": 27146,
+        "int25": 0,
+        "dom26": 56036,
+        "int26": 5937
+      },
+      {
+        "month": 2,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 21982,
+        "int25": 0,
+        "dom26": 25947,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 4171,
+        "int25": 968,
+        "dom26": 4006,
+        "int26": 909
+      },
+      {
+        "month": 2,
+        "airport": "Kahramanmaraş",
+        "dom25": 18870,
+        "int25": 0,
+        "dom26": 22156,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Kapadokya",
+        "dom25": 32105,
+        "int25": 190,
+        "dom26": 43700,
+        "int26": 176
+      },
+      {
+        "month": 2,
+        "airport": "Kars Harakani",
+        "dom25": 44992,
+        "int25": 0,
+        "dom26": 51180,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Kastamonu",
+        "dom25": 3211,
+        "int25": 384,
+        "dom26": 3710,
+        "int26": 536
+      },
+      {
+        "month": 2,
+        "airport": "Kayseri",
+        "dom25": 137610,
+        "int25": 40734,
+        "dom26": 163763,
+        "int26": 31161
+      },
+      {
+        "month": 2,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 1092,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Konya",
+        "dom25": 54086,
+        "int25": 19648,
+        "dom26": 58579,
+        "int26": 12210
+      },
+      {
+        "month": 2,
+        "airport": "Malatya",
+        "dom25": 55766,
+        "int25": 1009,
+        "dom26": 60392,
+        "int26": 883
+      },
+      {
+        "month": 2,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 54349,
+        "int25": 1225,
+        "dom26": 64588,
+        "int26": 702
+      },
+      {
+        "month": 2,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 33904,
+        "int25": 172,
+        "dom26": 38526,
+        "int26": 305
+      },
+      {
+        "month": 2,
+        "airport": "Ordu-Giresun",
+        "dom25": 67597,
+        "int25": 4039,
+        "dom26": 86717,
+        "int26": 1116
+      },
+      {
+        "month": 2,
+        "airport": "Rize-Artvin",
+        "dom25": 61559,
+        "int25": 1274,
+        "dom26": 88782,
+        "int26": 622
+      },
+      {
+        "month": 2,
+        "airport": "Samsun Çarşamba",
+        "dom25": 94053,
+        "int25": 10424,
+        "dom26": 108490,
+        "int26": 7185
+      },
+      {
+        "month": 2,
+        "airport": "Siirt",
+        "dom25": 5235,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Sinop",
+        "dom25": 6256,
+        "int25": 351,
+        "dom26": 7689,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 30112,
+        "int25": 2381,
+        "dom26": 30585,
+        "int26": 1041
+      },
+      {
+        "month": 2,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 75408,
+        "int25": 6598,
+        "dom26": 76853,
+        "int26": 4630
+      },
+      {
+        "month": 2,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 29523,
+        "int25": 0,
+        "dom26": 27344,
+        "int26": 220
+      },
+      {
+        "month": 2,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2262,
+        "int25": 0,
+        "dom26": 2209,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Tokat",
+        "dom25": 10591,
+        "int25": 191,
+        "dom26": 12499,
+        "int26": 360
+      },
+      {
+        "month": 2,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 2,
+        "airport": "Van Ferit Melen",
+        "dom25": 121038,
+        "int25": 1064,
+        "dom26": 117121,
+        "int26": 726
+      },
+      {
+        "month": 2,
+        "airport": "Zafer",
+        "dom25": 2415,
+        "int25": 5952,
+        "dom26": 2984,
+        "int26": 3925
+      },
+      {
+        "month": 2,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 1091,
+        "int25": 2202,
+        "dom26": 1552,
+        "int26": 2913
+      },
+      {
+        "month": 3,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "İstanbul",
+        "dom25": 1125708,
+        "int25": 4741303,
+        "dom26": 1327317,
+        "int26": 5006168
+      },
+      {
+        "month": 3,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1457734,
+        "int25": 1956377,
+        "dom26": 1730706,
+        "int26": 1930874
+      },
+      {
+        "month": 3,
+        "airport": "Ankara Esenboğa",
+        "dom25": 727525,
+        "int25": 202612,
+        "dom26": 858782,
+        "int26": 255115
+      },
+      {
+        "month": 3,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 546553,
+        "int25": 221783,
+        "dom26": 634535,
+        "int26": 251384
+      },
+      {
+        "month": 3,
+        "airport": "Antalya",
+        "dom25": 406006,
+        "int25": 660966,
+        "dom26": 501841,
+        "int26": 687568
+      },
+      {
+        "month": 3,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 30144,
+        "int25": 12579,
+        "dom26": 28572,
+        "int26": 11564
+      },
+      {
+        "month": 3,
+        "airport": "Muğla Dalaman",
+        "dom25": 78614,
+        "int25": 27944,
+        "dom26": 90922,
+        "int26": 25854
+      },
+      {
+        "month": 3,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 102060,
+        "int25": 5586,
+        "dom26": 118626,
+        "int26": 7495
+      },
+      {
+        "month": 3,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Çukurova",
+        "dom25": 298683,
+        "int25": 74261,
+        "dom26": 343064,
+        "int26": 75722
+      },
+      {
+        "month": 3,
+        "airport": "Trabzon",
+        "dom25": 177277,
+        "int25": 8253,
+        "dom26": 203844,
+        "int26": 15886
+      },
+      {
+        "month": 3,
+        "airport": "Erzurum",
+        "dom25": 89799,
+        "int25": 106,
+        "dom26": 111597,
+        "int26": 1029
+      },
+      {
+        "month": 3,
+        "airport": "Gaziantep",
+        "dom25": 173589,
+        "int25": 24848,
+        "dom26": 204231,
+        "int26": 29647
+      },
+      {
+        "month": 3,
+        "airport": "Adıyaman",
+        "dom25": 28341,
+        "int25": 0,
+        "dom26": 31743,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 23468,
+        "int25": 0,
+        "dom26": 34040,
+        "int26": 107
+      },
+      {
+        "month": 3,
+        "airport": "Amasya Merzifon",
+        "dom25": 10529,
+        "int25": 173,
+        "dom26": 12705,
+        "int26": 1030
+      },
+      {
+        "month": 3,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 9913,
+        "int25": 244,
+        "dom26": 11094,
+        "int26": 1700
+      },
+      {
+        "month": 3,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Batman",
+        "dom25": 46952,
+        "int25": 0,
+        "dom26": 62858,
+        "int26": 386
+      },
+      {
+        "month": 3,
+        "airport": "Bingöl",
+        "dom25": 13404,
+        "int25": 0,
+        "dom26": 10434,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Bursa Yenişehir",
+        "dom25": 13022,
+        "int25": 186,
+        "dom26": 14196,
+        "int26": 3604
+      },
+      {
+        "month": 3,
+        "airport": "Çanakkale",
+        "dom25": 8642,
+        "int25": 0,
+        "dom26": 9942,
+        "int26": 152
+      },
+      {
+        "month": 3,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Denizli Çardak",
+        "dom25": 30859,
+        "int25": 3189,
+        "dom26": 36847,
+        "int26": 536
+      },
+      {
+        "month": 3,
+        "airport": "Diyarbakır",
+        "dom25": 140610,
+        "int25": 7781,
+        "dom26": 178823,
+        "int26": 12312
+      },
+      {
+        "month": 3,
+        "airport": "Elazığ",
+        "dom25": 65082,
+        "int25": 1827,
+        "dom26": 86187,
+        "int26": 2123
+      },
+      {
+        "month": 3,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 28182,
+        "int25": 0,
+        "dom26": 34370,
+        "int26": 193
+      },
+      {
+        "month": 3,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 5139,
+        "dom26": 13,
+        "int26": 7257
+      },
+      {
+        "month": 3,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 9334,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Hatay",
+        "dom25": 30702,
+        "int25": 0,
+        "dom26": 66186,
+        "int26": 8557
+      },
+      {
+        "month": 3,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 27597,
+        "int25": 0,
+        "dom26": 32114,
+        "int26": 2018
+      },
+      {
+        "month": 3,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 5305,
+        "int25": 1776,
+        "dom26": 5119,
+        "int26": 514
+      },
+      {
+        "month": 3,
+        "airport": "Kahramanmaraş",
+        "dom25": 19479,
+        "int25": 0,
+        "dom26": 26835,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Kapadokya",
+        "dom25": 39467,
+        "int25": 0,
+        "dom26": 45370,
+        "int26": 185
+      },
+      {
+        "month": 3,
+        "airport": "Kars Harakani",
+        "dom25": 43779,
+        "int25": 0,
+        "dom26": 53467,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Kastamonu",
+        "dom25": 3266,
+        "int25": 0,
+        "dom26": 4394,
+        "int26": 188
+      },
+      {
+        "month": 3,
+        "airport": "Kayseri",
+        "dom25": 144153,
+        "int25": 25551,
+        "dom26": 169129,
+        "int26": 27365
+      },
+      {
+        "month": 3,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 170
+      },
+      {
+        "month": 3,
+        "airport": "Konya",
+        "dom25": 53651,
+        "int25": 4448,
+        "dom26": 61053,
+        "int26": 15241
+      },
+      {
+        "month": 3,
+        "airport": "Malatya",
+        "dom25": 59904,
+        "int25": 0,
+        "dom26": 68801,
+        "int26": 688
+      },
+      {
+        "month": 3,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 57331,
+        "int25": 0,
+        "dom26": 81544,
+        "int26": 611
+      },
+      {
+        "month": 3,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 36399,
+        "int25": 0,
+        "dom26": 45467,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Ordu-Giresun",
+        "dom25": 79553,
+        "int25": 1039,
+        "dom26": 93731,
+        "int26": 1336
+      },
+      {
+        "month": 3,
+        "airport": "Rize-Artvin",
+        "dom25": 73991,
+        "int25": 0,
+        "dom26": 95683,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Samsun Çarşamba",
+        "dom25": 99665,
+        "int25": 6610,
+        "dom26": 122539,
+        "int26": 7238
+      },
+      {
+        "month": 3,
+        "airport": "Siirt",
+        "dom25": 4963,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Sinop",
+        "dom25": 6972,
+        "int25": 0,
+        "dom26": 9429,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 31293,
+        "int25": 0,
+        "dom26": 36781,
+        "int26": 1201
+      },
+      {
+        "month": 3,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 71801,
+        "int25": 0,
+        "dom26": 87948,
+        "int26": 2737
+      },
+      {
+        "month": 3,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 28831,
+        "int25": 0,
+        "dom26": 43990,
+        "int26": 2986
+      },
+      {
+        "month": 3,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2180,
+        "int25": 0,
+        "dom26": 2621,
+        "int26": 520
+      },
+      {
+        "month": 3,
+        "airport": "Tokat",
+        "dom25": 12116,
+        "int25": 0,
+        "dom26": 15312,
+        "int26": 665
+      },
+      {
+        "month": 3,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 3,
+        "airport": "Van Ferit Melen",
+        "dom25": 125556,
+        "int25": 0,
+        "dom26": 159622,
+        "int26": 1029
+      },
+      {
+        "month": 3,
+        "airport": "Zafer",
+        "dom25": 2316,
+        "int25": 0,
+        "dom26": 3197,
+        "int26": 3633
+      },
+      {
+        "month": 3,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 1993,
+        "int25": 3562,
+        "dom26": 2443,
+        "int26": 3921
+      },
+      {
+        "month": 4,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "İstanbul",
+        "dom25": 1485643,
+        "int25": 5539115,
+        "dom26": 1339948,
+        "int26": 5233793
+      },
+      {
+        "month": 4,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1661134,
+        "int25": 2139950,
+        "dom26": 1747000,
+        "int26": 1927362
+      },
+      {
+        "month": 4,
+        "airport": "Ankara Esenboğa",
+        "dom25": 838448,
+        "int25": 268260,
+        "dom26": 845171,
+        "int26": 258943
+      },
+      {
+        "month": 4,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 582259,
+        "int25": 369669,
+        "dom26": 646627,
+        "int26": 332698
+      },
+      {
+        "month": 4,
+        "airport": "Antalya",
+        "dom25": 554640,
+        "int25": 2043877,
+        "dom26": 580124,
+        "int26": 1738959
+      },
+      {
+        "month": 4,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 33940,
+        "int25": 34155,
+        "dom26": 30080,
+        "int26": 25348
+      },
+      {
+        "month": 4,
+        "airport": "Muğla Dalaman",
+        "dom25": 127086,
+        "int25": 219192,
+        "dom26": 123586,
+        "int26": 176449
+      },
+      {
+        "month": 4,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 154969,
+        "int25": 56569,
+        "dom26": 143726,
+        "int26": 52146
+      },
+      {
+        "month": 4,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Çukurova",
+        "dom25": 344555,
+        "int25": 101070,
+        "dom26": 333583,
+        "int26": 84083
+      },
+      {
+        "month": 4,
+        "airport": "Trabzon",
+        "dom25": 228920,
+        "int25": 27914,
+        "dom26": 224636,
+        "int26": 20619
+      },
+      {
+        "month": 4,
+        "airport": "Erzurum",
+        "dom25": 96885,
+        "int25": 522,
+        "dom26": 90233,
+        "int26": 1660
+      },
+      {
+        "month": 4,
+        "airport": "Gaziantep",
+        "dom25": 213752,
+        "int25": 34855,
+        "dom26": 213446,
+        "int26": 34233
+      },
+      {
+        "month": 4,
+        "airport": "Adıyaman",
+        "dom25": 33925,
+        "int25": 183,
+        "dom26": 28380,
+        "int26": 359
+      },
+      {
+        "month": 4,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 26367,
+        "int25": 0,
+        "dom26": 32398,
+        "int26": 106
+      },
+      {
+        "month": 4,
+        "airport": "Amasya Merzifon",
+        "dom25": 11618,
+        "int25": 902,
+        "dom26": 12924,
+        "int26": 1257
+      },
+      {
+        "month": 4,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 16175,
+        "int25": 3013,
+        "dom26": 11799,
+        "int26": 3615
+      },
+      {
+        "month": 4,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Batman",
+        "dom25": 61652,
+        "int25": 386,
+        "dom26": 71960,
+        "int26": 386
+      },
+      {
+        "month": 4,
+        "airport": "Bingöl",
+        "dom25": 15328,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Bursa Yenişehir",
+        "dom25": 16099,
+        "int25": 4660,
+        "dom26": 14789,
+        "int26": 5663
+      },
+      {
+        "month": 4,
+        "airport": "Çanakkale",
+        "dom25": 13475,
+        "int25": 192,
+        "dom26": 10392,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Denizli Çardak",
+        "dom25": 36744,
+        "int25": 4536,
+        "dom26": 35657,
+        "int26": 1471
+      },
+      {
+        "month": 4,
+        "airport": "Diyarbakır",
+        "dom25": 171388,
+        "int25": 16200,
+        "dom26": 176968,
+        "int26": 20114
+      },
+      {
+        "month": 4,
+        "airport": "Elazığ",
+        "dom25": 82886,
+        "int25": 6121,
+        "dom26": 86900,
+        "int26": 5125
+      },
+      {
+        "month": 4,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 35560,
+        "int25": 244,
+        "dom26": 34626,
+        "int26": 385
+      },
+      {
+        "month": 4,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 10440,
+        "dom26": 0,
+        "int26": 10541
+      },
+      {
+        "month": 4,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 15134,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Hatay",
+        "dom25": 31149,
+        "int25": 0,
+        "dom26": 71341,
+        "int26": 11445
+      },
+      {
+        "month": 4,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 30076,
+        "int25": 0,
+        "dom26": 28800,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 4812,
+        "int25": 1699,
+        "dom26": 4171,
+        "int26": 1145
+      },
+      {
+        "month": 4,
+        "airport": "Kahramanmaraş",
+        "dom25": 29149,
+        "int25": 302,
+        "dom26": 26110,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Kapadokya",
+        "dom25": 66746,
+        "int25": 159,
+        "dom26": 72702,
+        "int26": 333
+      },
+      {
+        "month": 4,
+        "airport": "Kars Harakani",
+        "dom25": 48207,
+        "int25": 0,
+        "dom26": 43388,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Kastamonu",
+        "dom25": 3316,
+        "int25": 315,
+        "dom26": 2909,
+        "int26": 378
+      },
+      {
+        "month": 4,
+        "airport": "Kayseri",
+        "dom25": 184651,
+        "int25": 41758,
+        "dom26": 181583,
+        "int26": 35240
+      },
+      {
+        "month": 4,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 340,
+        "dom26": 535,
+        "int26": 170
+      },
+      {
+        "month": 4,
+        "airport": "Konya",
+        "dom25": 65067,
+        "int25": 16656,
+        "dom26": 62997,
+        "int26": 15715
+      },
+      {
+        "month": 4,
+        "airport": "Malatya",
+        "dom25": 70818,
+        "int25": 165,
+        "dom26": 59991,
+        "int26": 874
+      },
+      {
+        "month": 4,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 70301,
+        "int25": 0,
+        "dom26": 87214,
+        "int26": 132
+      },
+      {
+        "month": 4,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 44027,
+        "int25": 0,
+        "dom26": 47998,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Ordu-Giresun",
+        "dom25": 80522,
+        "int25": 3324,
+        "dom26": 87347,
+        "int26": 3242
+      },
+      {
+        "month": 4,
+        "airport": "Rize-Artvin",
+        "dom25": 78026,
+        "int25": 0,
+        "dom26": 97965,
+        "int26": 199
+      },
+      {
+        "month": 4,
+        "airport": "Samsun Çarşamba",
+        "dom25": 121388,
+        "int25": 13264,
+        "dom26": 114816,
+        "int26": 10046
+      },
+      {
+        "month": 4,
+        "airport": "Siirt",
+        "dom25": 5875,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Sinop",
+        "dom25": 9147,
+        "int25": 0,
+        "dom26": 7832,
+        "int26": 97
+      },
+      {
+        "month": 4,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 42515,
+        "int25": 1077,
+        "dom26": 36612,
+        "int26": 1527
+      },
+      {
+        "month": 4,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 89566,
+        "int25": 1964,
+        "dom26": 81924,
+        "int26": 2224
+      },
+      {
+        "month": 4,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 34699,
+        "int25": 0,
+        "dom26": 38258,
+        "int26": 737
+      },
+      {
+        "month": 4,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2297,
+        "int25": 316,
+        "dom26": 2122,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Tokat",
+        "dom25": 14105,
+        "int25": 0,
+        "dom26": 14875,
+        "int26": 536
+      },
+      {
+        "month": 4,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 4,
+        "airport": "Van Ferit Melen",
+        "dom25": 131730,
+        "int25": 838,
+        "dom26": 142251,
+        "int26": 1650
+      },
+      {
+        "month": 4,
+        "airport": "Zafer",
+        "dom25": 2911,
+        "int25": 3539,
+        "dom26": 2141,
+        "int26": 3583
+      },
+      {
+        "month": 4,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 1946,
+        "int25": 6077,
+        "dom26": 1743,
+        "int26": 5118
+      },
+      {
+        "month": 5,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "İstanbul",
+        "dom25": 1513956,
+        "int25": 5475952,
+        "dom26": 1524941,
+        "int26": 5598327
+      },
+      {
+        "month": 5,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1776882,
+        "int25": 2175476,
+        "dom26": 1984920,
+        "int26": 2076328
+      },
+      {
+        "month": 5,
+        "airport": "Ankara Esenboğa",
+        "dom25": 859729,
+        "int25": 265662,
+        "dom26": 909331,
+        "int26": 265118
+      },
+      {
+        "month": 5,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 606931,
+        "int25": 440596,
+        "dom26": 741090,
+        "int26": 447574
+      },
+      {
+        "month": 5,
+        "airport": "Antalya",
+        "dom25": 579549,
+        "int25": 3331047,
+        "dom26": 654944,
+        "int26": 3057275
+      },
+      {
+        "month": 5,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 34392,
+        "int25": 56466,
+        "dom26": 36586,
+        "int26": 45715
+      },
+      {
+        "month": 5,
+        "airport": "Muğla Dalaman",
+        "dom25": 165570,
+        "int25": 440425,
+        "dom26": 190601,
+        "int26": 362347
+      },
+      {
+        "month": 5,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 208398,
+        "int25": 194377,
+        "dom26": 229361,
+        "int26": 185425
+      },
+      {
+        "month": 5,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Çukurova",
+        "dom25": 350009,
+        "int25": 106122,
+        "dom26": 350571,
+        "int26": 89382
+      },
+      {
+        "month": 5,
+        "airport": "Trabzon",
+        "dom25": 254983,
+        "int25": 49696,
+        "dom26": 269849,
+        "int26": 38676
+      },
+      {
+        "month": 5,
+        "airport": "Erzurum",
+        "dom25": 95284,
+        "int25": 1026,
+        "dom26": 100251,
+        "int26": 224
+      },
+      {
+        "month": 5,
+        "airport": "Gaziantep",
+        "dom25": 227460,
+        "int25": 32580,
+        "dom26": 226546,
+        "int26": 36491
+      },
+      {
+        "month": 5,
+        "airport": "Adıyaman",
+        "dom25": 32474,
+        "int25": 297,
+        "dom26": 32554,
+        "int26": 295
+      },
+      {
+        "month": 5,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 25186,
+        "int25": 164,
+        "dom26": 33374,
+        "int26": 388
+      },
+      {
+        "month": 5,
+        "airport": "Amasya Merzifon",
+        "dom25": 11279,
+        "int25": 616,
+        "dom26": 11937,
+        "int26": 278
+      },
+      {
+        "month": 5,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 17004,
+        "int25": 3670,
+        "dom26": 15630,
+        "int26": 6013
+      },
+      {
+        "month": 5,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Batman",
+        "dom25": 59098,
+        "int25": 545,
+        "dom26": 75866,
+        "int26": 496
+      },
+      {
+        "month": 5,
+        "airport": "Bingöl",
+        "dom25": 15492,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Bursa Yenişehir",
+        "dom25": 17330,
+        "int25": 4391,
+        "dom26": 15082,
+        "int26": 284
+      },
+      {
+        "month": 5,
+        "airport": "Çanakkale",
+        "dom25": 21695,
+        "int25": 0,
+        "dom26": 10318,
+        "int26": 202
+      },
+      {
+        "month": 5,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Denizli Çardak",
+        "dom25": 37583,
+        "int25": 5600,
+        "dom26": 35270,
+        "int26": 495
+      },
+      {
+        "month": 5,
+        "airport": "Diyarbakır",
+        "dom25": 171234,
+        "int25": 14723,
+        "dom26": 196263,
+        "int26": 19806
+      },
+      {
+        "month": 5,
+        "airport": "Elazığ",
+        "dom25": 83104,
+        "int25": 7505,
+        "dom26": 98575,
+        "int26": 7346
+      },
+      {
+        "month": 5,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 39131,
+        "int25": 191,
+        "dom26": 35452,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 9646,
+        "dom26": 0,
+        "int26": 8455
+      },
+      {
+        "month": 5,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 16465,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Hatay",
+        "dom25": 31672,
+        "int25": 0,
+        "dom26": 80304,
+        "int26": 11798
+      },
+      {
+        "month": 5,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 29537,
+        "int25": 0,
+        "dom26": 31776,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 4763,
+        "int25": 1766,
+        "dom26": 3965,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Kahramanmaraş",
+        "dom25": 29041,
+        "int25": 0,
+        "dom26": 30236,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Kapadokya",
+        "dom25": 77154,
+        "int25": 1568,
+        "dom26": 85044,
+        "int26": 1003
+      },
+      {
+        "month": 5,
+        "airport": "Kars Harakani",
+        "dom25": 48146,
+        "int25": 0,
+        "dom26": 50742,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Kastamonu",
+        "dom25": 4218,
+        "int25": 236,
+        "dom26": 3620,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Kayseri",
+        "dom25": 197942,
+        "int25": 38413,
+        "dom26": 191366,
+        "int26": 33529
+      },
+      {
+        "month": 5,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Konya",
+        "dom25": 66675,
+        "int25": 10775,
+        "dom26": 66090,
+        "int26": 8779
+      },
+      {
+        "month": 5,
+        "airport": "Malatya",
+        "dom25": 70204,
+        "int25": 555,
+        "dom26": 71028,
+        "int26": 378
+      },
+      {
+        "month": 5,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 67297,
+        "int25": 385,
+        "dom26": 87931,
+        "int26": 370
+      },
+      {
+        "month": 5,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 44974,
+        "int25": 289,
+        "dom26": 54720,
+        "int26": 334
+      },
+      {
+        "month": 5,
+        "airport": "Ordu-Giresun",
+        "dom25": 84188,
+        "int25": 3226,
+        "dom26": 86052,
+        "int26": 2675
+      },
+      {
+        "month": 5,
+        "airport": "Rize-Artvin",
+        "dom25": 81766,
+        "int25": 247,
+        "dom26": 115073,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Samsun Çarşamba",
+        "dom25": 117445,
+        "int25": 12034,
+        "dom26": 121359,
+        "int26": 13922
+      },
+      {
+        "month": 5,
+        "airport": "Siirt",
+        "dom25": 7087,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Sinop",
+        "dom25": 9846,
+        "int25": 0,
+        "dom26": 9396,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 42746,
+        "int25": 383,
+        "dom26": 41486,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 88664,
+        "int25": 1362,
+        "dom26": 84616,
+        "int26": 634
+      },
+      {
+        "month": 5,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 32642,
+        "int25": 0,
+        "dom26": 35265,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2574,
+        "int25": 0,
+        "dom26": 2586,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Tokat",
+        "dom25": 13534,
+        "int25": 373,
+        "dom26": 16786,
+        "int26": 323
+      },
+      {
+        "month": 5,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 5,
+        "airport": "Van Ferit Melen",
+        "dom25": 103117,
+        "int25": 826,
+        "dom26": 147176,
+        "int26": 424
+      },
+      {
+        "month": 5,
+        "airport": "Zafer",
+        "dom25": 3134,
+        "int25": 2989,
+        "dom26": 2594,
+        "int26": 2862
+      },
+      {
+        "month": 5,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 2295,
+        "int25": 9067,
+        "dom26": 2309,
+        "int26": 7417
+      },
+      {
+        "month": 6,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "İstanbul",
+        "dom25": 1755499,
+        "int25": 5428141,
+        "dom26": 1545275,
+        "int26": 5574563
+      },
+      {
+        "month": 6,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1890572,
+        "int25": 2158713,
+        "dom26": 2084198,
+        "int26": 2127911
+      },
+      {
+        "month": 6,
+        "airport": "Ankara Esenboğa",
+        "dom25": 880969,
+        "int25": 307786,
+        "dom26": 920688,
+        "int26": 305269
+      },
+      {
+        "month": 6,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 629175,
+        "int25": 522488,
+        "dom26": 695406,
+        "int26": 487421
+      },
+      {
+        "month": 6,
+        "airport": "Antalya",
+        "dom25": 629250,
+        "int25": 4331903,
+        "dom26": 632017,
+        "int26": 3852676
+      },
+      {
+        "month": 6,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 41190,
+        "int25": 67706,
+        "dom26": 38588,
+        "int26": 63047
+      },
+      {
+        "month": 6,
+        "airport": "Muğla Dalaman",
+        "dom25": 229760,
+        "int25": 547666,
+        "dom26": 237856,
+        "int26": 470693
+      },
+      {
+        "month": 6,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 304993,
+        "int25": 304647,
+        "dom26": 299431,
+        "int26": 279323
+      },
+      {
+        "month": 6,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Çukurova",
+        "dom25": 345078,
+        "int25": 118086,
+        "dom26": 340593,
+        "int26": 92667
+      },
+      {
+        "month": 6,
+        "airport": "Trabzon",
+        "dom25": 281522,
+        "int25": 112198,
+        "dom26": 265310,
+        "int26": 82791
+      },
+      {
+        "month": 6,
+        "airport": "Erzurum",
+        "dom25": 102644,
+        "int25": 1316,
+        "dom26": 90376,
+        "int26": 1003
+      },
+      {
+        "month": 6,
+        "airport": "Gaziantep",
+        "dom25": 225206,
+        "int25": 45228,
+        "dom26": 217080,
+        "int26": 41136
+      },
+      {
+        "month": 6,
+        "airport": "Adıyaman",
+        "dom25": 35137,
+        "int25": 294,
+        "dom26": 31072,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 37696,
+        "int25": 163,
+        "dom26": 37886,
+        "int26": 262
+      },
+      {
+        "month": 6,
+        "airport": "Amasya Merzifon",
+        "dom25": 13447,
+        "int25": 739,
+        "dom26": 9690,
+        "int26": 811
+      },
+      {
+        "month": 6,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 28625,
+        "int25": 6417,
+        "dom26": 35448,
+        "int26": 8468
+      },
+      {
+        "month": 6,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Batman",
+        "dom25": 63583,
+        "int25": 558,
+        "dom26": 70893,
+        "int26": 497
+      },
+      {
+        "month": 6,
+        "airport": "Bingöl",
+        "dom25": 17340,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Bursa Yenişehir",
+        "dom25": 17174,
+        "int25": 4687,
+        "dom26": 10976,
+        "int26": 2696
+      },
+      {
+        "month": 6,
+        "airport": "Çanakkale",
+        "dom25": 18642,
+        "int25": 204,
+        "dom26": 10167,
+        "int26": 206
+      },
+      {
+        "month": 6,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Denizli Çardak",
+        "dom25": 33942,
+        "int25": 1533,
+        "dom26": 36615,
+        "int26": 654
+      },
+      {
+        "month": 6,
+        "airport": "Diyarbakır",
+        "dom25": 180280,
+        "int25": 19193,
+        "dom26": 191129,
+        "int26": 18246
+      },
+      {
+        "month": 6,
+        "airport": "Elazığ",
+        "dom25": 92625,
+        "int25": 9784,
+        "dom26": 102582,
+        "int26": 8161
+      },
+      {
+        "month": 6,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 46274,
+        "int25": 190,
+        "dom26": 40212,
+        "int26": 193
+      },
+      {
+        "month": 6,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 8183,
+        "dom26": 0,
+        "int26": 8549
+      },
+      {
+        "month": 6,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 20512,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Hatay",
+        "dom25": 32275,
+        "int25": 0,
+        "dom26": 90295,
+        "int26": 14953
+      },
+      {
+        "month": 6,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 41759,
+        "int25": 0,
+        "dom26": 29868,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 5466,
+        "int25": 882,
+        "dom26": 3230,
+        "int26": 698
+      },
+      {
+        "month": 6,
+        "airport": "Kahramanmaraş",
+        "dom25": 31171,
+        "int25": 0,
+        "dom26": 30797,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Kapadokya",
+        "dom25": 74950,
+        "int25": 194,
+        "dom26": 78694,
+        "int26": 570
+      },
+      {
+        "month": 6,
+        "airport": "Kars Harakani",
+        "dom25": 55777,
+        "int25": 0,
+        "dom26": 50637,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Kastamonu",
+        "dom25": 5990,
+        "int25": 238,
+        "dom26": 3248,
+        "int26": 188
+      },
+      {
+        "month": 6,
+        "airport": "Kayseri",
+        "dom25": 188294,
+        "int25": 45090,
+        "dom26": 178188,
+        "int26": 40214
+      },
+      {
+        "month": 6,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Konya",
+        "dom25": 63451,
+        "int25": 15197,
+        "dom26": 66806,
+        "int26": 20576
+      },
+      {
+        "month": 6,
+        "airport": "Malatya",
+        "dom25": 72914,
+        "int25": 1441,
+        "dom26": 74086,
+        "int26": 661
+      },
+      {
+        "month": 6,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 77254,
+        "int25": 0,
+        "dom26": 90186,
+        "int26": 164
+      },
+      {
+        "month": 6,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 51216,
+        "int25": 288,
+        "dom26": 60919,
+        "int26": 333
+      },
+      {
+        "month": 6,
+        "airport": "Ordu-Giresun",
+        "dom25": 101703,
+        "int25": 5338,
+        "dom26": 88002,
+        "int26": 4518
+      },
+      {
+        "month": 6,
+        "airport": "Rize-Artvin",
+        "dom25": 103682,
+        "int25": 2031,
+        "dom26": 115341,
+        "int26": 1173
+      },
+      {
+        "month": 6,
+        "airport": "Samsun Çarşamba",
+        "dom25": 122538,
+        "int25": 18167,
+        "dom26": 123791,
+        "int26": 16138
+      },
+      {
+        "month": 6,
+        "airport": "Siirt",
+        "dom25": 8469,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Sinop",
+        "dom25": 10510,
+        "int25": 0,
+        "dom26": 8927,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 44204,
+        "int25": 508,
+        "dom26": 43503,
+        "int26": 324
+      },
+      {
+        "month": 6,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 88761,
+        "int25": 1335,
+        "dom26": 85296,
+        "int26": 1284
+      },
+      {
+        "month": 6,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 43383,
+        "int25": 0,
+        "dom26": 35205,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2701,
+        "int25": 0,
+        "dom26": 2658,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Tokat",
+        "dom25": 14474,
+        "int25": 373,
+        "dom26": 16426,
+        "int26": 323
+      },
+      {
+        "month": 6,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 6,
+        "airport": "Van Ferit Melen",
+        "dom25": 123686,
+        "int25": 411,
+        "dom26": 150464,
+        "int26": 594
+      },
+      {
+        "month": 6,
+        "airport": "Zafer",
+        "dom25": 3501,
+        "int25": 2792,
+        "dom26": 2315,
+        "int26": 2981
+      },
+      {
+        "month": 6,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 3162,
+        "int25": 11728,
+        "dom26": 2461,
+        "int26": 8231
+      },
+      {
+        "month": 7,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "İstanbul",
+        "dom25": 1857173,
+        "int25": 6115855,
+        "dom26": 1816429,
+        "int26": 6329982
+      },
+      {
+        "month": 7,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 2047967,
+        "int25": 2350121,
+        "dom26": 2081886,
+        "int26": 2407186
+      },
+      {
+        "month": 7,
+        "airport": "Ankara Esenboğa",
+        "dom25": 956824,
+        "int25": 364970,
+        "dom26": 1023462,
+        "int26": 419877
+      },
+      {
+        "month": 7,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 676881,
+        "int25": 656041,
+        "dom26": 770946,
+        "int26": 641116
+      },
+      {
+        "month": 7,
+        "airport": "Antalya",
+        "dom25": 678115,
+        "int25": 4963341,
+        "dom26": 733437,
+        "int26": 4822048
+      },
+      {
+        "month": 7,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 44348,
+        "int25": 112328,
+        "dom26": 46736,
+        "int26": 96562
+      },
+      {
+        "month": 7,
+        "airport": "Muğla Dalaman",
+        "dom25": 285998,
+        "int25": 609374,
+        "dom26": 332254,
+        "int26": 558756
+      },
+      {
+        "month": 7,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 405626,
+        "int25": 353608,
+        "dom26": 470631,
+        "int26": 359091
+      },
+      {
+        "month": 7,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Çukurova",
+        "dom25": 356747,
+        "int25": 137600,
+        "dom26": 355971,
+        "int26": 128702
+      },
+      {
+        "month": 7,
+        "airport": "Trabzon",
+        "dom25": 320009,
+        "int25": 225944,
+        "dom26": 305394,
+        "int26": 236757
+      },
+      {
+        "month": 7,
+        "airport": "Erzurum",
+        "dom25": 109997,
+        "int25": 2576,
+        "dom26": 101111,
+        "int26": 1955
+      },
+      {
+        "month": 7,
+        "airport": "Gaziantep",
+        "dom25": 243773,
+        "int25": 42793,
+        "dom26": 238804,
+        "int26": 49166
+      },
+      {
+        "month": 7,
+        "airport": "Adıyaman",
+        "dom25": 36377,
+        "int25": 0,
+        "dom26": 34619,
+        "int26": 182
+      },
+      {
+        "month": 7,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 35942,
+        "int25": 0,
+        "dom26": 37188,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Amasya Merzifon",
+        "dom25": 12224,
+        "int25": 0,
+        "dom26": 11375,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 34126,
+        "int25": 9684,
+        "dom26": 51756,
+        "int26": 14154
+      },
+      {
+        "month": 7,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Batman",
+        "dom25": 65271,
+        "int25": 0,
+        "dom26": 72072,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Bingöl",
+        "dom25": 17429,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Bursa Yenişehir",
+        "dom25": 17959,
+        "int25": 4166,
+        "dom26": 11833,
+        "int26": 683
+      },
+      {
+        "month": 7,
+        "airport": "Çanakkale",
+        "dom25": 22849,
+        "int25": 0,
+        "dom26": 9952,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Denizli Çardak",
+        "dom25": 34796,
+        "int25": 1187,
+        "dom26": 41057,
+        "int26": 1779
+      },
+      {
+        "month": 7,
+        "airport": "Diyarbakır",
+        "dom25": 185470,
+        "int25": 23161,
+        "dom26": 205798,
+        "int26": 29047
+      },
+      {
+        "month": 7,
+        "airport": "Elazığ",
+        "dom25": 97516,
+        "int25": 9785,
+        "dom26": 106703,
+        "int26": 10227
+      },
+      {
+        "month": 7,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 47898,
+        "int25": 0,
+        "dom26": 47986,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 12132,
+        "dom26": 0,
+        "int26": 13240
+      },
+      {
+        "month": 7,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 20173,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Hatay",
+        "dom25": 31061,
+        "int25": 0,
+        "dom26": 102379,
+        "int26": 17652
+      },
+      {
+        "month": 7,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 39267,
+        "int25": 0,
+        "dom26": 34101,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 5084,
+        "int25": 195,
+        "dom26": 3790,
+        "int26": 237
+      },
+      {
+        "month": 7,
+        "airport": "Kahramanmaraş",
+        "dom25": 29892,
+        "int25": 0,
+        "dom26": 33417,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Kapadokya",
+        "dom25": 73520,
+        "int25": 199,
+        "dom26": 86370,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Kars Harakani",
+        "dom25": 57260,
+        "int25": 0,
+        "dom26": 57980,
+        "int26": 162
+      },
+      {
+        "month": 7,
+        "airport": "Kastamonu",
+        "dom25": 6357,
+        "int25": 0,
+        "dom26": 4169,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Kayseri",
+        "dom25": 200199,
+        "int25": 68646,
+        "dom26": 205114,
+        "int26": 71536
+      },
+      {
+        "month": 7,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Konya",
+        "dom25": 68937,
+        "int25": 26223,
+        "dom26": 81641,
+        "int26": 36457
+      },
+      {
+        "month": 7,
+        "airport": "Malatya",
+        "dom25": 75476,
+        "int25": 1519,
+        "dom26": 73865,
+        "int26": 1564
+      },
+      {
+        "month": 7,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 70422,
+        "int25": 378,
+        "dom26": 85244,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 53864,
+        "int25": 0,
+        "dom26": 62079,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Ordu-Giresun",
+        "dom25": 109856,
+        "int25": 5722,
+        "dom26": 98668,
+        "int26": 4513
+      },
+      {
+        "month": 7,
+        "airport": "Rize-Artvin",
+        "dom25": 111898,
+        "int25": 12302,
+        "dom26": 126394,
+        "int26": 13189
+      },
+      {
+        "month": 7,
+        "airport": "Samsun Çarşamba",
+        "dom25": 136566,
+        "int25": 26039,
+        "dom26": 143533,
+        "int26": 25703
+      },
+      {
+        "month": 7,
+        "airport": "Siirt",
+        "dom25": 7812,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Sinop",
+        "dom25": 11949,
+        "int25": 0,
+        "dom26": 11210,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 48294,
+        "int25": 0,
+        "dom26": 46948,
+        "int26": 1270
+      },
+      {
+        "month": 7,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 88505,
+        "int25": 0,
+        "dom26": 87943,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 39668,
+        "int25": 0,
+        "dom26": 41166,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2747,
+        "int25": 0,
+        "dom26": 2394,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Tokat",
+        "dom25": 16076,
+        "int25": 0,
+        "dom26": 17970,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 7,
+        "airport": "Van Ferit Melen",
+        "dom25": 114131,
+        "int25": 181,
+        "dom26": 158241,
+        "int26": 105
+      },
+      {
+        "month": 7,
+        "airport": "Zafer",
+        "dom25": 3334,
+        "int25": 2525,
+        "dom26": 2940,
+        "int26": 2219
+      },
+      {
+        "month": 7,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 3660,
+        "int25": 16204,
+        "dom26": 3195,
+        "int26": 16281
+      },
+      {
+        "month": 8,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "İstanbul",
+        "dom25": 1888846,
+        "int25": 6448120,
+        "dom26": 1882925,
+        "int26": 6697516
+      },
+      {
+        "month": 8,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 2114705,
+        "int25": 2581620,
+        "dom26": 2329411,
+        "int26": 2812633
+      },
+      {
+        "month": 8,
+        "airport": "Ankara Esenboğa",
+        "dom25": 993444,
+        "int25": 405199,
+        "dom26": 1099609,
+        "int26": 486393
+      },
+      {
+        "month": 8,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 734134,
+        "int25": 728454,
+        "dom26": 816849,
+        "int26": 701910
+      },
+      {
+        "month": 8,
+        "airport": "Antalya",
+        "dom25": 733573,
+        "int25": 5220668,
+        "dom26": 756612,
+        "int26": 5136990
+      },
+      {
+        "month": 8,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 49924,
+        "int25": 90501,
+        "dom26": 47693,
+        "int26": 83766
+      },
+      {
+        "month": 8,
+        "airport": "Muğla Dalaman",
+        "dom25": 296810,
+        "int25": 673435,
+        "dom26": 371182,
+        "int26": 615622
+      },
+      {
+        "month": 8,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 432387,
+        "int25": 378438,
+        "dom26": 505661,
+        "int26": 386019
+      },
+      {
+        "month": 8,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Çukurova",
+        "dom25": 389323,
+        "int25": 143448,
+        "dom26": 372915,
+        "int26": 134777
+      },
+      {
+        "month": 8,
+        "airport": "Trabzon",
+        "dom25": 348950,
+        "int25": 227618,
+        "dom26": 326984,
+        "int26": 253968
+      },
+      {
+        "month": 8,
+        "airport": "Erzurum",
+        "dom25": 114627,
+        "int25": 1563,
+        "dom26": 104901,
+        "int26": 1727
+      },
+      {
+        "month": 8,
+        "airport": "Gaziantep",
+        "dom25": 249154,
+        "int25": 44842,
+        "dom26": 250038,
+        "int26": 53771
+      },
+      {
+        "month": 8,
+        "airport": "Adıyaman",
+        "dom25": 35925,
+        "int25": 0,
+        "dom26": 36406,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 34962,
+        "int25": 0,
+        "dom26": 37624,
+        "int26": 99
+      },
+      {
+        "month": 8,
+        "airport": "Amasya Merzifon",
+        "dom25": 12167,
+        "int25": 0,
+        "dom26": 11042,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 38307,
+        "int25": 11479,
+        "dom26": 57110,
+        "int26": 16858
+      },
+      {
+        "month": 8,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Batman",
+        "dom25": 69759,
+        "int25": 0,
+        "dom26": 74828,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Bingöl",
+        "dom25": 16987,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Bursa Yenişehir",
+        "dom25": 18248,
+        "int25": 5719,
+        "dom26": 11529,
+        "int26": 632
+      },
+      {
+        "month": 8,
+        "airport": "Çanakkale",
+        "dom25": 23067,
+        "int25": 0,
+        "dom26": 10967,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Denizli Çardak",
+        "dom25": 36962,
+        "int25": 3073,
+        "dom26": 42535,
+        "int26": 184
+      },
+      {
+        "month": 8,
+        "airport": "Diyarbakır",
+        "dom25": 197433,
+        "int25": 27344,
+        "dom26": 216658,
+        "int26": 32640
+      },
+      {
+        "month": 8,
+        "airport": "Elazığ",
+        "dom25": 102721,
+        "int25": 10725,
+        "dom26": 109731,
+        "int26": 10612
+      },
+      {
+        "month": 8,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 52917,
+        "int25": 0,
+        "dom26": 46746,
+        "int26": 380
+      },
+      {
+        "month": 8,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 14389,
+        "dom26": 0,
+        "int26": 15229
+      },
+      {
+        "month": 8,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 19903,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Hatay",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 105687,
+        "int26": 16374
+      },
+      {
+        "month": 8,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 38308,
+        "int25": 0,
+        "dom26": 35289,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 5028,
+        "int25": 0,
+        "dom26": 3299,
+        "int26": 1877
+      },
+      {
+        "month": 8,
+        "airport": "Kahramanmaraş",
+        "dom25": 32877,
+        "int25": 0,
+        "dom26": 36258,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Kapadokya",
+        "dom25": 86051,
+        "int25": 0,
+        "dom26": 96037,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Kars Harakani",
+        "dom25": 54526,
+        "int25": 0,
+        "dom26": 55904,
+        "int26": 1539
+      },
+      {
+        "month": 8,
+        "airport": "Kastamonu",
+        "dom25": 7094,
+        "int25": 0,
+        "dom26": 4728,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Kayseri",
+        "dom25": 215977,
+        "int25": 77846,
+        "dom26": 220170,
+        "int26": 82943
+      },
+      {
+        "month": 8,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Konya",
+        "dom25": 69562,
+        "int25": 21392,
+        "dom26": 86339,
+        "int26": 28929
+      },
+      {
+        "month": 8,
+        "airport": "Malatya",
+        "dom25": 79696,
+        "int25": 1380,
+        "dom26": 73636,
+        "int26": 1396
+      },
+      {
+        "month": 8,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 75206,
+        "int25": 0,
+        "dom26": 86307,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 55611,
+        "int25": 0,
+        "dom26": 65788,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Ordu-Giresun",
+        "dom25": 111722,
+        "int25": 5783,
+        "dom26": 106889,
+        "int26": 4922
+      },
+      {
+        "month": 8,
+        "airport": "Rize-Artvin",
+        "dom25": 116100,
+        "int25": 11035,
+        "dom26": 130023,
+        "int26": 10934
+      },
+      {
+        "month": 8,
+        "airport": "Samsun Çarşamba",
+        "dom25": 140899,
+        "int25": 29476,
+        "dom26": 151551,
+        "int26": 28466
+      },
+      {
+        "month": 8,
+        "airport": "Siirt",
+        "dom25": 8022,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Sinop",
+        "dom25": 12233,
+        "int25": 0,
+        "dom26": 11999,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 49776,
+        "int25": 0,
+        "dom26": 48350,
+        "int26": 1823
+      },
+      {
+        "month": 8,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 89927,
+        "int25": 66,
+        "dom26": 87435,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 39693,
+        "int25": 0,
+        "dom26": 39363,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2329,
+        "int25": 0,
+        "dom26": 968,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Tokat",
+        "dom25": 17794,
+        "int25": 0,
+        "dom26": 18203,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 8,
+        "airport": "Van Ferit Melen",
+        "dom25": 117400,
+        "int25": 0,
+        "dom26": 154539,
+        "int26": 277
+      },
+      {
+        "month": 8,
+        "airport": "Zafer",
+        "dom25": 3726,
+        "int25": 3795,
+        "dom26": 2866,
+        "int26": 3685
+      },
+      {
+        "month": 8,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 3638,
+        "int25": 18294,
+        "dom26": 3165,
+        "int26": 18605
+      },
+      {
+        "month": 9,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "İstanbul",
+        "dom25": 1667714,
+        "int25": 5975819,
+        "dom26": 1631070,
+        "int26": 6222834
+      },
+      {
+        "month": 9,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1989246,
+        "int25": 2428349,
+        "dom26": 2203910,
+        "int26": 2588317
+      },
+      {
+        "month": 9,
+        "airport": "Ankara Esenboğa",
+        "dom25": 939016,
+        "int25": 348768,
+        "dom26": 980746,
+        "int26": 408695
+      },
+      {
+        "month": 9,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 696728,
+        "int25": 587981,
+        "dom26": 744924,
+        "int26": 595876
+      },
+      {
+        "month": 9,
+        "airport": "Antalya",
+        "dom25": 634452,
+        "int25": 4497809,
+        "dom26": 695492,
+        "int26": 4345788
+      },
+      {
+        "month": 9,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 41697,
+        "int25": 72749,
+        "dom26": 42150,
+        "int26": 72177
+      },
+      {
+        "month": 9,
+        "airport": "Muğla Dalaman",
+        "dom25": 264003,
+        "int25": 577656,
+        "dom26": 321714,
+        "int26": 523235
+      },
+      {
+        "month": 9,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 330719,
+        "int25": 299079,
+        "dom26": 371483,
+        "int26": 306145
+      },
+      {
+        "month": 9,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Çukurova",
+        "dom25": 340813,
+        "int25": 123186,
+        "dom26": 355810,
+        "int26": 113907
+      },
+      {
+        "month": 9,
+        "airport": "Trabzon",
+        "dom25": 297530,
+        "int25": 84526,
+        "dom26": 303503,
+        "int26": 98902
+      },
+      {
+        "month": 9,
+        "airport": "Erzurum",
+        "dom25": 100766,
+        "int25": 1134,
+        "dom26": 95642,
+        "int26": 535
+      },
+      {
+        "month": 9,
+        "airport": "Gaziantep",
+        "dom25": 234712,
+        "int25": 40061,
+        "dom26": 230702,
+        "int26": 44248
+      },
+      {
+        "month": 9,
+        "airport": "Adıyaman",
+        "dom25": 32700,
+        "int25": 0,
+        "dom26": 30276,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 52035,
+        "int25": 0,
+        "dom26": 34010,
+        "int26": 98
+      },
+      {
+        "month": 9,
+        "airport": "Amasya Merzifon",
+        "dom25": 11288,
+        "int25": 0,
+        "dom26": 9675,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 27611,
+        "int25": 6430,
+        "dom26": 42338,
+        "int26": 8998
+      },
+      {
+        "month": 9,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Batman",
+        "dom25": 69895,
+        "int25": 0,
+        "dom26": 72007,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Bingöl",
+        "dom25": 15142,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Bursa Yenişehir",
+        "dom25": 16325,
+        "int25": 3305,
+        "dom26": 9962,
+        "int26": 478
+      },
+      {
+        "month": 9,
+        "airport": "Çanakkale",
+        "dom25": 21193,
+        "int25": 0,
+        "dom26": 10421,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Denizli Çardak",
+        "dom25": 35390,
+        "int25": 1632,
+        "dom26": 40324,
+        "int26": 716
+      },
+      {
+        "month": 9,
+        "airport": "Diyarbakır",
+        "dom25": 187221,
+        "int25": 21061,
+        "dom26": 199198,
+        "int26": 26477
+      },
+      {
+        "month": 9,
+        "airport": "Elazığ",
+        "dom25": 93617,
+        "int25": 8665,
+        "dom26": 102876,
+        "int26": 9308
+      },
+      {
+        "month": 9,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 44776,
+        "int25": 0,
+        "dom26": 40577,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 7809,
+        "dom26": 0,
+        "int26": 8694
+      },
+      {
+        "month": 9,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 22814,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Hatay",
+        "dom25": 64236,
+        "int25": 5245,
+        "dom26": 91005,
+        "int26": 16295
+      },
+      {
+        "month": 9,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 35857,
+        "int25": 0,
+        "dom26": 31017,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 4043,
+        "int25": 122,
+        "dom26": 3181,
+        "int26": 2767
+      },
+      {
+        "month": 9,
+        "airport": "Kahramanmaraş",
+        "dom25": 30857,
+        "int25": 0,
+        "dom26": 32365,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Kapadokya",
+        "dom25": 81814,
+        "int25": 709,
+        "dom26": 97284,
+        "int26": 858
+      },
+      {
+        "month": 9,
+        "airport": "Kars Harakani",
+        "dom25": 52794,
+        "int25": 0,
+        "dom26": 49197,
+        "int26": 1431
+      },
+      {
+        "month": 9,
+        "airport": "Kastamonu",
+        "dom25": 4903,
+        "int25": 0,
+        "dom26": 3256,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Kayseri",
+        "dom25": 211159,
+        "int25": 53024,
+        "dom26": 222543,
+        "int26": 55242
+      },
+      {
+        "month": 9,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Konya",
+        "dom25": 67679,
+        "int25": 14584,
+        "dom26": 75528,
+        "int26": 16584
+      },
+      {
+        "month": 9,
+        "airport": "Malatya",
+        "dom25": 73940,
+        "int25": 1253,
+        "dom26": 71083,
+        "int26": 1464
+      },
+      {
+        "month": 9,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 75402,
+        "int25": 0,
+        "dom26": 82955,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 81219,
+        "int25": 0,
+        "dom26": 56306,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Ordu-Giresun",
+        "dom25": 102056,
+        "int25": 5284,
+        "dom26": 98819,
+        "int26": 4869
+      },
+      {
+        "month": 9,
+        "airport": "Rize-Artvin",
+        "dom25": 111947,
+        "int25": 1697,
+        "dom26": 117734,
+        "int26": 143
+      },
+      {
+        "month": 9,
+        "airport": "Samsun Çarşamba",
+        "dom25": 127437,
+        "int25": 20941,
+        "dom26": 132753,
+        "int26": 20449
+      },
+      {
+        "month": 9,
+        "airport": "Siirt",
+        "dom25": 7731,
+        "int25": 0,
+        "dom26": 2926,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Sinop",
+        "dom25": 9916,
+        "int25": 0,
+        "dom26": 9038,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 43628,
+        "int25": 0,
+        "dom26": 43071,
+        "int26": 659
+      },
+      {
+        "month": 9,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 85796,
+        "int25": 155,
+        "dom26": 85314,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 39794,
+        "int25": 0,
+        "dom26": 36881,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2579,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Tokat",
+        "dom25": 16220,
+        "int25": 0,
+        "dom26": 16705,
+        "int26": 190
+      },
+      {
+        "month": 9,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 9,
+        "airport": "Van Ferit Melen",
+        "dom25": 17573,
+        "int25": 0,
+        "dom26": 151096,
+        "int26": 1189
+      },
+      {
+        "month": 9,
+        "airport": "Zafer",
+        "dom25": 3262,
+        "int25": 1841,
+        "dom26": 2456,
+        "int26": 1679
+      },
+      {
+        "month": 9,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 3279,
+        "int25": 13828,
+        "dom26": 2610,
+        "int26": 11666
+      },
+      {
+        "month": 10,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "İstanbul",
+        "dom25": 1556036,
+        "int25": 6066295,
+        "dom26": 1437823,
+        "int26": 6028876
+      },
+      {
+        "month": 10,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1879022,
+        "int25": 2562092,
+        "dom26": 2026612,
+        "int26": 2663126
+      },
+      {
+        "month": 10,
+        "airport": "Ankara Esenboğa",
+        "dom25": 873492,
+        "int25": 337790,
+        "dom26": 874600,
+        "int26": 382235
+      },
+      {
+        "month": 10,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 671850,
+        "int25": 516807,
+        "dom26": 691436,
+        "int26": 519383
+      },
+      {
+        "month": 10,
+        "airport": "Antalya",
+        "dom25": 623866,
+        "int25": 4357770,
+        "dom26": 675417,
+        "int26": 4017327
+      },
+      {
+        "month": 10,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 41423,
+        "int25": 70467,
+        "dom26": 35792,
+        "int26": 56056
+      },
+      {
+        "month": 10,
+        "airport": "Muğla Dalaman",
+        "dom25": 193896,
+        "int25": 456298,
+        "dom26": 203743,
+        "int26": 408934
+      },
+      {
+        "month": 10,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 208478,
+        "int25": 199416,
+        "dom26": 208542,
+        "int26": 189233
+      },
+      {
+        "month": 10,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Çukurova",
+        "dom25": 343298,
+        "int25": 112901,
+        "dom26": 343476,
+        "int26": 95727
+      },
+      {
+        "month": 10,
+        "airport": "Trabzon",
+        "dom25": 253812,
+        "int25": 38526,
+        "dom26": 266730,
+        "int26": 40374
+      },
+      {
+        "month": 10,
+        "airport": "Erzurum",
+        "dom25": 102365,
+        "int25": 1403,
+        "dom26": 92926,
+        "int26": 318
+      },
+      {
+        "month": 10,
+        "airport": "Gaziantep",
+        "dom25": 236614,
+        "int25": 37104,
+        "dom26": 224448,
+        "int26": 39912
+      },
+      {
+        "month": 10,
+        "airport": "Adıyaman",
+        "dom25": 30730,
+        "int25": 0,
+        "dom26": 29286,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 42523,
+        "int25": 284,
+        "dom26": 31573,
+        "int26": 93
+      },
+      {
+        "month": 10,
+        "airport": "Amasya Merzifon",
+        "dom25": 10899,
+        "int25": 713,
+        "dom26": 10545,
+        "int26": 363
+      },
+      {
+        "month": 10,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 18631,
+        "int25": 2587,
+        "dom26": 21610,
+        "int26": 4147
+      },
+      {
+        "month": 10,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Batman",
+        "dom25": 67640,
+        "int25": 0,
+        "dom26": 68408,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Bingöl",
+        "dom25": 14992,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Bursa Yenişehir",
+        "dom25": 15711,
+        "int25": 3147,
+        "dom26": 10562,
+        "int26": 544
+      },
+      {
+        "month": 10,
+        "airport": "Çanakkale",
+        "dom25": 20143,
+        "int25": 0,
+        "dom26": 9949,
+        "int26": 194
+      },
+      {
+        "month": 10,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Denizli Çardak",
+        "dom25": 36839,
+        "int25": 949,
+        "dom26": 37621,
+        "int26": 930
+      },
+      {
+        "month": 10,
+        "airport": "Diyarbakır",
+        "dom25": 183604,
+        "int25": 19479,
+        "dom26": 187080,
+        "int26": 22093
+      },
+      {
+        "month": 10,
+        "airport": "Elazığ",
+        "dom25": 90019,
+        "int25": 7296,
+        "dom26": 90200,
+        "int26": 7113
+      },
+      {
+        "month": 10,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 40435,
+        "int25": 0,
+        "dom26": 36515,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 6990,
+        "dom26": 0,
+        "int26": 7732
+      },
+      {
+        "month": 10,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 18556,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Hatay",
+        "dom25": 67192,
+        "int25": 6670,
+        "dom26": 86557,
+        "int26": 14058
+      },
+      {
+        "month": 10,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 33242,
+        "int25": 0,
+        "dom26": 27839,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 5229,
+        "int25": 194,
+        "dom26": 3297,
+        "int26": 261
+      },
+      {
+        "month": 10,
+        "airport": "Kahramanmaraş",
+        "dom25": 29595,
+        "int25": 0,
+        "dom26": 29207,
+        "int26": 184
+      },
+      {
+        "month": 10,
+        "airport": "Kapadokya",
+        "dom25": 82489,
+        "int25": 1666,
+        "dom26": 86754,
+        "int26": 1792
+      },
+      {
+        "month": 10,
+        "airport": "Kars Harakani",
+        "dom25": 48856,
+        "int25": 0,
+        "dom26": 47828,
+        "int26": 1275
+      },
+      {
+        "month": 10,
+        "airport": "Kastamonu",
+        "dom25": 4733,
+        "int25": 0,
+        "dom26": 2639,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Kayseri",
+        "dom25": 214229,
+        "int25": 42928,
+        "dom26": 220301,
+        "int26": 42306
+      },
+      {
+        "month": 10,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 56,
+        "dom26": 0,
+        "int26": 95
+      },
+      {
+        "month": 10,
+        "airport": "Konya",
+        "dom25": 66236,
+        "int25": 13840,
+        "dom26": 69184,
+        "int26": 13213
+      },
+      {
+        "month": 10,
+        "airport": "Malatya",
+        "dom25": 69559,
+        "int25": 1169,
+        "dom26": 66855,
+        "int26": 1112
+      },
+      {
+        "month": 10,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 76891,
+        "int25": 183,
+        "dom26": 85764,
+        "int26": 552
+      },
+      {
+        "month": 10,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 83738,
+        "int25": 0,
+        "dom26": 46349,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Ordu-Giresun",
+        "dom25": 96786,
+        "int25": 3694,
+        "dom26": 95065,
+        "int26": 3662
+      },
+      {
+        "month": 10,
+        "airport": "Rize-Artvin",
+        "dom25": 106140,
+        "int25": 0,
+        "dom26": 107260,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Samsun Çarşamba",
+        "dom25": 124419,
+        "int25": 16328,
+        "dom26": 124490,
+        "int26": 14031
+      },
+      {
+        "month": 10,
+        "airport": "Siirt",
+        "dom25": 4436,
+        "int25": 0,
+        "dom26": 4328,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Sinop",
+        "dom25": 9656,
+        "int25": 0,
+        "dom26": 8066,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 42466,
+        "int25": 472,
+        "dom26": 43334,
+        "int26": 667
+      },
+      {
+        "month": 10,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 87469,
+        "int25": 870,
+        "dom26": 86736,
+        "int26": 908
+      },
+      {
+        "month": 10,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 36168,
+        "int25": 0,
+        "dom26": 32889,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2636,
+        "int25": 152,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Tokat",
+        "dom25": 15444,
+        "int25": 171,
+        "dom26": 15761,
+        "int26": 374
+      },
+      {
+        "month": 10,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 10,
+        "airport": "Van Ferit Melen",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 133810,
+        "int26": 668
+      },
+      {
+        "month": 10,
+        "airport": "Zafer",
+        "dom25": 3222,
+        "int25": 2169,
+        "dom26": 2577,
+        "int26": 1787
+      },
+      {
+        "month": 10,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 2577,
+        "int25": 10631,
+        "dom26": 2151,
+        "int26": 7972
+      },
+      {
+        "month": 11,
+        "airport": "İstanbul Atatürk",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "İstanbul",
+        "dom25": 1396678,
+        "int25": 5516340,
+        "dom26": 1231073,
+        "int26": 5300455
+      },
+      {
+        "month": 11,
+        "airport": "İstanbul Sabiha Gökçen",
+        "dom25": 1758770,
+        "int25": 2387785,
+        "dom26": 1935942,
+        "int26": 2405114
+      },
+      {
+        "month": 11,
+        "airport": "Ankara Esenboğa",
+        "dom25": 843262,
+        "int25": 289704,
+        "dom26": 813768,
+        "int26": 312617
+      },
+      {
+        "month": 11,
+        "airport": "İzmir Adnan Menderes",
+        "dom25": 671727,
+        "int25": 284372,
+        "dom26": 664795,
+        "int26": 277982
+      },
+      {
+        "month": 11,
+        "airport": "Antalya",
+        "dom25": 584326,
+        "int25": 1181087,
+        "dom26": 668296,
+        "int26": 924575
+      },
+      {
+        "month": 11,
+        "airport": "Gazipaşa Alanya",
+        "dom25": 30619,
+        "int25": 19536,
+        "dom26": 30172,
+        "int26": 16162
+      },
+      {
+        "month": 11,
+        "airport": "Muğla Dalaman",
+        "dom25": 92041,
+        "int25": 47521,
+        "dom26": 99707,
+        "int26": 30429
+      },
+      {
+        "month": 11,
+        "airport": "Muğla Milas-Bodrum",
+        "dom25": 111812,
+        "int25": 10992,
+        "dom26": 113475,
+        "int26": 3771
+      },
+      {
+        "month": 11,
+        "airport": "Adana",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Çukurova",
+        "dom25": 354123,
+        "int25": 96673,
+        "dom26": 367392,
+        "int26": 79533
+      },
+      {
+        "month": 11,
+        "airport": "Trabzon",
+        "dom25": 240765,
+        "int25": 18147,
+        "dom26": 236743,
+        "int26": 16632
+      },
+      {
+        "month": 11,
+        "airport": "Erzurum",
+        "dom25": 110885,
+        "int25": 752,
+        "dom26": 98410,
+        "int26": 2108
+      },
+      {
+        "month": 11,
+        "airport": "Gaziantep",
+        "dom25": 214646,
+        "int25": 35983,
+        "dom26": 220169,
+        "int26": 37520
+      },
+      {
+        "month": 11,
+        "airport": "Adıyaman",
+        "dom25": 32005,
+        "int25": 0,
+        "dom26": 27726,
+        "int26": 707
+      },
+      {
+        "month": 11,
+        "airport": "Ağrı Ahmed-i Hani",
+        "dom25": 34606,
+        "int25": 164,
+        "dom26": 27465,
+        "int26": 365
+      },
+      {
+        "month": 11,
+        "airport": "Amasya Merzifon",
+        "dom25": 11341,
+        "int25": 2655,
+        "dom26": 9404,
+        "int26": 4255
+      },
+      {
+        "month": 11,
+        "airport": "Aydın Çıldır",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Balıkesir Koca Seyit",
+        "dom25": 11311,
+        "int25": 1941,
+        "dom26": 10499,
+        "int26": 3415
+      },
+      {
+        "month": 11,
+        "airport": "Balıkesir Merkez",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Batman",
+        "dom25": 63505,
+        "int25": 0,
+        "dom26": 67295,
+        "int26": 724
+      },
+      {
+        "month": 11,
+        "airport": "Bingöl",
+        "dom25": 16812,
+        "int25": 186,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Bursa Yenişehir",
+        "dom25": 14496,
+        "int25": 3932,
+        "dom26": 10448,
+        "int26": 3749
+      },
+      {
+        "month": 11,
+        "airport": "Çanakkale",
+        "dom25": 9663,
+        "int25": 1065,
+        "dom26": 8613,
+        "int26": 612
+      },
+      {
+        "month": 11,
+        "airport": "Çanakkale Gökçeada",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Denizli Çardak",
+        "dom25": 39933,
+        "int25": 3238,
+        "dom26": 36070,
+        "int26": 2380
+      },
+      {
+        "month": 11,
+        "airport": "Diyarbakır",
+        "dom25": 192418,
+        "int25": 16044,
+        "dom26": 175414,
+        "int26": 22529
+      },
+      {
+        "month": 11,
+        "airport": "Elazığ",
+        "dom25": 86334,
+        "int25": 5091,
+        "dom26": 93532,
+        "int26": 4675
+      },
+      {
+        "month": 11,
+        "airport": "Erzincan Yıldırım Akbulut",
+        "dom25": 33298,
+        "int25": 384,
+        "dom26": 32500,
+        "int26": 990
+      },
+      {
+        "month": 11,
+        "airport": "Eskişehir Hasan Polatkan",
+        "dom25": 0,
+        "int25": 8323,
+        "dom26": 0,
+        "int26": 7921
+      },
+      {
+        "month": 11,
+        "airport": "Hakkari Yüksekova Selahaddin Eyyubi",
+        "dom25": 12354,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Hatay",
+        "dom25": 66235,
+        "int25": 6927,
+        "dom26": 79598,
+        "int26": 13828
+      },
+      {
+        "month": 11,
+        "airport": "Iğdır Şehit Bülent Aydın",
+        "dom25": 30251,
+        "int25": 0,
+        "dom26": 25056,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Isparta Süleyman Demirel",
+        "dom25": 5021,
+        "int25": 1134,
+        "dom26": 3362,
+        "int26": 882
+      },
+      {
+        "month": 11,
+        "airport": "Kahramanmaraş",
+        "dom25": 27369,
+        "int25": 1141,
+        "dom26": 27305,
+        "int26": 1370
+      },
+      {
+        "month": 11,
+        "airport": "Kapadokya",
+        "dom25": 52354,
+        "int25": 424,
+        "dom26": 46427,
+        "int26": 340
+      },
+      {
+        "month": 11,
+        "airport": "Kars Harakani",
+        "dom25": 51805,
+        "int25": 302,
+        "dom26": 53454,
+        "int26": 640
+      },
+      {
+        "month": 11,
+        "airport": "Kastamonu",
+        "dom25": 4445,
+        "int25": 1031,
+        "dom26": 3031,
+        "int26": 1607
+      },
+      {
+        "month": 11,
+        "airport": "Kayseri",
+        "dom25": 185653,
+        "int25": 32734,
+        "dom26": 191689,
+        "int26": 31094
+      },
+      {
+        "month": 11,
+        "airport": "Kocaeli Cengiz Topel",
+        "dom25": 0,
+        "int25": 859,
+        "dom26": 92,
+        "int26": 1347
+      },
+      {
+        "month": 11,
+        "airport": "Konya",
+        "dom25": 68454,
+        "int25": 15662,
+        "dom26": 70241,
+        "int26": 16872
+      },
+      {
+        "month": 11,
+        "airport": "Malatya",
+        "dom25": 72166,
+        "int25": 866,
+        "dom26": 70575,
+        "int26": 763
+      },
+      {
+        "month": 11,
+        "airport": "Mardin Prof. Dr. Aziz Sancar",
+        "dom25": 78291,
+        "int25": 688,
+        "dom26": 83486,
+        "int26": 1209
+      },
+      {
+        "month": 11,
+        "airport": "Muş Sultan Alparslan",
+        "dom25": 69500,
+        "int25": 695,
+        "dom26": 48414,
+        "int26": 180
+      },
+      {
+        "month": 11,
+        "airport": "Ordu-Giresun",
+        "dom25": 96404,
+        "int25": 1877,
+        "dom26": 92054,
+        "int26": 1238
+      },
+      {
+        "month": 11,
+        "airport": "Rize-Artvin",
+        "dom25": 99761,
+        "int25": 0,
+        "dom26": 97069,
+        "int26": 301
+      },
+      {
+        "month": 11,
+        "airport": "Samsun Çarşamba",
+        "dom25": 122612,
+        "int25": 12074,
+        "dom26": 124831,
+        "int26": 11297
+      },
+      {
+        "month": 11,
+        "airport": "Siirt",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 4072,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Sinop",
+        "dom25": 9653,
+        "int25": 240,
+        "dom26": 7637,
+        "int26": 336
+      },
+      {
+        "month": 11,
+        "airport": "Sivas Nuri Demirağ",
+        "dom25": 39992,
+        "int25": 999,
+        "dom26": 40570,
+        "int26": 2790
+      },
+      {
+        "month": 11,
+        "airport": "Şanlıurfa GAP",
+        "dom25": 94729,
+        "int25": 2064,
+        "dom26": 80865,
+        "int26": 4098
+      },
+      {
+        "month": 11,
+        "airport": "Şırnak Şerafettin Elçi",
+        "dom25": 33876,
+        "int25": 241,
+        "dom26": 28736,
+        "int26": 358
+      },
+      {
+        "month": 11,
+        "airport": "Tekirdağ Çorlu Atatürk",
+        "dom25": 2288,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Tokat",
+        "dom25": 12937,
+        "int25": 1669,
+        "dom26": 14082,
+        "int26": 1598
+      },
+      {
+        "month": 11,
+        "airport": "Uşak",
+        "dom25": 0,
+        "int25": 0,
+        "dom26": 0,
+        "int26": 0
+      },
+      {
+        "month": 11,
+        "airport": "Van Ferit Melen",
+        "dom25": 36431,
+        "int25": 396,
+        "dom26": 121102,
+        "int26": 1844
+      },
+      {
+        "month": 11,
+        "airport": "Zafer",
+        "dom25": 3832,
+        "int25": 4322,
+        "dom26": 2735,
+        "int26": 7227
+      },
+      {
+        "month": 11,
+        "airport": "Zonguldak Çaycuma",
+        "dom25": 2590,
+        "int25": 6128,
+        "dom26": 2396,
+        "int26": 5654
+      }
+    ],
+    "route_check": {
+      "status": "completed_with_source_limits",
+      "checked_on": "2026-12-16",
+      "scope": "İlk üç adayın mevcut doğrudan dış hat örnekleri; tam AJet ağ envanteri değil.",
+      "search_calls": 6,
+      "search_queries": 17,
+      "web_calls": 7,
+      "web_open_attempts": 9,
+      "python_http_requests": 2,
+      "worker_shell_commands": 2,
+      "worker_failed_shell_commands": 1,
+      "queries_primary": [
+        "site.esenbogaairport.com/en/pages/departure-flights 16.12.2026 VF587",
+        "Gaziantep Düsseldorf directflights December 2026 AJet June 2027",
+        "Diyarbakir Dusseldorf FlightConnections December 2026 SunExpress non-stop",
+        "site.esenbogaairport.com VF587 Moscow",
+        "site.esenbogaairport.com 16.12.2026"
+      ],
+      "worker_search_summary": "Dört arama içeren çağrıda toplam on iki sorgu: üç şehirde direkt hat, resmî SunExpress/AJet/havalimanı kaynakları, Gaziantep gelecek hat duyurusu. İlk sorguda site.ajet.com yazımı daha sonra düzeltildi.",
+      "cities": [
+        {
+          "city": "Ankara",
+          "airport": "Ankara Esenboğa",
+          "finding": "Resmî havalimanı sayfasının arama indeksinde AJet ile Moskova-Vnukovo ve Cidde çıkışları görülüyor; doğrudan uluslararası hizmet örneği var.",
+          "finding_en": "The official airport page's search index lists AJet departures to Moscow-Vnukovo and Jeddah, supporting existing direct international service.",
+          "url": "https://esenbogaairport.com/en/pages/departure-flights",
+          "source_title": "Esenboğa resmî giden uçuşlar",
+          "source_date": "2026-12-16",
+          "qualification": "Arama indeksi kanıtı; web açılışı hata verdi, Python yalnız dinamik kabuğu okudu. Canlı operasyon sayfası ayrıca doğrulanmadı.",
+          "qualification_en": "Search-index evidence dated 16 December 2026; web opening failed and Python returned a dynamic shell. Live operations were not independently verified.",
+          "evidence_type": "official_search_index",
+          "url_guessed": false
+        },
+        {
+          "city": "Gaziantep",
+          "airport": "Gaziantep",
+          "finding": "Düsseldorf'a SunExpress ve Pegasus ile aktarmasız hat listeleniyor. Aynı sayfadaki AJet başlangıcı gelecekte; bugün işletilen hat gibi sayılmadı.",
+          "finding_en": "Nonstop service to Düsseldorf is listed for SunExpress and Pegasus. AJet's future start is explicitly excluded from current-service evidence.",
+          "url": "https://www.directflights.com/GZT-DUS",
+          "source_title": "Directflights GZT–DUS",
+          "source_date": "2026-12-07",
+          "qualification": "Üçüncü taraf tarife; uçuş gerçekleşme garantisi değildir. AJet ayrıntısında başlangıç Haziran 2027.",
+          "qualification_en": "Third-party timetable updated 7 December 2026; no operation guarantee. AJet starts in June 2027 according to the detailed listing.",
+          "evidence_type": "opened_schedule_page",
+          "url_guessed": false
+        },
+        {
+          "city": "Diyarbakır",
+          "airport": "Diyarbakır",
+          "finding": "Düsseldorf'a SunExpress aktarmasız hattı listeleniyor; mevcut doğrudan dış hat örneği var.",
+          "finding_en": "SunExpress nonstop service to Düsseldorf is listed, supporting an existing direct international route.",
+          "url": "https://www.flightconnections.com/flights-from-diy-to-dus",
+          "source_title": "FlightConnections DIY–DUS",
+          "source_date": "2026-12",
+          "qualification": "Üçüncü taraf Aralık tarifesi. Arama özeti ve açılan sayfada frekans farklı; sıklık sayısı kullanılmadı.",
+          "qualification_en": "Third-party December 2026 timetable. Search and page frequency differ, so no frequency figure is reported.",
+          "evidence_type": "opened_schedule_page",
+          "url_guessed": false
+        }
+      ],
+      "visits": [
+        {
+          "url": "https://esenbogaairport.com/en/pages/departure-flights",
+          "status": "hata/kısmen açıldı",
+          "finding": "Web açılışı hata; Python HTTP200 dinamik kabuk. Resmî arama indeksi güncel AJet dış hat kaydı sunuyor.",
+          "by": "worker; search rechecked by primary"
+        },
+        {
+          "url": "https://esenbogaairport.com/tr/departure-flights",
+          "status": "açıldı",
+          "finding": "Web okunabilir satır bulamadı; işçi ajan arama indeksinde Londra örneği gördü; ana kanıt olarak kullanılmadı.",
+          "by": "worker"
+        },
+        {
+          "url": "https://esenbogaairport.com/tr-TR/yolcu-ve-ziyaretciler",
+          "status": "açıldı",
+          "finding": "Web okunabilir satır bulamadı; ana kanıt olarak kullanılmadı.",
+          "by": "worker"
+        },
+        {
+          "url": "https://www.directflights.com/GZT-DUS",
+          "status": "açıldı",
+          "finding": "Mevcut SunExpress/Pegasus aktarmasız hat; AJet başlangıcı gelecekte.",
+          "by": "worker and primary"
+        },
+        {
+          "url": "https://www.flightconnections.com/flights-from-diy-to-dus",
+          "status": "açıldı",
+          "finding": "SunExpress aktarmasız hat; çelişen frekans sayısı dışlandı.",
+          "by": "worker and primary"
+        },
+        {
+          "url": "https://www.enuygun.com/ucak-bileti/diyarbakir-dusseldorf-diya-dusa/",
+          "status": "açıldı",
+          "finding": "Bilet arama içeriği; ana kanıt olarak kullanılmadı.",
+          "by": "worker"
+        },
+        {
+          "url": "https://www.anadoluajansi.gov.tr/tr/ekonomi/ajet-anadolu-ile-almanya-arasinda-yeni-direkt-hatlarin-biletlerini-satisa-sundu/4122649",
+          "status": "hata",
+          "finding": "Web erişim hatası; Python SSL alan adı uyuşmazlığı. İçerik okunamadı, ana kanıt olarak kullanılmadı.",
+          "by": "worker"
+        }
+      ],
+      "browser_required_if_live_verification": "https://esenbogaairport.com/en/pages/departure-flights",
+      "limits": "Sıklık, tüm hat ağı, gerçek uçuş operasyonu ve yeni kapasitenin ekonomik etkisi doğrulanmadı. URL tahmini yok; bağlantılar arama sonucunda bulundu. Kaynak araştırması bağımsız model QA değildir."
+    },
+    "no_ankara_top3": [
+      "Gaziantep",
+      "Diyarbakır",
+      "Konya"
+    ],
+    "no_ankara_grid_runs": 33,
+    "no_ankara_inclusion_count": {
+      "Gaziantep": 33,
+      "Diyarbakır": 33,
+      "Çukurova": 8,
+      "Eskişehir Hasan Polatkan": 7,
+      "Konya": 18
+    },
+    "top3_int25": 3908301,
+    "top3_growth_pct": 12.011715576666182,
+    "ankara_share_of_top3_int26_pct": 84.57590705738444,
+    "top3_total_int26": 4377755,
+    "top3_increment": 469454,
+    "audit": {
+      "published_rate_checks": 1629,
+      "hash_checks": 11,
+      "monthly_numeric_cells": 3828,
+      "alias_corrections": 4,
+      "initial_failed_runs": [
+        "Airport row alignment changed: dhmi-202608.xlsx"
+      ]
+    },
+    "provenance": {
+      "copied_on": "2026-12-16",
+      "page_url": "https://dhmi.gov.tr/Sayfalar/Istatistikler.aspx",
+      "upstream_log": "../00-veri-arastirmasi/http-log.jsonl",
+      "license": "Açık yeniden dağıtım lisansı doğrulanmadı; indirme herkese açık. Kamuya yeniden yüklemeden kullanım koşullarını doğrulayın.",
+      "files": [
+        {
+          "time_utc": "2026-12-15T20:03:10.955701+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/431/TÜMÜ.xlsx",
+          "file": "dhmi-202601.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/431/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "66198",
+          "last_modified": "Tue, 17 Feb 2026 08:46:23 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 66198,
+          "sha256": "6390cbb6801bf1f28078da11bf6bd156ed9fe6728bc4dffbc68e447a6e4898cf"
+        },
+        {
+          "time_utc": "2026-12-15T20:03:10.956147+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/432/TÜMÜ.xlsx",
+          "file": "dhmi-202602.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/432/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "66356",
+          "last_modified": "Mon, 09 Mar 2026 07:00:54 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 66356,
+          "sha256": "0b4fa2fd734030c32a1f4dff63394dd5d2ada22c6faf13de6596d152b91002c0"
+        },
+        {
+          "time_utc": "2026-12-15T20:03:10.956451+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/434/TÜMÜ.xlsx",
+          "file": "dhmi-202603.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/434/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "72109",
+          "last_modified": "Tue, 14 Apr 2026 12:32:37 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 72109,
+          "sha256": "2448a33e63b250163ded4d90d5ad082077e774011d94c0ce6409c196b6dd5e93"
+        },
+        {
+          "time_utc": "2026-12-15T20:03:10.956703+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/435/TÜMÜ.xlsx",
+          "file": "dhmi-202604.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/435/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "72662",
+          "last_modified": "Mon, 11 May 2026 07:02:52 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 72662,
+          "sha256": "3e782935ce02da76363c79834a59a785cd33cb4ea909abf0f592a169fe4a83c6"
+        },
+        {
+          "time_utc": "2026-12-15T20:03:11.087494+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/436/TÜMÜ.xlsx",
+          "file": "dhmi-202605.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/436/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "75383",
+          "last_modified": "Mon, 08 Jun 2026 11:32:38 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 75383,
+          "sha256": "79a908598d7d789c10a53a1cdc5837e4e3a7229f0bb416e2f706d8aa06574307"
+        },
+        {
+          "time_utc": "2026-12-15T20:03:11.099529+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/437/TÜMÜ.xlsx",
+          "file": "dhmi-202606.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/437/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "77613",
+          "last_modified": "Fri, 10 Jul 2026 14:02:08 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 77613,
+          "sha256": "62b7cd94d771bd90d16f52b0ae0ba616679778baccbe8e2339de9477d2d0ad13"
+        },
+        {
+          "time_utc": "2026-12-15T20:03:11.117089+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/440/TÜMÜ.xlsx",
+          "file": "dhmi-202607.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/440/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "75468",
+          "last_modified": "Wed, 09 Sep 2026 10:16:39 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 75468,
+          "sha256": "02321939b711353dd53fafe3e93f732d21c84f2d8859dc32ae826a636bffb040"
+        },
+        {
+          "time_utc": "2026-12-15T20:03:11.130163+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/442/TÜMÜ.xlsx",
+          "file": "dhmi-202608.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/442/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "78992",
+          "last_modified": "Wed, 09 Sep 2026 10:16:39 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 78992,
+          "sha256": "25e722e5f971524ea511b2998b8c7ebf4172d6d56783ae3c9eeed91a86ce30ee"
+        },
+        {
+          "time_utc": "2026-12-15T20:03:11.231934+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/443/TÜMÜ.xlsx",
+          "file": "dhmi-202609.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/443/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "78793",
+          "last_modified": "Mon, 12 Oct 2026 13:03:40 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 78793,
+          "sha256": "717831e3dda1d2e2c9fdd88ede51c85bdf3e32eaf24118e11fd9d33aeb43bc55"
+        },
+        {
+          "time_utc": "2026-12-15T19:58:39.612427+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/444/TÜMÜ.xlsx",
+          "file": "dhmi-202610.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/444/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "78916",
+          "last_modified": "Mon, 09 Nov 2026 11:29:54 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 78916,
+          "sha256": "761e7cfc02a33d2e17e79ff8bdaa21f56a91aa97e32d3bdeac3294350dc0feae"
+        },
+        {
+          "time_utc": "2026-12-15T19:58:39.612857+00:00",
+          "url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/445/TÜMÜ.xlsx",
+          "file": "dhmi-202611.xlsx",
+          "status": 200,
+          "final_url": "https://dhmi.gov.tr/Lists/Istatislikler/Attachments/445/T%C3%9CM%C3%9C.xlsx",
+          "redirects": [],
+          "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "content_length": "78822",
+          "last_modified": "Mon, 07 Dec 2026 09:16:23 GMT",
+          "partial": false,
+          "result": "acildi",
+          "bytes_saved": 78822,
+          "sha256": "54de8a23914de5c95ea86bfc64672f61ac2ddf72add61b95d41f23a2837faece"
+        }
+      ]
+    },
+    "software": {
+      "openpyxl": "3.1.5",
+      "pandas": "2.2.3",
+      "numpy": "2.2.3",
+      "matplotlib": "3.10.3"
+    },
+    "tool_trace": {
+      "date": "2026-12-16",
+      "scope": "DHMİ Ocak–Kasım karşılaştırmalarıyla üç Anadolu meydanı için dış hat fizibilitesi/pazarlama önceliği; mevcut direkt hat örneği kontrolü.",
+      "primary_exec_command_calls": 14,
+      "worker_exec_command_calls": 2,
+      "total_exec_command_calls": 16,
+      "apply_patch_calls": 9,
+      "failed_patch_calls": 1,
+      "web_calls": 7,
+      "web_calls_containing_search": 6,
+      "search_queries": 17,
+      "python_http_requests": 2,
+      "view_image_calls": 2,
+      "worker_agents": 1,
+      "counting_rule": "Komut sayısı exec_command çağrısıdır; son kabul ve tekrar üretim kontrolünü de içerir. Aynı shell içindeki Python alt süreçleri ayrı tool çağrısı sayılmaz. functions.exec orkestrasyon kabı ayrı sayılmadı. Web HTTP iç istek sayısı görünmez; HTTP sayısı yalnız açık Python istekleridir.",
+      "failures": [
+        "Kaynak araştırma işçisinin ilk shell komutu PowerShell alıntılama hatasıyla başarısız; düzeltilen komut çalıştı.",
+        "Ana veri hattı ilk koşuda ad eşleştirme denetiminde durdu; Şanlıurfa GAP/Gap açık alias düzeltmesiyle geçti.",
+        "Bir apply_patch beklenen bağlamı bulamadı; dosyaya değişiklik uygulamadı, daha dar yama başarılı oldu.",
+        "Uzun PowerShell inline kabul komutu yalnız alt süreç çıktısı üretti; son doğrulama güvenilir biçimde analiz/kontrol.py dosyasına taşındı."
+      ],
+      "qa_status": "Yerel veri ve teslim kontrolleri uygulandı; bağımsız Sonnet QA ve insanın nihai karar onayı bekliyor.",
+      "no_actions": "Git commit/push, klasör dışına yazma, indirilmiş kod çalıştırma veya kurum adına işlem yapılmadı."
+    },
+    "document_checks": {
+      "case_tr_words": 330,
+      "case_en_words": 289
+    }
+  },
+  "hashes": {
+    "README.md": "cf730f6319318027ff457e4b0741ab3e388a950cb374c120d0040fe879cd90eb",
+    "veri\\dhmi-202601.xlsx": "6390cbb6801bf1f28078da11bf6bd156ed9fe6728bc4dffbc68e447a6e4898cf",
+    "veri\\dhmi-202602.xlsx": "0b4fa2fd734030c32a1f4dff63394dd5d2ada22c6faf13de6596d152b91002c0",
+    "veri\\dhmi-202603.xlsx": "2448a33e63b250163ded4d90d5ad082077e774011d94c0ce6409c196b6dd5e93",
+    "veri\\dhmi-202604.xlsx": "3e782935ce02da76363c79834a59a785cd33cb4ea909abf0f592a169fe4a83c6",
+    "veri\\dhmi-202605.xlsx": "79a908598d7d789c10a53a1cdc5837e4e3a7229f0bb416e2f706d8aa06574307",
+    "veri\\dhmi-202606.xlsx": "62b7cd94d771bd90d16f52b0ae0ba616679778baccbe8e2339de9477d2d0ad13",
+    "veri\\dhmi-202607.xlsx": "02321939b711353dd53fafe3e93f732d21c84f2d8859dc32ae826a636bffb040",
+    "veri\\dhmi-202608.xlsx": "25e722e5f971524ea511b2998b8c7ebf4172d6d56783ae3c9eeed91a86ce30ee",
+    "veri\\dhmi-202609.xlsx": "717831e3dda1d2e2c9fdd88ede51c85bdf3e32eaf24118e11fd9d33aeb43bc55",
+    "veri\\dhmi-202610.xlsx": "761e7cfc02a33d2e17e79ff8bdaa21f56a91aa97e32d3bdeac3294350dc0feae",
+    "veri\\dhmi-202611.xlsx": "54de8a23914de5c95ea86bfc64672f61ac2ddf72add61b95d41f23a2837faece",
+    "veri\\hat-kontrolu.json": "189e04bf16dadd74941e5a1b9aea720ab3e0723a321cd4155cd849c3398fece8",
+    "veri\\KAYNAK.md": "a8fd1e30a1d33e79e5248f97197ea8a33d4da53ae013bd26dace282a9234466f",
+    "veri\\provenance.json": "f14500e6775959e0822c8d78854b771d1563c5cb590888c2740d43117f9760f1"
+  }
+}

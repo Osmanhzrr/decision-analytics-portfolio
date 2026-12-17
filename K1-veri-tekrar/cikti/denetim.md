@@ -31,3 +31,12 @@ Train/validation/test her çiftinde iki yöndeki sızan satır ve ortak grup say
 
 ## Sınır ve iz
 İnsan örneklem incelemesi ve model eğitimi yapılmadı; ikinci model denetimi yukarıda. Ortak kurallardaki pano bu küçük brief gereği üretilmedi. Ağ yalnız fetch.py aşamasında; run.py yerel dosyalarla çalışır. Ham haber kaynağı bağlantısı yok; manual_collection etiketi haber kaynağı doğrulaması değildir. HTTP ziyaretleri veri/http-log.json'da. Komut çıktısı kesilince ilgili kaynak K2 satırı ve kart ayrıca odaklı okundu. Son kontrol için yazılan Python tek satırlık shell komutu tırnak kaçışından SyntaxError verdi; analiz komutu etkilenmedi, dosya/satır kontrolü PowerShell Select-String ile tekrarlandı. Grafik görsel olarak kontrol edildi, lejant çubukların dışına taşındı.
+
+## SQL çapraz kontrolü
+
+- train_rows: SQL=1050, pandas=1050; eşit.
+- train_distinct_headlines: SQL=15, pandas=15; eşit.
+- train_excess_repetitions: SQL=1035, pandas=1035; eşit.
+- test_seen_rows: SQL=225, pandas=225; eşit.
+
+DuckDB ham Parquet dosyalarını doğrudan okur. SQL ve pandas sayımları 1e-9 mutlak toleransla karşılaştırılır; uyuşmazlık çalışmayı durdurur. Türkçe normalleştirme işlevi ortaktır: bu kontrol normalleştirme algoritmasının bağımsız doğrulaması değildir. Üç sorgu sonuçları `sql/` altındadır; kategori sıralaması pencere fonksiyonu kullanır. Önceki sonuçlar ve karar değişmedi. Dashboard bu ek katmanda üretildi; yukarıdaki pano yok ifadesi önceki brief kapsamını anlatır.

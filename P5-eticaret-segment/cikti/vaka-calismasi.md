@@ -1,4 +1,4 @@
-45–54 ve 55–64 yaşlarını kazanım pilotunda önceliklendirin: AB düzeyine erişim karşılığı toplam 8.60 milyon kişilik teorik açık var.
+45–54 ve 55–64 yaşlarını kazanım pilotunda önceliklendirin: AB düzeyine erişim karşılığı toplam 8,60 milyon kişilik teorik açık var.
 
 Bir e-ticaret büyüme ekibi için asıl soru hangi grafiğin daha güzel göründüğü değil, bir sonraki müşteri kazanım denemesinin nereye yönelmesi gerektiğiydi. Açık veriyle dışarıdan bakış kurduk: şirketin müşteri tabanını, maliyetlerini veya dönüşüm oranlarını bildiğimizi varsaymadık. AB ile Türkiye arasındaki farkı doğrudan gelir fırsatı gibi sunmak yerine, araştırmaya değer segmentleri seçen bir karşılaştırma çıpası olarak kullandık.
 
@@ -6,7 +6,7 @@ Claude tarafından verilen brief karar çerçevesini ve kabul ölçütlerini bel
 
 Denetimde ilk kritik nokta paydaydı. İnternet kullanıcılarının alışveriş oranını tüm nüfusla çarpmak, farklı evrenleri karıştıracaktı. Bu nedenle tüm bireyler birimini kullandım. İç içe yaş gruplarını da sıralamadan çıkardım; aynı kişinin farklı toplamlara yeniden girmesini önledim. Kategori kontrolü ayrıca çalışmayı durdurdu: ayrıntılı fiziksel ürünler son yaş yılıyla eşleşmiyordu. Eksik hücreleri sıfır saymak yerine kategorileri 2024 yılıyla açıkça ayırdım. Sonnet iki şey daha yakaladı: sıralama yalnız son iki yılda kararlı (2022–2023'te ikinci sırada 35–44 vardı) ve %0,39'luk 'diğer fiziksel ürünler' satırı muhtemelen tanım artefaktı; ikisini de sınırlara yazdım.
 
-Sonuçta 45–54 yaşının 4.58 milyon, 55–64 yaşının 4.01 milyon kişilik benchmark karşılığı taşıdığını gördük. En yüksek yüzdesel farkla en yüksek kişi karşılığının aynı karar olmadığını görünür kıldık. Kategori tarafında I_BCLOT1 için 12.52 puanlık fark bir mesaj denemesi adayı sundu; bu kategorinin seçilen yaşlarda özellikle etkili olduğunu ölçmedik.
+Sonuçta 45–54 yaşının 4,58 milyon, 55–64 yaşının 4,01 milyon kişilik benchmark karşılığı taşıdığını gördük. En yüksek yüzdesel farkla en yüksek kişi karşılığının aynı karar olmadığını görünür kıldık. Kategori tarafında I_BCLOT1 için 12,52 puanlık fark bir mesaj denemesi adayı sundu; bu kategorinin seçilen yaşlarda özellikle etkili olduğunu ölçmedik.
 
 Önerimiz bütçeyi otomatik dağıtmak değil, bu yaşlarda kontrollü kazanım pilotunu önceliklendirmek. Anket belirsizliği, satın alma gücü, lojistik erişim ve mevcut müşteri yoğunluğu sonucu değiştirebilir. Gerçek etki ancak artımsal müşteri, edinim maliyeti ve tekrar satın alma birlikte ölçüldüğünde görülecek. Grafik: firsat.png.
 

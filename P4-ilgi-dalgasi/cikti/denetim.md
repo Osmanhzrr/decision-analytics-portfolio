@@ -16,3 +16,12 @@ Orkestratörün brief'i uygulandı; Codex ham veri hattını, hesapları ve tesl
 
 ## Denetim izi
 Ham HTTP kayıtları veri/download-log.json ve veri/source-log.json; hesaplanmış kalite tablosu sayilar.json; tepe detayları spikes.csv; kaynaklı eşlemeler matched-events.csv. API çağrıları sırayla ve aralarında bekleyerek yapıldı. Ağdan kod indirilmedi. Hiçbir commit/push yapılmadı. Sonnet QA sonucu bu raporun kanıtı değildir.
+
+
+## SQL çapraz kontrolü
+Ham JSON günlük kayıtları DuckDB’ye yüklendi; seçilmiş tepe tarihleri ortak, önceki 28 gözlemin tabanı ve pencere ölçüleri SQL ile yeniden hesaplandı. Tepe seçiminin bağımsız denetimi değildir. Ghibli dışlama kuralı korundu. Mutlak tolerans: 1e-9.
+- recommend_days: SQL=7.0, pandas=7.0, eşit=True
+- median_event_t70: SQL=6.5, pandas=6.5, eşit=True
+- median_half_life: SQL=2.0, pandas=2.0, eşit=True
+- median_share7: SQL=75.0494771417249, pandas=75.04947714172488, eşit=True
+Sonuç: tüm kontroller eşit; yöntem ve önceki sonuçlar değişmedi. SQL sorguları: analiz/sorgular.sql; tablolar: cikti/sql/.

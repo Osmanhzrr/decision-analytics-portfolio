@@ -11,6 +11,7 @@ from collections import Counter
 from datetime import datetime, timezone
 
 import pandas as pd
+from ek_katman import sql_layer, presentation
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -28,6 +29,12 @@ def write(path, text):
 
 def pct(x):
     return f'{100*x:.1f}%'
+
+def pct_tr(x):
+    return '%' + f'{100*x:.1f}'.replace('.', ',')
+
+def tr(x, spec='.1f'):
+    return format(x, spec).replace('.', ',')
 
 def wilson(k, n):
     z = 1.959963984540054
@@ -278,6 +285,7 @@ def main():
         scenario_worker_price_ratio=.5,scenario_reassignment_fractions=[.10,.25],independent_review_performed=True)
     stats.update(EX)
     stats['independent_review_note'] = 'Claude Sonnet 5.5 re-ran run.py (sayilar.json byte-identical), recomputed price-weighted cost independently, and compared note numbers. See denetim.md.'
+    stats['sql_kontrol'] = sql_layer(stats, PRICES, PROVIDERS)
     write(OUT/'sayilar.json',json.dumps(stats,ensure_ascii=False,indent=2))
     # All presentation numbers below derive from this saved result.
     s = json.loads((OUT/'sayilar.json').read_text(encoding='utf-8'))
@@ -296,29 +304,29 @@ def main():
     sc25 = c['scenarios'][1]
     non_b, non_a = Sb['non_claude_share'], Sa['non_claude_share']
     _tr = lambda x: '%' + f'{100*x:.1f}'.replace('.', ',')
-    kanca_en = (f"After I introduced a cost-aware routing rule, {pct(non_a)} of sub-agent work moved off Claude (from {pct(non_b)}) and Opus's share of sub-agent cost fell from {pct(Cb['sub_opus_run_share'])} to {pct(Ca['sub_opus_run_share'])}, measured on {nrun:,} logged agent runs. "
+    kanca_en = (f"After I introduced a cost-aware routing rule, {pct(non_a)} of sub-agent work moved off Claude (from {pct(non_b)}) and Opus's share of sub-agent runs fell from {pct(Cb['sub_opus_run_share'])} to {pct(Ca['sub_opus_run_share'])}, measured on {nrun:,} logged agent runs. "
                 f"This is observational, not causal: main sessions per day also fell and pre-rule Codex work may be unlogged. ")
-    kanca_tr = (f"Maliyet bilinçli yönlendirme kuralını getirdikten sonra alt ajan işlerinin {_tr(non_a)}'i Claude dışına çıktı ({_tr(non_b)}'dan) ve alt ajan koşularında Opus maliyet payı {_tr(Cb['sub_opus_run_share'])}'den {_tr(Ca['sub_opus_run_share'])}'e düştü; {format(nrun, ',').replace(',', '.')} kayıtlı ajan koşusunda ölçüldü. " +
+    kanca_tr = (f"Maliyet bilinçli yönlendirme kuralını getirdikten sonra alt ajan işlerinin {_tr(non_a)}'i Claude dışına çıktı ({_tr(non_b)}'dan) ve alt ajan koşularında Opus payı {_tr(Cb['sub_opus_run_share'])}'den {_tr(Ca['sub_opus_run_share'])}'e düştü; {format(nrun, ',').replace(',', '.')} kayıtlı ajan koşusunda ölçüldü. " +
                 f"Gözlemsel, nedensellik yok: günlük ana oturum sayısı da düştü ve kural öncesi Codex işleri kayıt dışı olabilir. ")
-    hook_tr = kanca_tr + (f"Opus, API-karşılığı maliyetin {pct(c['opus_share'])} kadarını taşıyor (ana oturum {pct(c['main_opus_share'])}, alt ajan {pct(c['sub_opus_share'])}); "
-               f"alt ajan işlerini pilotla Opus'tan kaydırın: denetimde Sonnet {den['success']}/{den['n']} (erişim hataları hariç; Wilson alt sınır {pct(den['lower'])}), web araştırmada Codex sol {web['success']}/{web['n']}; "
+    hook_tr = kanca_tr + (f"Opus, API-karşılığı maliyetin {pct_tr(c['opus_share'])} kadarını taşıyor (ana oturum {pct_tr(c['main_opus_share'])}, alt ajan {pct_tr(c['sub_opus_share'])}); "
+               f"alt ajan işlerini pilotla Opus'tan kaydırın: denetimde Sonnet {den['success']}/{den['n']} (erişim hataları hariç; Wilson alt sınır {pct_tr(den['lower'])}), web araştırmada Codex sol {web['success']}/{web['n']}; "
                f"sentezde kaydırmayın (Sonnet {syn['success']}/{syn['n']}).")
     hook_en = kanca_en + (f"Opus carries {pct(c['opus_share'])} of API-equivalent cost (main {pct(c['main_opus_share'])}, sub-agents {pct(c['sub_opus_share'])}); "
                f"pilot moving sub-agent work off Opus: audit on Sonnet {den['success']}/{den['n']} (access errors excluded; Wilson lower bound {pct(den['lower'])}), web research on Codex sol {web['success']}/{web['n']}; "
                f"do not move synthesis (Sonnet {syn['success']}/{syn['n']}).")
-    claim_tr = f"SISTEM.md'deki ~%{c['reference_claim_percent']} iddiası tutmadı: resmî fiyatlarla tüm Opus {pct(c['opus_share'])} ({c['reference_gap_pp']:+.1f} puan); yalnız ana oturum Opus {pct(c['main_opus_share'])}."
+    claim_tr = f"SISTEM.md'deki ~%{c['reference_claim_percent']} iddiası tutmadı: resmî fiyatlarla tüm Opus {pct_tr(c['opus_share'])} ({tr(c['reference_gap_pp'],'+.1f')} puan); yalnız ana oturum Opus {pct_tr(c['main_opus_share'])}."
     claim_en = f"The ~{c['reference_claim_percent']}% claim in SISTEM.md did not hold: at list prices all Opus is {pct(c['opus_share'])} ({c['reference_gap_pp']:+.1f} points); main-session Opus alone is {pct(c['main_opus_share'])}."
-    cost_tr = (f"Kural sonrası takvim günü başına API-karşılığı maliyet {usd(Cb['cost_per_day'])} → {usd(Ca['cost_per_day'])}, ana oturum başına ${Cb['cost_per_main']:.2f} → ${Ca['cost_per_main']:.2f}; "
-               f"alt ajan koşularında Opus payı {pct(Cb['sub_opus_run_share'])} → {pct(Ca['sub_opus_run_share'])}. Aynı dönemde defterdeki alt ajan işlerinin Claude dışı payı {pct(non_b)} → {pct(non_a)} (Codex {Sa['counts']['codex']}, Gemini {Sa['counts']['gemini']} kayıt).")
+    cost_tr = (f"Kural sonrası takvim günü başına API-karşılığı maliyet {usd(Cb['cost_per_day'])} → {usd(Ca['cost_per_day'])}, ana oturum başına ${tr(Cb['cost_per_main'],'.2f')} → ${tr(Ca['cost_per_main'],'.2f')}; "
+               f"alt ajan koşularında Opus payı {pct_tr(Cb['sub_opus_run_share'])} → {pct_tr(Ca['sub_opus_run_share'])}. Aynı dönemde defterdeki alt ajan işlerinin Claude dışı payı {pct_tr(non_b)} → {pct_tr(non_a)} (Codex {Sa['counts']['codex']}, Gemini {Sa['counts']['gemini']} kayıt).")
     cost_en = (f"After the rule, API-equivalent cost per calendar day went {usd(Cb['cost_per_day'])} → {usd(Ca['cost_per_day'])} and per main session ${Cb['cost_per_main']:.2f} → ${Ca['cost_per_main']:.2f}; "
                f"Opus share of sub-agent runs went {pct(Cb['sub_opus_run_share'])} → {pct(Ca['sub_opus_run_share'])}. Over the same period the non-Claude share of logged sub-agent jobs went {pct(non_b)} → {pct(non_a)} (Codex {Sa['counts']['codex']}, Gemini {Sa['counts']['gemini']} records).")
-    caveat_tr = f"Karıştıran etkenler: takvim günü başına ana oturum sayısı da {Cb['main_per_day']:.1f} → {Ca['main_per_day']:.1f} düştü ve defter Codex kayıtlarını kural öncesinde tutmuş olmayabilir; nedensellik iddia edilmiyor."
+    caveat_tr = f"Karıştıran etkenler: takvim günü başına ana oturum sayısı da {tr(Cb['main_per_day'],'.1f')} → {tr(Ca['main_per_day'],'.1f')} düştü ve defter Codex kayıtlarını kural öncesinde tutmuş olmayabilir; nedensellik iddia edilmiyor."
     caveat_en = f"Confounders: main sessions per calendar day also fell {Cb['main_per_day']:.1f} → {Ca['main_per_day']:.1f} and the ledger may not have logged Codex work before the rule; no causal claim."
-    token_tr = f"Ham token payı yanıltıcı: önbellek okuma tokenların {pct(c['cache_read_token_share'])}'ini, ama maliyetin yalnız {pct(c['cache_read_cost_share'])}'ini oluşturuyor."
+    token_tr = f"Ham token payı yanıltıcı: önbellek okuma tokenların {pct_tr(c['cache_read_token_share'])}'ini, ama maliyetin yalnız {pct_tr(c['cache_read_cost_share'])}'ini oluşturuyor."
     token_en = f"Raw token share misleads: cache reads are {pct(c['cache_read_token_share'])} of tokens but only {pct(c['cache_read_cost_share'])} of cost."
-    change_tr = f"Ana oturum ham token payı kural öncesi {pct(before['main_share'])}, sonrası {pct(after['main_share'])} ({s['main_share_change_pp']:+.1f} puan); fiyat ağırlıklı pay ise {pct(Cb['opus_cost_share'])} → {pct(Ca['opus_cost_share'])} (tüm Opus)."
+    change_tr = f"Ana oturum ham token payı kural öncesi {pct_tr(before['main_share'])}, sonrası {pct_tr(after['main_share'])} ({tr(s['main_share_change_pp'],'+.1f')} puan); fiyat ağırlıklı pay ise {pct_tr(Cb['opus_cost_share'])} → {pct_tr(Ca['opus_cost_share'])} (tüm Opus)."
     change_en = f"Main-session raw token share was {pct(before['main_share'])} before the rule and {pct(after['main_share'])} after ({s['main_share_change_pp']:+.1f} points); the price-weighted all-Opus share went {pct(Cb['opus_cost_share'])} → {pct(Ca['opus_cost_share'])}."
-    scenario_tr = (f"Üst sınır senaryosu: alt ajan Opus maliyetinin %25'i Sonnet'e kayarsa (Sonnet/Opus fiyat oranı {c['price_ratio_sonnet_over_opus_sub']:.2f}) ≈{usd(sc25['sub_opus_to_sonnet_usd'])} API-karşılığı ({pct(sc25['sub_share_of_total'])} toplam); "
+    scenario_tr = (f"Üst sınır senaryosu: alt ajan Opus maliyetinin %25'i Sonnet'e kayarsa (Sonnet/Opus fiyat oranı {tr(c['price_ratio_sonnet_over_opus_sub'],'.2f')}) ≈{usd(sc25['sub_opus_to_sonnet_usd'])} API-karşılığı ({pct_tr(sc25['sub_share_of_total'])} toplam); "
                    f"kalite eşdeğerliği kanıtlanmadan gerçekleşmiş tasarruf değildir.")
     scenario_en = (f"Upper-bound scenario: if 25% of sub-agent Opus cost moved to Sonnet (price ratio {c['price_ratio_sonnet_over_opus_sub']:.2f}) it would save about {usd(sc25['sub_opus_to_sonnet_usd'])} API-equivalent ({pct(sc25['sub_share_of_total'])} of total); "
                    f"not a realized saving until quality parity is shown.")
@@ -345,7 +353,7 @@ def main():
         vals = cb[key].to_numpy()
         axes[0].barh(cb.label, vals, left=left, label=label, color=color)
         left = [a+b for a,b in zip(left, vals)]
-    axes[0].set_title(f"Maliyeti Opus taşıyor: API-karşılığı maliyetin {pct(c['opus_share'])}'i (toplam {usd(c['total_usd']).replace('$','USD ')}; fatura değil)")
+    axes[0].set_title(f"Maliyeti Opus taşıyor: API-karşılığı maliyetin {pct_tr(c['opus_share'])}'i (toplam {usd(c['total_usd']).replace('$','USD ')}; fatura değil)")
     axes[0].set_xlabel('Dolar (resmî liste fiyatı, 2026-12-16 erişim)'); axes[0].legend(ncol=4,fontsize=8)
     wx = pd.to_datetime([w['week'] for w in c['weekly']])
     axes[1].plot(wx,[w['cost'] for w in c['weekly']],marker='o',color='#173b5e',label='Haftalık API-karşılığı maliyet ($)')
@@ -356,7 +364,7 @@ def main():
         axes[2].errorbar(100*x['rate'],i,xerr=[[100*(x['rate']-x['lower'])],[100*(x['upper']-x['rate'])]],fmt='o',color='#245580',capsize=3)
     axes[2].set_yticks(range(len(shown)),[f"{x['task']} / {x['model']} (n={x['n']})" for x in shown])
     axes[2].axvline(100*s['threshold'],color='#b44433',ls='--')
-    axes[2].set(title=f"Erişim hataları hariç başarı: {gate_adj} hücre %{100*s['threshold']:.0f} alt sınır kapısını geçiyor; en yakın denetim/sonnet",xlabel='Başarı (%) ve Wilson %95 aralığı (n≥5 hücreler)',xlim=(0,105))
+    axes[2].set(title=f"Erişim hataları hariç başarı: {gate_adj} hücre %{tr(100*s['threshold'],'.0f')} alt sınır kapısını geçiyor; en yakın denetim/sonnet",xlabel='Başarı (%) ve Wilson %95 aralığı (n≥5 hücreler)',xlim=(0,105))
     fig.tight_layout(pad=2); fig.savefig(OUT/'kanit.png',dpi=160,bbox_inches='tight'); plt.close(fig)
     # Shift figure.
     fig, axs = plt.subplots(1,2,figsize=(13,4.6))
@@ -366,23 +374,23 @@ def main():
         v = [100*Sb['shares'][p], 100*Sa['shares'][p]]
         axs[0].bar(labs, v, bottom=bottoms, label=f"{p} ({Sb['counts'][p]} → {Sa['counts'][p]} kayıt)", color=color)
         bottoms = [a+b for a,b in zip(bottoms,v)]
-    axs[0].set(ylabel='Defterdeki alt ajan işi payı (%)',title=f"Alt ajan işleri Claude dışına kaydı: {pct(non_b)} → {pct(non_a)}"); axs[0].legend(fontsize=8)
+    axs[0].set(ylabel='Defterdeki alt ajan işi payı (%)',title=f"Alt ajan işleri Claude dışına kaydı: {pct_tr(non_b)} → {pct_tr(non_a)}"); axs[0].legend(fontsize=8)
     sm = ['claude-opus-5-5','claude-sonnet-5-5','claude-haiku-5-5']
     w0 = [100*Cb['sub_model_counts'].get(m,0)/Cb['sub_n'] for m in sm]; w1 = [100*Ca['sub_model_counts'].get(m,0)/Ca['sub_n'] for m in sm]
     xs = range(3)
     axs[1].bar([x-.2 for x in xs],w0,.4,label='Kural öncesi',color='#9fb8cf'); axs[1].bar([x+.2 for x in xs],w1,.4,label='Kural sonrası',color='#245580')
-    axs[1].set_xticks(list(xs),['Opus','Sonnet','Haiku']); axs[1].set(ylabel='Alt ajan koşularında pay (%)',title=f"Alt ajan Opus payı {pct(Cb['sub_opus_run_share'])} → {pct(Ca['sub_opus_run_share'])}"); axs[1].legend()
+    axs[1].set_xticks(list(xs),['Opus','Sonnet','Haiku']); axs[1].set(ylabel='Alt ajan koşularında pay (%)',title=f"Alt ajan Opus payı {pct_tr(Cb['sub_opus_run_share'])} → {pct_tr(Ca['sub_opus_run_share'])}"); axs[1].legend()
     fig.tight_layout(); fig.savefig(OUT/'kayma.png',dpi=160,bbox_inches='tight'); plt.close(fig)
-    quality_table = mdtable([{'İş':x['task'],'Model':x['model'],'n':x['n'],'Başarı':pct(x['rate']),'Wilson %95':f"{pct(x['lower'])}–{pct(x['upper'])}",'Karar':'yetersiz örnek' if x['insufficient'] else ('geçti' if x['qualifies'] else 'eşik altında')} for x in ad['cells']],['İş','Model','n','Başarı','Wilson %95','Karar'])
-    strict_table = mdtable([{'İş':x['task'],'Model':x['model'],'n':x['n'],'Başarı':pct(x['rate']),'Wilson %95':f"{pct(x['lower'])}–{pct(x['upper'])}"} for x in cells if not x['insufficient']],['İş','Model','n','Başarı','Wilson %95'])
+    quality_table = mdtable([{'İş':x['task'],'Model':x['model'],'n':x['n'],'Başarı':pct_tr(x['rate']),'Wilson %95':f"{pct_tr(x['lower'])}–{pct_tr(x['upper'])}",'Karar':'yetersiz örnek' if x['insufficient'] else ('geçti' if x['qualifies'] else 'eşik altında')} for x in ad['cells']],['İş','Model','n','Başarı','Wilson %95','Karar'])
+    strict_table = mdtable([{'İş':x['task'],'Model':x['model'],'n':x['n'],'Başarı':pct_tr(x['rate']),'Wilson %95':f"{pct_tr(x['lower'])}–{pct_tr(x['upper'])}"} for x in cells if not x['insufficient']],['İş','Model','n','Başarı','Wilson %95'])
     def pilot_row(r):
         a = [x for x in ad['cells'] if x['task']==r['task'] and not x['insufficient']]
         best = max(a, key=lambda x:(x['lower'],x['n'])) if a else None
-        return {'İş türü':r['task'],'Aday (erişim hariç, n≥5)':(f"{best['model']} ({best['success']}/{best['n']}; alt={pct(best['lower'])})" if best else 'Örnek yetersiz'),'Eylem':('Pilot: kabul denetimi sürsün' if best and best['lower']>=.7 else ('Kaydırma; örnek topla' if best else 'Örnek topla'))}
+        return {'İş türü':r['task'],'Aday (erişim hariç, n≥5)':(f"{best['model']} ({best['success']}/{best['n']}; alt={pct_tr(best['lower'])})" if best else 'Örnek yetersiz'),'Eylem':('Pilot: kabul denetimi sürsün' if best and best['lower']>=.7 else ('Kaydırma; örnek topla' if best else 'Örnek topla'))}
     rec_table = mdtable([pilot_row(r) for r in recommendations],['İş türü','Aday (erişim hariç, n≥5)','Eylem'])
-    sens_tr = mdtable([{'Eşik':pct(x['threshold']),'Sıkı':next((y['qualifying_cells'] for y in s['sensitivity'] if y['threshold']==x['threshold']),'-'),'Erişim hariç':x['qualifying_cells']} for x in ad['sensitivity']],['Eşik','Sıkı','Erişim hariç'])
-    write(OUT/'oneriler.md',f"# İş türüne göre yönlendirme\n\n{hook_tr}\n\n{rec_table}\n\nAday seçimi: erişim hataları hariç kayıtlarda n≥5 hücreler arasında en yüksek Wilson alt sınırı. Bu üstünlük testi veya maliyet sıralaması değildir; işler modellere rastgele atanmadı. Codex sol web araştırmada n={web['n']}; Sonnet web araştırma {wsn['success']}/{wsn['n']} (alt sınır {pct(wsn['lower'])}) ile aralıkları örtüşüyor, yani sol'un üstünlüğü kanıtlanmadı, yalnız pilot adayı. Aile içi sürümler birleşik. Kapı (%{100*s['threshold']:.0f} alt sınır) hiçbir hücrede geçilmedi; bu yüzden öneri toplu devir değil, kabul denetimli pilot.\n\n## Erişim hataları hariç kalite tablosu\n\n{quality_table}\n\n## Sıkı (ilk geçiş) tablosu, n≥5\n\n{strict_table}\n\n## Eşik duyarlılığı (kapıyı geçen hücre sayısı)\n\n{sens_tr}\n\n## Maliyet senaryosu\n\n{scenario_tr} Sonnet 5.5 fiyatı Opus 5.5'in her kalemde tam yarısı olduğundan oran bu fiyat tablosundan gelir, varsayım değildir; ancak bu işin Sonnet'te aynı sayıda token tüketeceği varsayımına dayanır, yeniden deneme ve bağlam aktarımı bunu bozabilir.")
-    write(OUT/'karar-notu.md',f"# Soru\nHangi alt ajan işlerini Opus'tan daha ucuz modele (Sonnet, Codex) kaydırmalıyım?\n\n## Kısa cevap\n{hook_tr} Bu, gözlemsel veriye dayanan bir pilot önerisidir; işler rastgele atanmadığı için (seçim yanlılığı) modellerin nedensel karşılaştırması değildir.\n\n## Kanıt\n- Maliyet nerede: {claim_tr} {token_tr} Grafik: `kanit.png`.\n- Kural etkisi: {cost_tr} {caveat_tr} Grafik: `kayma.png`.\n- Kalite: {access_tr} Başarı sıkı {s['quality_success']}/{nq} = {pct(s['quality_rate'])}; erişim hariç eşik kapısını geçen hücre {gate_adj}.\n- {scenario_tr}\n\n## Bu analiz neyi söylemez\nDolar tutarları API liste fiyatından türetilmiş karşılıktır; abonelik kullanıldığı için gerçek fatura değildir. Koşu defteri ile kalite defterinin ortak kimliği yok: {Cb['sub_opus_n']+Ca['sub_opus_n']} Opus alt ajan koşusunun hangi iş türü olduğu bilinmiyor. Aynı kalite veya gerçekleşmiş tasarruf kanıtlanmadı; Wilson aralıkları kayıt bağımsızlığı varsayar, toplu kayıtlar bağımsız sonuç değildir.\n\n## Sonraki adım\nDenetim işlerini Sonnet'te, web araştırmayı Codex sol'da kabul denetimiyle pilotla; aynı görevleri eşleştir, koşu kimliğiyle token ve sonucu bağla, 4 hafta sonra aynı betikle yeniden ölç (ölç → karar → değiştir → yeniden ölç). Sentezde Opus/Sonnet'i koru. Ayrıntı: `oneriler.md`.")
+    sens_tr = mdtable([{'Eşik':pct_tr(x['threshold']),'Sıkı':next((y['qualifying_cells'] for y in s['sensitivity'] if y['threshold']==x['threshold']),'-'),'Erişim hariç':x['qualifying_cells']} for x in ad['sensitivity']],['Eşik','Sıkı','Erişim hariç'])
+    write(OUT/'oneriler.md',f"# İş türüne göre yönlendirme\n\n{hook_tr}\n\n{rec_table}\n\nAday seçimi: erişim hataları hariç kayıtlarda n≥5 hücreler arasında en yüksek Wilson alt sınırı. Bu üstünlük testi veya maliyet sıralaması değildir; işler modellere rastgele atanmadı. Codex sol web araştırmada n={web['n']}; Sonnet web araştırma {wsn['success']}/{wsn['n']} (alt sınır {pct_tr(wsn['lower'])}) ile aralıkları örtüşüyor, yani sol'un üstünlüğü kanıtlanmadı, yalnız pilot adayı. Aile içi sürümler birleşik. Kapı (%{tr(100*s['threshold'],'.0f')} alt sınır) hiçbir hücrede geçilmedi; bu yüzden öneri toplu devir değil, kabul denetimli pilot.\n\n## Erişim hataları hariç kalite tablosu\n\n{quality_table}\n\n## Sıkı (ilk geçiş) tablosu, n≥5\n\n{strict_table}\n\n## Eşik duyarlılığı (kapıyı geçen hücre sayısı)\n\n{sens_tr}\n\n## Maliyet senaryosu\n\n{scenario_tr} Sonnet 5.5 fiyatı Opus 5.5'in her kalemde tam yarısı olduğundan oran bu fiyat tablosundan gelir, varsayım değildir; ancak bu işin Sonnet'te aynı sayıda token tüketeceği varsayımına dayanır, yeniden deneme ve bağlam aktarımı bunu bozabilir.")
+    write(OUT/'karar-notu.md',f"# Soru\nHangi alt ajan işlerini Opus'tan daha ucuz modele (Sonnet, Codex) kaydırmalıyım?\n\n## Kısa cevap\n{hook_tr} Bu, gözlemsel veriye dayanan bir pilot önerisidir; işler rastgele atanmadığı için (seçim yanlılığı) modellerin nedensel karşılaştırması değildir.\n\n## Kanıt\n- Maliyet nerede: {claim_tr} {token_tr} Grafik: `kanit.png`.\n- Kural etkisi: {cost_tr} {caveat_tr} Grafik: `kayma.png`.\n- Kalite: {access_tr} Başarı sıkı {s['quality_success']}/{nq} = {pct_tr(s['quality_rate'])}; erişim hariç eşik kapısını geçen hücre {gate_adj}.\n- {scenario_tr}\n\n## Bu analiz neyi söylemez\nDolar tutarları API liste fiyatından türetilmiş karşılıktır; abonelik kullanıldığı için gerçek fatura değildir. Koşu defteri ile kalite defterinin ortak kimliği yok: {Cb['sub_opus_n']+Ca['sub_opus_n']} Opus alt ajan koşusunun hangi iş türü olduğu bilinmiyor. Aynı kalite veya gerçekleşmiş tasarruf kanıtlanmadı; Wilson aralıkları kayıt bağımsızlığı varsayar, toplu kayıtlar bağımsız sonuç değildir.\n\n## Sonraki adım\nDenetim işlerini Sonnet'te, web araştırmayı Codex sol'da kabul denetimiyle pilotla; aynı görevleri eşleştir, koşu kimliğiyle token ve sonucu bağla, 4 hafta sonra aynı betikle yeniden ölç (ölç → karar → değiştir → yeniden ölç). Sentezde Opus/Sonnet'i koru. Ayrıntı: `oneriler.md`.")
     write(OUT/'decision-note.md',f"# Question\nWhich sub-agent work should move off Opus to a cheaper model (Sonnet, Codex)?\n\n## Short answer\n{hook_en} This is a pilot recommendation from observational data; tasks were not randomly assigned (selection bias), so it is not a causal model comparison.\n\n## Evidence\n- Where the cost is: {claim_en} {token_en} See `kanit.png`.\n- Effect of the rule: {cost_en} {caveat_en} See `kayma.png`.\n- Quality: {access_en} Strict success {s['quality_success']}/{nq} ({pct(s['quality_rate'])}); cells clearing the gate with access errors excluded: {gate_adj}.\n- {scenario_en}\n\n## What this analysis does not say\nDollar figures are API list-price equivalents, not a bill (flat subscriptions). The two ledgers share no run ID, so the task type of the {Cb['sub_opus_n']+Ca['sub_opus_n']} Opus sub-agent runs is unknown. Equal quality and realized savings are not demonstrated; Wilson intervals assume independent records and grouped entries are not independent outcomes.\n\n## Next step\nPilot audit work on Sonnet and web research on Codex sol with acceptance checks; pair the same tasks, link tokens and outcome by run ID, and re-measure with this script in four weeks (measure → decide → change → re-measure). Keep synthesis on Opus/Sonnet. See `oneriler.md`.")
     audit = f"""# Yapay zekâyla nasıl yaptım
 
@@ -398,19 +406,19 @@ Ham girdileri kontrol et → model adını aile ve ajan sayısına ayır → tok
 - Boyut: runs {nrun}×{s['source_columns']['runs']}, kalite {nq}×{s['source_columns']['quality']}. Dönemler: {s['period']}.
 - Boş hücreler (runs): {s['checks']['missing_runs']}. `agent_type` ana oturumlarda yapısal olarak boş olabilir; tahminle doldurulmadı. Kalite: {s['checks']['missing_quality']}.
 - Tam aynı satır sayısı: runs {s['checks']['exact_duplicate_runs']}, kalite {s['checks']['exact_duplicate_quality']}. Kalite açıklamaları çıkarıldığı için aynı görünen satırlar ayrı işler olabilir; kimlik olmadan silinmedi.
-- En uzun duvar süresi {s['checks']['max_duration_min']} dakika, aktif süre maksimumu {s['checks']['max_active_min']} dakika. Aktif>duvar satırı {s['checks']['active_gt_duration']}. En büyük koşu toplam tokenların {pct(s['checks']['max_run_token_share'])}'i. Aykırılar silinmedi.
+- En uzun duvar süresi {tr(s['checks']['max_duration_min'])} dakika, aktif süre maksimumu {tr(s['checks']['max_active_min'])} dakika. Aktif>duvar satırı {s['checks']['active_gt_duration']}. En büyük koşu toplam tokenların {pct_tr(s['checks']['max_run_token_share'])}'i. Aykırılar silinmedi.
 - **Toplu işleri bağımsız sonuç sayma hatası önlendi:** `sonnet x6` tek sonuçtur, altı Bernoulli denemesi değildir. `agent_count` ayrı tutuldu.
 - **Model olmayan etiket yakalandı:** `web-fetch` bir araçtır; karışık `sol x1, luna x1` tek modele atfedilemez. {s['excluded_quality_rows']} kayıt model karşılaştırmasından çıkarıldı, genel kalite paydasında korundu.
-- **Tanım uyuşmazlığı:** `main` her zaman Opus değildir. Ham token payı: tüm main {pct(s['main_share'])}; main Opus {pct(s['opus_main_share'])}; main+sub Opus {pct(s['all_opus_share'])}.
-- **~%89 iddiası (fiyatla doğrulandı, tutmadı):** {claim_tr} Duyarlılık: önbellek yazma 1 saatlik fiyatla {pct(c['opus_share_writes_1h'])}, Haiku uzun-bağlam fiyatıyla {pct(c['opus_share_haiku_long'])}. Kural öncesi dönemde tüm Opus payı {pct(Cb['opus_cost_share'])}. Hiçbir okuma %89'u üretmiyor; iddianın hangi pencere veya fiyatla ölçüldüğü bilinmiyor (çıkarım: eski bir fiyat listesi veya başka dönem olabilir).
-- **Başarı ve düzeltme ayrı alanlar:** hata etiketi taşıyan başarılı kayıt {s['checks']['success_with_error']}; düzeltme=hayır olan uyarı {s['checks']['warning_without_correction']}; sürüyor etiketi {s['checks']['ongoing_rows']}. Strict başarı yalnız ✅; genel oran {pct(s['quality_rate'])}.
-- **Bilinmeyen aile korunuyor:** `claude-fable-5-2` silinmedi; resmî fiyat listesinde var, maliyet payı {pct(c['fable_share'])}. Kalite ve telemetri defterleri ortak ID içermediği için birleştirilmedi.
+- **Tanım uyuşmazlığı:** `main` her zaman Opus değildir. Ham token payı: tüm main {pct_tr(s['main_share'])}; main Opus {pct_tr(s['opus_main_share'])}; main+sub Opus {pct_tr(s['all_opus_share'])}.
+- **~%89 iddiası (fiyatla doğrulandı, tutmadı):** {claim_tr} Duyarlılık: önbellek yazma 1 saatlik fiyatla {pct_tr(c['opus_share_writes_1h'])}, Haiku uzun-bağlam fiyatıyla {pct_tr(c['opus_share_haiku_long'])}. Kural öncesi dönemde tüm Opus payı {pct_tr(Cb['opus_cost_share'])}. Hiçbir okuma %89'u üretmiyor; iddianın hangi pencere veya fiyatla ölçüldüğü bilinmiyor (çıkarım: eski bir fiyat listesi veya başka dönem olabilir).
+- **Başarı ve düzeltme ayrı alanlar:** hata etiketi taşıyan başarılı kayıt {s['checks']['success_with_error']}; düzeltme=hayır olan uyarı {s['checks']['warning_without_correction']}; sürüyor etiketi {s['checks']['ongoing_rows']}. Strict başarı yalnız ✅; genel oran {pct_tr(s['quality_rate'])}.
+- **Bilinmeyen aile korunuyor:** `claude-fable-5-2` silinmedi; resmî fiyat listesinde var, maliyet payı {pct_tr(c['fable_share'])}. Kalite ve telemetri defterleri ortak ID içermediği için birleştirilmedi.
 
 ## Zaman tanımı
 UTC kaynak zamanları. Önce: tarih <{s['cutoff']} ({Cb['days']} takvim günü); sonra: ≥{s['cutoff']} ({Ca['days']} gün). Önce {before['n']} koşu, sonra {after['n']}. {change_tr} Değişim nedensel etki değildir; proje, bağlam ve önbellek karışımı kontrol edilmedi.
 
 ## Kalite kapısı ve belirsizlik
-Wilson %95: z=1.959963984540054. n<{s['min_cell_n']} hücreler yetersiz örnek. Eşik {pct(s['threshold'])}; sıkı tabloda eşiği geçen {gate_count}, erişim hariç {gate_adj} hücre. Eşik garanti değildir; ihtiyatlı pilot kapısıdır. İşler rastgele atanmadı; aile içi sürümler birleşik; en ucuz/en iyi model sıralaması çıkarılamaz.
+Wilson %95: z=1,959964. n<{s['min_cell_n']} hücreler yetersiz örnek. Eşik {pct_tr(s['threshold'])}; sıkı tabloda eşiği geçen {gate_count}, erişim hariç {gate_adj} hücre. Eşik garanti değildir; ihtiyatlı pilot kapısıdır. İşler rastgele atanmadı; aile içi sürümler birleşik; en ucuz/en iyi model sıralaması çıkarılamaz.
 
 ## Normalizasyon eşlemesi
 Ham model sütunu korunur. Aile + ajan sayısı ayrı; sağlayıcı sütunu eklendi (`model-kayitlari-normalize.csv`). Açık xN yoksa sayı=1.
@@ -423,12 +431,12 @@ Denetçi: Claude Sonnet 5.5, 2026-12-16; Codex çıktısını ve orkestratör k�
 **Ne kontrol edildi.** (1) `python analiz/run.py` hatasız çalıştı; ilk geçiş `sayilar.json` baytı baytına özdeş yeniden üretildi (cmp). (2) Notlardaki (karar-notu, decision-note, README, vaka çalışması, cv-satırı, pano, denetim, öneriler) 14 sayı `sayilar.json` ile karşılaştırıldı: ana oturum payı, main Opus, main+sub Opus, başarı oranı, öncesi/sonrası main ve Opus payları, koşu sayısı, 132/195, değişim puanı, devredilen token, senaryo oranı, kapıyı geçen hücre sayısı; çelişki yok (notlar `sayilar.json`'dan üretildiği için bu beklenen sonuçtu). (3) Maliyet, ayrı bir betikle bağımsız yeniden hesaplandı: toplam {usd(c['total_usd'])}, main Opus {usd(c['main_opus_cost'])}, sub Opus {usd(c['sub_opus_cost'])}; `run.py` ile aynı. (4) Hata etiketleri (`erişim`) ile başarı çapraz tablosu çıkarıldı. (5) README'deki sabit yazılmış ifadeler `sayilar.json` ile karşılaştırıldı.
 
 **Ne bulundu.**
-1. Erişim hataları sıkı başarıdan düşülmemişti: {ad['excluded_access_rows']} / {ad['eligible_rows']} model kaydı `erişim` etiketli, ama notlar "erişim model hatası sayılmadı" diyordu. Haiku web araştırma {hw['access']}/{hw['n']} başarısızlığı erişimdi; sıkı tablo Haiku'yu {pct(hs['rate'])} başarılı gösteriyordu, oysa model hakkında bilgi yok.
+1. Erişim hataları sıkı başarıdan düşülmemişti: {ad['excluded_access_rows']} / {ad['eligible_rows']} model kaydı `erişim` etiketli, ama notlar "erişim model hatası sayılmadı" diyordu. Haiku web araştırma {hw['access']}/{hw['n']} başarısızlığı erişimdi; sıkı tablo Haiku'yu {pct_tr(hs['rate'])} başarılı gösteriyordu, oysa model hakkında bilgi yok.
 2. Ham token payı önbellek okumasıyla şişiyordu ({token_tr[:-1]}). "Maliyet nerede" sorusuna fiyat ağırlıklı pay gerekir; ilk geçişte fiyat yoktu.
-3. ~%89 iddiası "doğrulanamaz" diye bırakılmıştı; fiyatla doğrulanabiliyordu ve tutmadı ({pct(c['opus_share'])}).
-4. Kural etkisi yalnız Claude içi payla ölçülmüştü; iş Codex'e de kaymış olabilirdi. Alt ajan işlerinin Claude dışı payı {pct(non_b)} → {pct(non_a)}.
+3. ~%89 iddiası "doğrulanamaz" diye bırakılmıştı; fiyatla doğrulanabiliyordu ve tutmadı ({pct_tr(c['opus_share'])}).
+4. Kural etkisi yalnız Claude içi payla ölçülmüştü; iş Codex'e de kaymış olabilirdi. Alt ajan işlerinin Claude dışı payı {pct_tr(non_b)} → {pct_tr(non_a)}.
 5. Kısa cevap "toplu devri erteleyin" edilgendi; veri bir pilot yönünü (denetim: Sonnet; web: Codex sol) destekliyor, sentezi desteklemiyor.
-6. README'deki "No task–model cell clears the proposed quality gate" cümlesi koda sabit yazılmıştı; sayıdan üretilir yapıldı. Senaryo oranı r=0.5 varsayımı resmî fiyatlarla gerçek orana bağlandı (Sonnet 5.5, Opus 5.5'in her kalemde yarısı).
+6. README'deki "No task–model cell clears the proposed quality gate" cümlesi koda sabit yazılmıştı; sayıdan üretilir yapıldı. Senaryo oranı r=0,5 varsayımı resmî fiyatlarla gerçek orana bağlandı (Sonnet 5.5, Opus 5.5'in her kalemde yarısı).
 
 **Ne düzeltildi.** Fiyat ağırlıklı maliyet (`maliyet-paylari.csv`, `haftalik-maliyet.csv`), erişim hariç Wilson tablosu (`kalite-wilson-erisim-haric.csv`), sağlayıcı kayması ve sub-Opus payı öncesi/sonrası, yeni kısa cevap, `kanit.png` birinci panel fiyat ağırlıklı, yeni `kayma.png`, tüm notlar ve pano. Kaynak CSV'lere dokunulmadı.
 
@@ -437,30 +445,12 @@ Denetçi: Claude Sonnet 5.5, 2026-12-16; Codex çıktısını ve orkestratör k�
 ## Kaynak bütünlüğü
 {json.dumps(s['source_sha256'],ensure_ascii=False,indent=2)}
 """
+    sql_lines = '\n'.join(f"- {name}: SQL={v['sql']:.12g}; pandas={v['pandas']:.12g}; eşit={v['esit']}" for name, v in s['sql_kontrol'].items())
+    audit += '\n## SQL çapraz kontrolü\n\nDuckDB ham CSV dosyalarını okur; mevcut kimlik eşlemesi ve sabit fiyatlar kullanılır. CTE, RANK, LAG ve SUM OVER içeren dört sorgu `cikti/sql/` altında kaydedilir. Mutlak tolerans 1e-9; uyuşmazlıkta analiz durur.\n\n' + sql_lines + '\n\nTüm kontroller geçti; önceki sonuçlar değişmedi. Bu ek katman için yeni bağımsız Sonnet denetimi yapılmadı.\n'
     write(OUT/'denetim.md',audit)
-    price_rows = '\n'.join(f"| {k} | {v[0]} | {v[1]} | {v[2]} | {v[3]} | {v[4]} |" for k, v in c['prices_usd_per_mtok'].items())
-    write(ROOT/'veri/KAYNAK.md',f"""# Kaynak ve kullanım
-Ölçüm defterleri adayın kişisel, tek kullanıcılı sisteminin anonimleştirilmiş kayıtlarıdır; açık veri veya şirket iç verisi iddiası yoktur.
-
-| Dosya | Sahip / kurum | Sayfa URL | Doğrudan URL | Teslim tarihi | Lisans / kullanım |
-|---|---|---|---|---|---|
-| runs-ozet.csv | Adayın kişisel sistemi | Yok; yerel kaynak | Yok | 2026-12-16 brief | Lisans belirtilmedi; bu analiz için sağlandı |
-| model-kayitlari.csv | Adayın kişisel sistemi | Yok; yerel kaynak | Yok | 2026-12-16 brief | Lisans belirtilmedi; bu analiz için sağlandı |
-| SISTEM.md | Adayın anonimleştirilmiş sistem açıklaması | Yok; yerel kaynak | Yok | 2026-12-16 brief | Lisans belirtilmedi; bu analiz için sağlandı |
-| Anthropic API fiyatları (veri dosyası değil, `run.py` içinde sabit) | Anthropic | {c['price_source']} | aynı sayfa (docs.claude.com/en/docs/about-claude/pricing buraya 302 yönlendirir) | {c['price_accessed']} erişildi | Herkese açık fiyat sayfası; yalnız liste fiyatı okundu |
-
-Fiyatlar (USD / MTok), model sütunlarıyla `runs-ozet.csv`'deki model kimlikleri eşleşir:
-
-| Model | Girdi | Önbellek yazma 5 dk | Önbellek yazma 1 sa | Önbellek okuma | Çıktı |
-|---|---|---|---|---|---|
-{price_rows}
-
-Notlar: Haiku 5.5 için tabloda 100k tokena kadar istek fiyatı kullanıldı; 100k üstü istekler daha pahalıdır (girdi 0.50, çıktı 2.50) ve koşu bazında istek uzunluğu bilinmediği için yalnız duyarlılıkta denendi. Önbellek yazma için 5 dakikalık fiyat esas, 1 saatlik duyarlılık. Tüm hesap "API-equivalent cost"tur: abonelik kullanıldığı için gerçek fatura değildir. Opus 5.5, Sonnet 5.5, Haiku 5.5 ve Fable 5.2 fiyatları sayfada bulundu; bulunamayan model yok. Sayfa 2026-12-16 itibarıyla geçerlidir, fiyatlar değişebilir.
-
-Açıklama sütunları gizlilik için kaynakta çıkarılmıştır. Kaynak hashleri `cikti/sayilar.json` içinde; ham dosyalar değişmez. Boyutlar: {nrun}×{s['source_columns']['runs']} ve {nq}×{s['source_columns']['quality']}. Dönem: {s['period']['runs_start']}–{s['period']['runs_end']} (telemetri); {s['period']['quality_start']}–{s['period']['quality_end']} (kalite).
-""")
+    # Source documentation is immutable during analysis; do not rewrite veri/.
     write(OUT/'cv-satiri.md',f"""# CV
-TR: Kendi çok ajanlı yapay zekâ sistemimin {nrun:,} koşusunu ve {nq} kalite kaydını yeniden üretilebilir AgentOps hattıyla ölçtüm; Opus'un API-karşılığı maliyetin {pct(c['opus_share'])}'ini taşıdığını gösterdim (kural dosyamdaki ~%89 iddiasını düzelttim) ve kural sonrası alt ajan Opus payını {pct(Cb['sub_opus_run_share'])} → {pct(Ca['sub_opus_run_share'])} ölçtüm.
+TR: Kendi çok ajanlı yapay zekâ sistemimin {format(nrun,',').replace(',','.')} koşusunu ve {nq} kalite kaydını yeniden üretilebilir AgentOps hattıyla ölçtüm; Opus'un API-karşılığı maliyetin {pct_tr(c['opus_share'])}'ini taşıdığını gösterdim (kural dosyamdaki ~%89 iddiasını düzelttim) ve kural sonrası alt ajan Opus payını {pct_tr(Cb['sub_opus_run_share'])} → {pct_tr(Ca['sub_opus_run_share'])} ölçtüm.
 
 EN: Measured {nrun:,} runs and {nq} outcome records from my self-built multi-agent system with a reproducible AgentOps pipeline; showed Opus carries {pct(c['opus_share'])} of API-equivalent cost (correcting a ~89% claim in my own rules) and measured the sub-agent Opus share falling {pct(Cb['sub_opus_run_share'])} → {pct(Ca['sub_opus_run_share'])} after my cost-aware routing rule.
 
@@ -471,11 +461,11 @@ EN: Measured {nrun:,} runs and {nq} outcome records from my self-built multi-age
 """)
     tr_case = f"""{kanca_tr}
 
-Kendi kurduğum çok ajanlı sistemde iki aboneliğin limitini paylaştırıyorum; "hangi iş pahalı modelde kalmalı?" sorusu bu yüzden para ve zaman sorusu. Sistem tek kullanıcılı ve bunu güç olarak görüyorum: kapsamı ve kararları ben veriyorum (human-in-the-loop), Opus orkestratör–işçi düzeninde işi parçalıyor, her koşu hook'larla deftere yazılıyor, her ajan iz raporuyla (kapsam, ziyaret, araç, kabul) dönüyor. Bu gözlemlenebilirlik sayesinde {nrun:,} koşuyu ve {nq} iş sonucunu ölçebildim; maliyet Opus'ta toplanınca {s['cutoff']} tarihinde iş türüne göre yönlendirme kuralı getirdim.
+Kendi kurduğum çok ajanlı sistemde iki aboneliğin limitini paylaştırıyorum; "hangi iş pahalı modelde kalmalı?" sorusu bu yüzden para ve zaman sorusu. Sistem tek kullanıcılı ve bunu güç olarak görüyorum: kapsamı ve kararları ben veriyorum (human-in-the-loop), Opus orkestratör–işçi düzeninde işi parçalıyor, her koşu hook'larla deftere yazılıyor, her ajan iz raporuyla (kapsam, ziyaret, araç, kabul) dönüyor. Bu gözlemlenebilirlik sayesinde {format(nrun,',').replace(',','.')} koşuyu ve {nq} iş sonucunu ölçebildim; maliyet Opus'ta toplanınca {s['cutoff']} tarihinde iş türüne göre yönlendirme kuralı getirdim.
 
 Bu çalışmada döngüyü kapattım: ölç, karar ver, değiştir, yeniden ölç. Opus brief'leri yazdı (context engineering), Codex veri hattını kurdu (agentic coding), Claude Sonnet ikinci model olarak sonucu bağımsız denetledi (cross-model verification).
 
-Denetim üç şey yakaladı. Erişim hataları (403, bot engeli) model başarısızlığı sayılmıştı: Haiku'nun web araştırmasındaki {hw['access']}/{hw['n']} başarısızlık erişimdi, model hakkında bilgi vermiyordu. Kural dosyamdaki ~%89 iddiası resmî fiyatlarla tutmadı: Opus {pct(c['opus_share'])}. Ham token payı da önbellek okumasıyla şişiyordu ({pct(c['cache_read_token_share'])} token, {pct(c['cache_read_cost_share'])} maliyet).
+Denetim üç şey yakaladı. Erişim hataları (403, bot engeli) model başarısızlığı sayılmıştı: Haiku'nun web araştırmasındaki {hw['access']}/{hw['n']} başarısızlık erişimdi, model hakkında bilgi vermiyordu. Kural dosyamdaki ~%89 iddiası resmî fiyatlarla tutmadı: Opus {pct_tr(c['opus_share'])}. Ham token payı da önbellek okumasıyla şişiyordu ({pct_tr(c['cache_read_token_share'])} token, {pct_tr(c['cache_read_cost_share'])} maliyet).
 
 {cost_tr}
 
@@ -496,43 +486,40 @@ Limits: dollars are API-equivalent, not a bill; tasks were not randomly assigned
 
 `kanit.png`, `kayma.png`."""
     write(OUT/'vaka-calismasi.md',f'# Vaka çalışması (TR)\n\n{tr_case}\n\n# Case study (EN)\n\n{en_case}')
-    readme = f"""# Measure → change → re-measure: a cost-aware routing rule moved {pct(non_a)} of sub-agent work off Claude and cut Opus's sub-agent cost share to {pct(Ca['sub_opus_run_share'])}
+    readme = f"""# I measured my own multi-agent AI system, corrected a belief about its cost, changed a rule and measured again
 
-{hook_en} An AgentOps case study of cost-aware model routing in my self-built, single-user multi-agent system.
+I run a personal system where Claude Opus plans the work and sub-agents (Sonnet, Haiku, Codex, Gemini) carry it out. Two subscriptions share a limited budget, so I wanted to know which work could leave the expensive model. Across {nrun:,} logged agent runs, Opus carries {pct(c['opus_share'])} of API-equivalent cost, not the ~{c['reference_claim_percent']}% my own notes claimed. After I added a routing rule, {pct(non_a)} of sub-agent jobs moved off Claude (from {pct(non_b)}) and Opus's share of sub-agent runs fell from {pct(Cb['sub_opus_run_share'])} to {pct(Ca['sub_opus_run_share'])}. This is one user's before/after observation, not a causal test.
 
 ## Why it matters
-Two subscriptions share a limited budget; knowing which work can leave the expensive orchestrator is a money and time decision. Dollars here are API-equivalent cost at list prices (not a bill).
-
-## The system and how this was built
-I am the human-in-the-loop decision owner: scope, acceptance criteria, final calls. Claude Opus is the orchestrator in an orchestrator-worker pattern (multi-agent orchestration, context engineering); Sonnet, Haiku, Codex and Gemini are workers. Codex wrote the pipeline (agentic coding); Claude Sonnet independently verified it (cross-model verification).
-Hooks log every run (agent observability); each agent returns an audit trail of scope, sources, tools and acceptance results; a weekly report with Wilson intervals (LLM evals) feeds routing rules back. Rule introduced {s['cutoff']}.
+Anyone who runs AI agents meets the same decision: which tasks justify the best model? Guessing is cheap until a usage limit runs out. A log of every run, a weekly report and a rule I am willing to re-measure turn it into an engineering question. Dollars here are API list-price equivalents (not a bill); the rule took effect on {s['cutoff']}.
 ![System and measurement feedback loop](cikti/mimari.png)
 
-## What the data says
-{claim_en} {token_en}
-{cost_en}
-{caveat_en}
+## What I found
+- **Where the cost sits:** Opus {pct(c['opus_share'])} (main sessions {pct(c['main_opus_share'])}, sub-agents {pct(c['sub_opus_share'])}). Raw token share misleads: cache reads are {pct(c['cache_read_token_share'])} of tokens but {pct(c['cache_read_cost_share'])} of cost.
+- **After the rule:** API-equivalent cost per calendar day {usd(Cb['cost_per_day'])} to {usd(Ca['cost_per_day'])}; per main session ${Cb['cost_per_main']:.2f} to ${Ca['cost_per_main']:.2f}. Main sessions per day also fell ({Cb['main_per_day']:.1f} to {Ca['main_per_day']:.1f}) and earlier Codex work may be unlogged, so I do not credit the rule alone.
+- **What to move next:** audit work to Sonnet ({den['success']}/{den['n']}, Wilson lower bound {pct(den['lower'])}) and web research to Codex sol ({web['success']}/{web['n']}), as a monitored pilot; not synthesis (Sonnet {syn['success']}/{syn['n']}). {scenario_en}
 ![Cost share, weekly cost, access-adjusted quality](cikti/kanit.png)
 ![Shift off Claude and off Opus](cikti/kayma.png)
 
-## What I changed because of it
-The first-pass answer was "defer broad model reassignment". The independent audit changed it to a pilot: audit work on Sonnet ({den['success']}/{den['n']}, Wilson lower bound {pct(den['lower'])}), web research on Codex sol ({web['success']}/{web['n']}), nothing for synthesis (Sonnet {syn['success']}/{syn['n']}). {scenario_en}
+## What the checks caught
+- Access errors (403, bot blocks) are not model errors by my own rule, yet the first pass counted them as failures: {hw['access']} of {hw['n']} Haiku web-research records. That changed the answer from "defer broad reassignment" to a targeted pilot.
+- The ~{c['reference_claim_percent']}% figure in my own notes did not survive list prices ({c['reference_gap_pp']:+.1f} points).
+- Grouped labels such as `sonnet x6` are one outcome, not six independent successes.
 
-## What we caught
-- {access_en}
-- {claim_en}
-- Main sessions are not synonymous with Opus; grouped labels such as `sonnet x6` are one outcome, not six independent successes.
+## How it was made
+I own scope, acceptance criteria and the final calls. Claude Opus orchestrates, writing briefs and checking worker output; Codex wrote the pipeline; Claude Sonnet re-ran and challenged it independently (multi-agent orchestration, cross-model verification). Hooks log every run and each agent returns an audit trail of scope, sources, tools and acceptance results; a weekly report with Wilson intervals feeds the routing rules back.
 
-## Limits
-Observational, nonrandom task assignment (selection bias); small cells; the ledgers share no run ID, so the task type of Opus sub-agent runs is unknown; no cell clears the {pct(s['threshold'])} Wilson gate ({gate_adj} after excluding access errors, {gate_count} strict). Pre/post differences are not causal. Equal quality and realized savings are not shown. Single user, no production claim.
+## Data, method and limits
+Anonymised ledgers of my own system ({nrun:,} runs, {nq} quality records) and Anthropic list prices read on {c['price_accessed']}; see [veri/KAYNAK.md](veri/KAYNAK.md). Task assignment was not random, cells are small, and the two ledgers share no run ID, so the task type of Opus sub-agent runs is unknown. No cell clears the {pct(s['threshold'])} Wilson gate ({gate_adj} after excluding access errors, {gate_count} strict). Equal quality and realised savings are not shown. Single-user personal system; nothing here is a production claim.
 
 ## How to run
-`python analiz/run.py` (pandas, matplotlib; offline). Outputs: [decision note](cikti/decision-note.md), [karar notu](cikti/karar-notu.md), [dashboard](cikti/pano.html), [case study](cikti/vaka-calismasi.md), [audit](cikti/denetim.md), [routing table](cikti/oneriler.md), [results](cikti/sayilar.json). Prices: [veri/KAYNAK.md](veri/KAYNAK.md).
+`python analiz/run.py` (pandas, matplotlib; offline). Outputs: [decision note](cikti/decision-note.md), [karar notu](cikti/karar-notu.md), [dashboard](cikti/pano.html), [case study](cikti/vaka-calismasi.md), [audit](cikti/denetim.md), [routing table](cikti/oneriler.md), [results](cikti/sayilar.json).
 """
-    write(ROOT/'README.md',readme)
+    # README is curated separately; preserve it during analysis.
+    presentation(s)
     images = {f:base64.b64encode((OUT/f).read_bytes()).decode() for f in ['mimari.png','kanit.png','kayma.png']}
     small_table = '<table><thead><tr><th>İş</th><th>Aday (erişim hariç, n≥5)</th><th>Eylem</th></tr></thead><tbody>' + ''.join(f"<tr><td>{html.escape(str(pilot_row(r)['İş türü']))}</td><td>{html.escape(str(pilot_row(r)['Aday (erişim hariç, n≥5)']))}</td><td>{html.escape(str(pilot_row(r)['Eylem']))}</td></tr>" for r in recommendations) + '</tbody></table>'
-    write(OUT/'pano.html',f"""<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kendi sistemimde ölçümle model yönlendirme</title><style>body{{max-width:1100px;margin:32px auto;padding:0 20px;background:#f3f6fa;color:#19324b;font:17px/1.6 system-ui}}section{{background:white;padding:24px;margin:20px 0;border-radius:12px}}img{{width:100%;height:auto}}table{{border-collapse:collapse;width:100%}}th,td{{text-align:left;border-bottom:1px solid #cbd5e1;padding:10px}}.hook{{font-size:1.2em;font-weight:600}}</style><h1>Ölç → karar → değiştir → yeniden ölç</h1><p class="hook">{hook_tr}</p><section><h2>Kendi kurduğum sistem</h2><p>Tek kullanıcılı kişisel sistem; insan karar sahibi, Opus orkestratör, işçiler farklı görevlerde. Ölçüm defteri ve iz raporu yönlendirme kuralını besler; ikinci model (Sonnet) çıktıyı bağımsız denetledi.</p><img alt="İnsan, orkestratör, işçiler ve ölçüm geri besleme döngüsü" src="data:image/png;base64,{images['mimari.png']}"></section><section><h2>Maliyet nerede?</h2><p>{claim_tr} {token_tr}</p><img alt="Fiyat ağırlıklı maliyet, haftalık maliyet ve erişim hariç Wilson aralıkları" src="data:image/png;base64,{images['kanit.png']}"></section><section><h2>Kural ne değiştirdi?</h2><p>{cost_tr} {caveat_tr}</p><img alt="Claude dışına ve Opus dışına kayma" src="data:image/png;base64,{images['kayma.png']}"></section><section><h2>Denetimde yakaladığım</h2><p>{access_tr}</p><p>Sıkı başarı {pct(s['quality_rate'])}; seçim yanlılığı ve küçük örnekler model sıralamasını sınırlar.</p>{small_table}<p>{scenario_tr}</p></section><footer>Kaynak: yerel anonimleştirilmiş defterler + Anthropic liste fiyatları (2026-12-16) · {nrun:,} koşu / {nq} kalite kaydı · Harici istek yok</footer></html>""")
+    write(OUT/'pano.html',f"""<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kendi sistemimde ölçümle model yönlendirme</title><style>body{{max-width:1100px;margin:32px auto;padding:0 20px;background:#f3f6fa;color:#19324b;font:17px/1.6 system-ui}}section{{background:white;padding:24px;margin:20px 0;border-radius:12px}}img{{width:100%;height:auto}}table{{border-collapse:collapse;width:100%}}th,td{{text-align:left;border-bottom:1px solid #cbd5e1;padding:10px}}.hook{{font-size:1.2em;font-weight:600}}</style><h1>Ölç → karar → değiştir → yeniden ölç</h1><p class="hook">{hook_tr}</p><section><h2>Kendi kurduğum sistem</h2><p>Tek kullanıcılı kişisel sistem; insan karar sahibi, Opus orkestratör, işçiler farklı görevlerde. Ölçüm defteri ve iz raporu yönlendirme kuralını besler; ikinci model (Sonnet) çıktıyı bağımsız denetledi.</p><img alt="İnsan, orkestratör, işçiler ve ölçüm geri besleme döngüsü" src="data:image/png;base64,{images['mimari.png']}"></section><section><h2>Maliyet nerede?</h2><p>{claim_tr} {token_tr}</p><img alt="Fiyat ağırlıklı maliyet, haftalık maliyet ve erişim hariç Wilson aralıkları" src="data:image/png;base64,{images['kanit.png']}"></section><section><h2>Kural ne değiştirdi?</h2><p>{cost_tr} {caveat_tr}</p><img alt="Claude dışına ve Opus dışına kayma" src="data:image/png;base64,{images['kayma.png']}"></section><section><h2>Denetimde yakaladığım</h2><p>{access_tr}</p><p>Sıkı başarı {pct_tr(s['quality_rate'])}; seçim yanlılığı ve küçük örnekler model sıralamasını sınırlar.</p>{small_table}<p>{scenario_tr}</p></section><footer>Kaynak: yerel anonimleştirilmiş defterler + Anthropic liste fiyatları (2026-12-16) · {format(nrun,',').replace(',','.')} koşu / {nq} kalite kaydı · Harici istek yok</footer></html>""")
     # Validation has independent mathematical boundary cases and reconciliations.
     lo,hi=wilson(0,5); assert abs(lo)<1e-12 and hi>0
     lo,hi=wilson(5,5); assert abs(hi-1)<1e-12 and lo<1

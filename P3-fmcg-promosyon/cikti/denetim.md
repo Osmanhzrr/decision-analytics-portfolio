@@ -31,3 +31,8 @@ Satış/hacim, marj, rakip kampanyası ve tüketici davranışı verisi yok; end
 
 ## İz
 Kaynak ve indirme bilgisi `veri/KAYNAK.md`; sayısal sonuçlar `sayilar.json`. Komut: `python analiz/run.py` (ağ gerektirmez).
+
+## SQL çapraz kontrolü
+DuckDB ham yerel JSON-stat verisini bağımsız çözer; LAG ile aylık değişim, kategori − genel HICP farkı ve kategori-yıl merkezleme hesaplanır. SQL her yılı diğer sekiz yıldan seçilen iki ayla sınar. `sql/month_effects.csv`, `sql/loo_consistency.csv`, `sql/confidence_summary.csv` üretilir.
+
+Kategori sayısı: 7/7; yüksek: 4/4; orta: 1/1; düşük: 2/2 (SQL/pandas). Ayrıca 84 ay etkisi ve 14 yıl dışı pencere sayımı kontrol edildi: toplam 102 karşılaştırma geçti (mutlak tolerans 1e-9). Ayrıntılar `sayilar.json → sql_kontrol`. Önceki yöntem ve sonuçlar değişmedi. README ve veri yeniden yazımları kapsam gereği kaldırıldı. Dashboard ekran görüntüsü tarayıcı başlatma yasağı nedeniyle üretilmedi.

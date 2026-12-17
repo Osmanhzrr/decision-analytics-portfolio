@@ -5,7 +5,7 @@ NLP/yapay zekâ teknik sorumlusu bu açık veri setini model veya ajan değerlen
 ## Kısa cevap
 Öneri: bağımsız benchmark olarak kullanma. Yalnız veri kalitesi eğitimi veya boru hattı denemesi için kullan; yeni performans kanıtı üretmez.
 ## Kanıt
-- Gerçek: train tam ve normalleştirilmiş farklı başlık sayısı 15; fazladan tekrar 1035 (%98.57); görünür büyüklük 70 kat. Tüm bölümlerde 1500 satır, yine 15 farklı başlık.
+- Gerçek: train tam ve normalleştirilmiş farklı başlık sayısı 15; fazladan tekrar 1035 (%98,57); görünür büyüklük 70 kat. Tüm bölümlerde 1500 satır, yine 15 farklı başlık.
 - Gerçek: validation 225, test 225 satırdır; her biri aynı 15 başlığı içerir. Train–test ortak başlık 15; testte görülmemiş başlık 0.
 - Gerçek: kartın toplam/split satır sayıları doğru; tekrar yok beyanı yanlış. Kart 8 kategori listeler, dosyalarda 5 dolu kategori var; kartın tablosu boş kategorileri zaten gösterir. Beyan edilen dönem 2023-2024, ölçülen dönem 2024-10-25–2025-10-25. Grafik: [tekrar.png](tekrar.png).
 - Gerçek: train'de 338 farklı tarih var ama 15 farklı başlık; tarih sütunu görünür çeşitlilik yaratır, yeni örnek getirmez. Bu, test→train veri sızıntısını (data leakage) gizleyen bir yüzeydir.

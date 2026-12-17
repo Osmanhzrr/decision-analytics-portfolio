@@ -64,3 +64,17 @@ Açık veriyle dışarıdan bakış: gelen–giden yolcu hareketi benzersiz kiş
 
 ## Tekrarlama
 `python analiz/run.py` yalnız yerel `veri/` girdilerini okur; raporları, grafiklerini, CSV'leri ve gömülü panoyu üretir. Bağımlılıklar `analiz/requirements.txt`. Hat kontrolü tarihli bir kaynak görüntüsüdür; tekrar çalıştırmak güncel tarifeyi yeniden sorgulamaz.
+
+
+## SQL çapraz kontrolü
+
+DuckDB, 11 yerel YOLCU sayfasını yeniden okur; LAG ile aylık fark, pencere sıralamasıyla yoğun üç ay ve aday önceliği hesaplanır. SQL sonuçları `cikti/sql/` altında saklanır.
+
+| Sayı | SQL | pandas | Eşit (mutlak tolerans 1e-9) |
+|---|---:|---:|---|
+| top3_total_int26 | 4377755 | 4377755 | True |
+| top3_increment | 469454 | 469454 | True |
+| top3_growth_pct | 12.0117155767 | 12.0117155767 | True |
+| ankara_share_of_top3_int26_pct | 84.5759070574 | 84.5759070574 | True |
+
+Aday sırası, büyüme, yoğun üç ay payı ve skor da pandas ile karşılaştırıldı. Uyuşmazlık yok; yöntem ve önceki sayılar değişmedi. Önceki Sonnet denetimi mevcut analiz içindir; yeni SQL/görsel katmanı bağımsız Sonnet denetiminden geçmedi. README ve veri/ için yazma adımları brief sınırlarını korumak amacıyla kaldırıldı. Dashboard ekran görüntüsü tarayıcı başlatılmadığı için üretilmedi.

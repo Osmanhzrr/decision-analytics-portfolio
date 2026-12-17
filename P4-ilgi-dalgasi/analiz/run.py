@@ -33,3 +33,5 @@ s=dict(quality=quality,pages=sum(q['eligible'] for q in quality),rows=sum(q['row
 print(peaks.head(30).to_string(index=False));print(json.dumps(s['by_language'],indent=2))
 from report import generate
 generate(R,peaks,s)
+from extra_layer import build
+build(R, peaks, s)
