@@ -1,0 +1,20 @@
+[
+  {
+    "file": "shopping.json",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ib20?lang=EN&geo=TR&geo=EU27_2020&unit=PC_IND&indic_is=I_BLT12&sinceTimePeriod=2022",
+    "time": "2026-12-16T18:43:21.400651",
+    "bytes": 24017
+  },
+  {
+    "file": "population.json",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=EN&geo=TR&sex=T&unit=NR&sinceTimePeriod=2022",
+    "time": "2026-12-16T18:43:22.115517",
+    "bytes": 10800
+  },
+  {
+    "file": "categories.json",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ibgs?lang=EN&geo=TR&geo=EU27_2020&unit=PC_IND&ind_type=IND_TOTAL&sinceTimePeriod=2022",
+    "time": "2026-12-16T18:43:22.879790",
+    "bytes": 10877
+  }
+]

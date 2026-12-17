@@ -1,0 +1,306 @@
+{
+  "splits": {
+    "train": {
+      "rows": 1050,
+      "columns": 6,
+      "exact_unique": 15,
+      "normalized_unique": 15,
+      "exact_excess": 1035,
+      "normalized_excess": 1035,
+      "normalized_duplicate_group_rows": 1050,
+      "full_row_excess": 89,
+      "duplicate_excess_pct": 98.5714,
+      "appearance_per_unique": 70.0,
+      "effective_unique": 15,
+      "concentration_effective": 14.9662,
+      "date_min": "2024-10-27",
+      "date_max": "2025-10-25",
+      "missing": {
+        "headline": 0,
+        "category": 0,
+        "date": 0,
+        "source": 0,
+        "length": 0,
+        "word_count": 0
+      },
+      "blank_headlines": 0,
+      "invalid_dates": 0,
+      "length_mismatches": 0,
+      "word_count_mismatches": 0,
+      "label_conflicts": 0,
+      "categories": {
+        "ekonomi": {
+          "rows": 210,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "politika": {
+          "rows": 210,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "sağlık": {
+          "rows": 210,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "spor": {
+          "rows": 210,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "teknoloji": {
+          "rows": 210,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        }
+      }
+    },
+    "validation": {
+      "rows": 225,
+      "columns": 6,
+      "exact_unique": 15,
+      "normalized_unique": 15,
+      "exact_excess": 210,
+      "normalized_excess": 210,
+      "normalized_duplicate_group_rows": 225,
+      "full_row_excess": 6,
+      "duplicate_excess_pct": 93.3333,
+      "appearance_per_unique": 15.0,
+      "effective_unique": 15,
+      "concentration_effective": 14.2405,
+      "date_min": "2024-10-25",
+      "date_max": "2025-10-23",
+      "missing": {
+        "headline": 0,
+        "category": 0,
+        "date": 0,
+        "source": 0,
+        "length": 0,
+        "word_count": 0
+      },
+      "blank_headlines": 0,
+      "invalid_dates": 0,
+      "length_mismatches": 0,
+      "word_count_mismatches": 0,
+      "label_conflicts": 0,
+      "categories": {
+        "ekonomi": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "politika": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "sağlık": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "spor": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "teknoloji": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        }
+      }
+    },
+    "test": {
+      "rows": 225,
+      "columns": 6,
+      "exact_unique": 15,
+      "normalized_unique": 15,
+      "exact_excess": 210,
+      "normalized_excess": 210,
+      "normalized_duplicate_group_rows": 225,
+      "full_row_excess": 2,
+      "duplicate_excess_pct": 93.3333,
+      "appearance_per_unique": 15.0,
+      "effective_unique": 15,
+      "concentration_effective": 14.4026,
+      "date_min": "2024-10-25",
+      "date_max": "2025-10-25",
+      "missing": {
+        "headline": 0,
+        "category": 0,
+        "date": 0,
+        "source": 0,
+        "length": 0,
+        "word_count": 0
+      },
+      "blank_headlines": 0,
+      "invalid_dates": 0,
+      "length_mismatches": 0,
+      "word_count_mismatches": 0,
+      "label_conflicts": 0,
+      "categories": {
+        "ekonomi": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "politika": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "sağlık": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "spor": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        },
+        "teknoloji": {
+          "rows": 45,
+          "exact_unique": 3,
+          "normalized_unique": 3
+        }
+      }
+    }
+  },
+  "pooled": {
+    "rows": 1500,
+    "columns": 6,
+    "exact_unique": 15,
+    "normalized_unique": 15,
+    "exact_excess": 1485,
+    "normalized_excess": 1485,
+    "normalized_duplicate_group_rows": 1500,
+    "full_row_excess": 207,
+    "duplicate_excess_pct": 99.0,
+    "appearance_per_unique": 100.0,
+    "effective_unique": 15,
+    "concentration_effective": 15.0,
+    "date_min": "2024-10-25",
+    "date_max": "2025-10-25",
+    "missing": {
+      "headline": 0,
+      "category": 0,
+      "date": 0,
+      "source": 0,
+      "length": 0,
+      "word_count": 0
+    },
+    "blank_headlines": 0,
+    "invalid_dates": 0,
+    "length_mismatches": 0,
+    "word_count_mismatches": 0,
+    "label_conflicts": 0,
+    "categories": {
+      "ekonomi": {
+        "rows": 300,
+        "exact_unique": 3,
+        "normalized_unique": 3
+      },
+      "politika": {
+        "rows": 300,
+        "exact_unique": 3,
+        "normalized_unique": 3
+      },
+      "sağlık": {
+        "rows": 300,
+        "exact_unique": 3,
+        "normalized_unique": 3
+      },
+      "spor": {
+        "rows": 300,
+        "exact_unique": 3,
+        "normalized_unique": 3
+      },
+      "teknoloji": {
+        "rows": 300,
+        "exact_unique": 3,
+        "normalized_unique": 3
+      }
+    }
+  },
+  "overlap": {
+    "train__validation": {
+      "exact": {
+        "shared_unique": 15,
+        "left_rows": 1050,
+        "right_rows": 225
+      },
+      "normalized": {
+        "shared_unique": 15,
+        "left_rows": 1050,
+        "right_rows": 225
+      }
+    },
+    "train__test": {
+      "exact": {
+        "shared_unique": 15,
+        "left_rows": 1050,
+        "right_rows": 225
+      },
+      "normalized": {
+        "shared_unique": 15,
+        "left_rows": 1050,
+        "right_rows": 225
+      }
+    },
+    "validation__test": {
+      "exact": {
+        "shared_unique": 15,
+        "left_rows": 225,
+        "right_rows": 225
+      },
+      "normalized": {
+        "shared_unique": 15,
+        "left_rows": 225,
+        "right_rows": 225
+      }
+    }
+  },
+  "lookup_baseline": {
+    "validation": {
+      "seen_rows": 225,
+      "correct": 225,
+      "accuracy": 1.0
+    },
+    "test": {
+      "seen_rows": 225,
+      "correct": 225,
+      "accuracy": 1.0
+    }
+  },
+  "card_claims": {
+    "split_rows": {
+      "train": 1050,
+      "validation": 225,
+      "test": 225
+    },
+    "total": 1500,
+    "categories": 8,
+    "no_duplicates": true,
+    "stated_period": "2023-2024",
+    "stated_updated": "December 2024"
+  },
+  "observed_categories": 5,
+  "after_card_period_rows": 1233,
+  "sha256": {
+    "news-train.parquet": "23e1b96d3be32582f378f4e15878014eeca04862bb3e402f96f4f79f7c6a41c8",
+    "news-validation.parquet": "483add539e02171e94c4d2c7cf1967f9b834e1d557e6910cd37a97a6c7c5aeb1",
+    "news-test.parquet": "a662a74af08e84a3a7f9c0f42c54759716c5ce1ef1be7b8311aee0f22301a859"
+  },
+  "versions": {
+    "python": "3.13.1",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.3"
+  },
+  "train_distinct_dates": 338,
+  "pooled_distinct_dates": 356,
+  "checklist_items": 5,
+  "independent_model_reviews_completed": 0
+}

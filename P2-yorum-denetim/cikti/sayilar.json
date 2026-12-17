@@ -1,0 +1,937 @@
+{
+  "seed": 42,
+  "random_repetitions": 1000,
+  "bootstrap_repetitions": 1000,
+  "test_fraction": 0.25,
+  "budgets": [
+    50,
+    100,
+    200,
+    500
+  ],
+  "raw": {
+    "file": "Turkish-Review-Sentiment-Data.csv",
+    "rows": 40597,
+    "columns": 3,
+    "bytes": 9071589,
+    "sha256": "6bfe241729718ce142c995064c0ee2194f470a5dd881f202f1588d7246c7a95b",
+    "labels": {
+      "olumsuz": 15637,
+      "olumlu": 5734,
+      "olumsuz,olumlu": 4426,
+      "nötr": 3815,
+      "olumlu,olumlu": 2235,
+      "olumsuz,olumlu,olumlu": 1645,
+      "nötr,olumlu": 1087,
+      "olumsuz,olumsuz": 1008,
+      "olumlu,olumsuz": 738,
+      "olumlu,nötr,nötr": 608,
+      "olumsuz,nötr": 555,
+      "olumsuz,nötr,nötr": 525,
+      "olumlu,nötr": 469,
+      "nötr,olumlu,olumlu": 418,
+      "olumlu,olumlu,olumlu": 328,
+      "nötr,nötr,nötr": 326,
+      "nötr,nötr": 247,
+      "nötr,nötr,nötr,nötr,nötr": 207,
+      "nötr,olumsuz": 68,
+      "olumsuz,olumsuz,olumsuz": 66,
+      "olumlu,olumsuz,olumsuz": 65,
+      "olumlu,nötr,olumsuz": 63,
+      "olumsuz,olumlu,nötr": 38,
+      "olumsuz,nötr,olumsuz": 33,
+      "olumlu,olumsuz,nötr": 32,
+      "olumsuz,nötr,olumlu": 31,
+      "olumsuz,olumsuz,nötr": 28,
+      "olumlu,nötr,olumlu": 26,
+      "olumlu,olumlu,olumsuz": 20,
+      "nötr,nötr,nötr,nötr": 15,
+      "olumsuz,olumlu,olumsuz": 14,
+      "olumlu,olumsuz,olumlu": 9,
+      "olumsuz,olumsuz,olumlu": 8,
+      "olumsuz,nötr,nötr,nötr,nötr": 6,
+      "nötr,nötr,nötr,nötr,olumlu": 5,
+      "nötr,olumsuz,olumsuz": 5,
+      "olumsuz,olumsuz,olumsuz,olumsuz": 5,
+      "nötr,olumlu,olumsuz": 5,
+      "nötr,nötr,olumlu": 4,
+      "nötr,nötr,olumsuz": 4,
+      "nötr,nötr,nötr,nötr,nötr,nötr": 4,
+      "olumsuz,nötr,nötr,nötr": 3,
+      "olumsuz,olumsuz,olumsuz,olumsuz,olumsuz": 3,
+      "olumsuz,nötr,nötr,olumsuz": 2,
+      "olumsuz,nötr,olumsuz,olumsuz": 2,
+      "olumsuz,olumlu,olumlu,olumlu": 2,
+      "olumlu,olumlu,olumlu,olumlu": 2,
+      "olumsuz,olumsuz,nötr,nötr": 2,
+      "olumlu,olumlu,nötr": 2,
+      "nötr,olumsuz,olumlu": 1,
+      "olumsuz,nötr,nötr,nötr,olumlu": 1,
+      "olumlu,nötr,nötr,olumsuz": 1,
+      "olumlu,nötr,nötr,nötr,nötr": 1,
+      "nötr,olumlu,olumlu,nötr,nötr": 1,
+      "olumsuz,olumsuz,olumsuz,olumsuz,olumsuz,olumsuz": 1,
+      "olumsuz,olumsuz,olumsuz,olumlu,olumlu": 1,
+      "nötr,olumlu,nötr,nötr": 1,
+      "olumlu,olumlu,olumlu,nötr,nötr": 1,
+      "olumsuz,olumlu,olumlu,nötr,nötr": 1,
+      "nötr,olumsuz,olumsuz,olumsuz,olumlu": 1,
+      "nötr,olumlu,nötr,olumlu": 1,
+      "olumlu,nötr,nötr,nötr": 1,
+      "nötr,olumlu,olumlu,olumlu,olumlu": 1,
+      "olumsuz,nötr,olumlu,olumlu,olumlu": 1,
+      "olumsuz,olumlu,olumlu,olumsuz": 1,
+      "nötr,olumlu,olumsuz,olumlu,olumlu": 1
+    },
+    "missing": {
+      "review": 0,
+      "sirket": 0,
+      "sentiment": 0
+    },
+    "period": "Bilinmiyor; satır bazında tarih yok"
+  },
+  "cleaning": {
+    "excluded_non_binary_or_blank": 19226,
+    "excluded_banking": 1221,
+    "conflicting_keys": 0,
+    "conflicting_rows": 0,
+    "duplicate_rows_removed": 0,
+    "retained_rows": 20150,
+    "labels": {
+      "olumsuz": 14741,
+      "olumlu": 5409
+    },
+    "train_test_exact_overlap": 0,
+    "text_length_quantiles": {
+      "0.0": 25.0,
+      "0.5": 138.0,
+      "0.95": 356.0,
+      "0.99": 371.0,
+      "1.0": 709.0
+    }
+  },
+  "model": {
+    "train_rows": 15112,
+    "test_rows": 5038,
+    "features": 29774,
+    "accuracy": 0.9853116315998413,
+    "confusion_matrix": [
+      [
+        3676,
+        10
+      ],
+      [
+        64,
+        1288
+      ]
+    ],
+    "matrix_labels": [
+      "olumsuz",
+      "olumlu"
+    ],
+    "total_errors": 74,
+    "majority_baseline_accuracy": 0.7316395394998015,
+    "C": 1.0,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3,
+    "max_df": 0.98,
+    "max_features": 60000,
+    "max_iter": 1000,
+    "train_labels": {
+      "olumsuz": 11055,
+      "olumlu": 4057
+    },
+    "test_labels": {
+      "olumsuz": 3686,
+      "olumlu": 1352
+    }
+  },
+  "leakage": {
+    "prefix_chars": 50,
+    "prefix_overlap_rows": 31,
+    "cosine_threshold": 0.9,
+    "near_duplicate_test_rows": 73,
+    "near_duplicate_share": 0.014489876935291782,
+    "median_nn_cosine": 0.3622840783564456,
+    "p95_nn_cosine": 0.8604117723313719,
+    "nn_cosine_ge_80_rows": 563,
+    "clean_test_rows": 4965,
+    "clean_accuracy": 0.9852970795568983,
+    "clean_errors": 73,
+    "clean_uncertainty_errors_200": 49,
+    "clean_random_expected_200": 2.9405840886203425,
+    "clean_ratio_200": 16.66335616438356
+  },
+  "base_error_rate": 0.014688368400158794,
+  "test_pool_review_share_200": 0.03969829297340215,
+  "errors_caught_share_200": 0.6621621621621622,
+  "curves": [
+    {
+      "budget": 50,
+      "uncertainty_errors": 25,
+      "random_mean": 0.758,
+      "random_exact_expectation": 0.7344184200079397,
+      "random_interval95": [
+        0.0,
+        3.0
+      ],
+      "uncertainty_error_share": 0.33783783783783783,
+      "random_error_share": 0.010243243243243244,
+      "ratio_to_random_mean": 32.98153034300792,
+      "random_zero_draws": 482
+    },
+    {
+      "budget": 100,
+      "uncertainty_errors": 39,
+      "random_mean": 1.503,
+      "random_exact_expectation": 1.4688368400158793,
+      "random_interval95": [
+        0.0,
+        4.0
+      ],
+      "uncertainty_error_share": 0.527027027027027,
+      "random_error_share": 0.02031081081081081,
+      "ratio_to_random_mean": 25.94810379241517,
+      "random_zero_draws": 218
+    },
+    {
+      "budget": 200,
+      "uncertainty_errors": 49,
+      "random_mean": 2.916,
+      "random_exact_expectation": 2.9376736800317587,
+      "random_interval95": [
+        0.0,
+        7.0
+      ],
+      "uncertainty_error_share": 0.6621621621621622,
+      "random_error_share": 0.0394054054054054,
+      "ratio_to_random_mean": 16.803840877914954,
+      "random_zero_draws": 45
+    },
+    {
+      "budget": 500,
+      "uncertainty_errors": 63,
+      "random_mean": 7.24,
+      "random_exact_expectation": 7.344184200079397,
+      "random_interval95": [
+        3.0,
+        13.0
+      ],
+      "uncertainty_error_share": 0.8513513513513513,
+      "random_error_share": 0.09783783783783784,
+      "ratio_to_random_mean": 8.701657458563536,
+      "random_zero_draws": 0
+    }
+  ],
+  "main": {
+    "budget": 200,
+    "uncertainty_errors": 49,
+    "random_mean": 2.916,
+    "random_exact_expectation": 2.9376736800317587,
+    "random_interval95": [
+      0.0,
+      7.0
+    ],
+    "uncertainty_error_share": 0.6621621621621622,
+    "random_error_share": 0.0394054054054054,
+    "ratio_to_random_mean": 16.803840877914954,
+    "random_zero_draws": 45
+  },
+  "bootstrap": {
+    "ratio_interval95": [
+      14.065325396825397,
+      19.480808387096776
+    ],
+    "difference_interval95": [
+      33.73620484319174,
+      59.38944025406907
+    ],
+    "fraction_difference_positive": 1.0,
+    "scope": "Sabit model ve gözlenen test havuzu; yeniden eğitim/alan değişimi belirsizliğini içermez"
+  },
+  "themes": [
+    {
+      "name": "Müşteri hizmetleri ve çözüm",
+      "pattern": "müşteri hizmet|çağrı merkez|temsilci|destek|ulaşam|çözül|çözüm",
+      "training_count": 2202,
+      "all_negative_count": 2915,
+      "all_negative_share": 0.19774777830540669,
+      "coefficient_evidence": [
+        {
+          "term": "destek",
+          "coefficient": -1.4605758474562816
+        },
+        {
+          "term": "müşteri hizmetlerini",
+          "coefficient": -0.9837505804495011
+        },
+        {
+          "term": "destek sunmalısınız",
+          "coefficient": -0.7125561520051268
+        },
+        {
+          "term": "müşteri hizmetlerine",
+          "coefficient": -0.6973657682010836
+        },
+        {
+          "term": "çözüm",
+          "coefficient": -0.6136211990746897
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 68,
+          "text": "rotring’in genel müşteri memnuniyeti genellikle düşük. daha iyi bir hizmet ve destek sunmanız gerek."
+        },
+        {
+          "source_row": 76,
+          "text": "ubisoft’un müşteri hizmetleri genellikle yetersiz ve ilgisiz. daha etkili bir destek sunmalısınız."
+        }
+      ]
+    },
+    {
+      "name": "Fiyat, fatura ve ücret",
+      "pattern": "fiyat|fatura|ücret|pahalı|tarife|zam ",
+      "training_count": 1807,
+      "all_negative_count": 2434,
+      "all_negative_share": 0.16511769893494335,
+      "coefficient_evidence": [
+        {
+          "term": "fatura",
+          "coefficient": -1.2895948233400185
+        },
+        {
+          "term": "ücret",
+          "coefficient": -1.0672908619848989
+        },
+        {
+          "term": "fiyatlı seçenekler",
+          "coefficient": -0.9483316456514379
+        },
+        {
+          "term": "fiyat",
+          "coefficient": -0.785395409207405
+        },
+        {
+          "term": "pahalı",
+          "coefficient": -0.7576353388962738
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 3,
+          "text": "vodafone tarife pahalılığı ile ilgili sorun yaşamaktayım. en ucuz tarife 590 tl olarak sunuluyor, oysa yıllardır vodafone ailesine katılmış biri olarak bunu kabul etmiyorum. "
+        },
+        {
+          "source_row": 45,
+          "text": "mondihome’un ürünleri genellikle şık ve modern olabilir, ancak fiyatları diğer markalardan yüksek olabilir."
+        }
+      ]
+    },
+    {
+      "name": "Teslimat ve kargo",
+      "pattern": "kargo|teslim|kurye|paket",
+      "training_count": 1625,
+      "all_negative_count": 2184,
+      "all_negative_share": 0.14815819822264434,
+      "coefficient_evidence": [
+        {
+          "term": "teslim",
+          "coefficient": -1.2159628698434761
+        },
+        {
+          "term": "kargoya",
+          "coefficient": -0.963148852845029
+        },
+        {
+          "term": "teslimat süreleri",
+          "coefficient": -0.6569708043770293
+        },
+        {
+          "term": "paket",
+          "coefficient": -0.611023995330232
+        },
+        {
+          "term": "kargo",
+          "coefficient": -0.5535785655643063
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 27,
+          "text": "watsons kargoya verilmemesi. kız kardeşime doğum günü için hediye almıştım yetişmesi içinde gününden önce söyledim lakin yine kargo mağduru oldum ve kargom hazırlanıp verilmedi bile. günlerdir paketim hazırlanıyor yine kargo mağduru oluyoruz."
+        },
+        {
+          "source_row": 438,
+          "text": "aras kargo kargom kayboldu ortada yok. kargom 2 haziran'da konya transfer merkezine geldi ancak 3 gündür şubeye ulaşmadı hala şubeye gönderiliyor yazıyor normalde 1 günde şubeye ulaşırdı kargoma ne oldu kayıp mı oldu öğrenmek istiyorum. 1 haziran'da gönderilen kargom 6 haziran oldu ortada yok."
+        }
+      ]
+    }
+  ],
+  "all_themes": [
+    {
+      "name": "Müşteri hizmetleri ve çözüm",
+      "pattern": "müşteri hizmet|çağrı merkez|temsilci|destek|ulaşam|çözül|çözüm",
+      "training_count": 2202,
+      "all_negative_count": 2915,
+      "all_negative_share": 0.19774777830540669,
+      "coefficient_evidence": [
+        {
+          "term": "destek",
+          "coefficient": -1.4605758474562816
+        },
+        {
+          "term": "müşteri hizmetlerini",
+          "coefficient": -0.9837505804495011
+        },
+        {
+          "term": "destek sunmalısınız",
+          "coefficient": -0.7125561520051268
+        },
+        {
+          "term": "müşteri hizmetlerine",
+          "coefficient": -0.6973657682010836
+        },
+        {
+          "term": "çözüm",
+          "coefficient": -0.6136211990746897
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 68,
+          "text": "rotring’in genel müşteri memnuniyeti genellikle düşük. daha iyi bir hizmet ve destek sunmanız gerek."
+        },
+        {
+          "source_row": 76,
+          "text": "ubisoft’un müşteri hizmetleri genellikle yetersiz ve ilgisiz. daha etkili bir destek sunmalısınız."
+        }
+      ]
+    },
+    {
+      "name": "Fiyat, fatura ve ücret",
+      "pattern": "fiyat|fatura|ücret|pahalı|tarife|zam ",
+      "training_count": 1807,
+      "all_negative_count": 2434,
+      "all_negative_share": 0.16511769893494335,
+      "coefficient_evidence": [
+        {
+          "term": "fatura",
+          "coefficient": -1.2895948233400185
+        },
+        {
+          "term": "ücret",
+          "coefficient": -1.0672908619848989
+        },
+        {
+          "term": "fiyatlı seçenekler",
+          "coefficient": -0.9483316456514379
+        },
+        {
+          "term": "fiyat",
+          "coefficient": -0.785395409207405
+        },
+        {
+          "term": "pahalı",
+          "coefficient": -0.7576353388962738
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 3,
+          "text": "vodafone tarife pahalılığı ile ilgili sorun yaşamaktayım. en ucuz tarife 590 tl olarak sunuluyor, oysa yıllardır vodafone ailesine katılmış biri olarak bunu kabul etmiyorum. "
+        },
+        {
+          "source_row": 45,
+          "text": "mondihome’un ürünleri genellikle şık ve modern olabilir, ancak fiyatları diğer markalardan yüksek olabilir."
+        }
+      ]
+    },
+    {
+      "name": "Teslimat ve kargo",
+      "pattern": "kargo|teslim|kurye|paket",
+      "training_count": 1625,
+      "all_negative_count": 2184,
+      "all_negative_share": 0.14815819822264434,
+      "coefficient_evidence": [
+        {
+          "term": "teslim",
+          "coefficient": -1.2159628698434761
+        },
+        {
+          "term": "kargoya",
+          "coefficient": -0.963148852845029
+        },
+        {
+          "term": "teslimat süreleri",
+          "coefficient": -0.6569708043770293
+        },
+        {
+          "term": "paket",
+          "coefficient": -0.611023995330232
+        },
+        {
+          "term": "kargo",
+          "coefficient": -0.5535785655643063
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 27,
+          "text": "watsons kargoya verilmemesi. kız kardeşime doğum günü için hediye almıştım yetişmesi içinde gününden önce söyledim lakin yine kargo mağduru oldum ve kargom hazırlanıp verilmedi bile. günlerdir paketim hazırlanıyor yine kargo mağduru oluyoruz."
+        },
+        {
+          "source_row": 438,
+          "text": "aras kargo kargom kayboldu ortada yok. kargom 2 haziran'da konya transfer merkezine geldi ancak 3 gündür şubeye ulaşmadı hala şubeye gönderiliyor yazıyor normalde 1 günde şubeye ulaşırdı kargoma ne oldu kayıp mı oldu öğrenmek istiyorum. 1 haziran'da gönderilen kargom 6 haziran oldu ortada yok."
+        }
+      ]
+    },
+    {
+      "name": "Sipariş ve stok",
+      "pattern": "sipariş|stok|eksik ürün|yanlış ürün",
+      "training_count": 1325,
+      "all_negative_count": 1767,
+      "all_negative_share": 0.11986975103452954,
+      "coefficient_evidence": [
+        {
+          "term": "sipariş",
+          "coefficient": -2.1266589140537655
+        },
+        {
+          "term": "siparişim",
+          "coefficient": -0.7183434723091747
+        },
+        {
+          "term": "stok",
+          "coefficient": -0.6278106992433924
+        },
+        {
+          "term": "siparişi",
+          "coefficient": -0.5077516478075323
+        },
+        {
+          "term": "sipariş verdim",
+          "coefficient": -0.440394043968773
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 285,
+          "text": "boyner 1 ay önce verilen sipariş yerine başka ürün geldi. bir daha asla mı asla boyner. istediğim ürünü göndermemesi de cabası oldu. yerine elinde ne varsa onu göndermişler. pandemi sürecini bahane edip müşteriyi bu kadar mağdur eden tek firma olarak tarihe geçmiştir."
+        },
+        {
+          "source_row": 298,
+          "text": "öncü döner i̇ş ve ciddiyet sıfır. saat 12.33 te 5 adet tavuk döner siparişi verdik. saat. 13.35 oldu hala gelmedi. telefonla arıyoruz yolda gelir bekleyin diyorlar. öğle tatilimiz bitti ve aç kaldık. sakarya çark cad. öncü döner şubesi. bizi bu kadar saf yerine koyup değer vermeyen bir firma."
+        }
+      ]
+    },
+    {
+      "name": "Ürün arızası ve kalite",
+      "pattern": "arız|bozuk|bozul|kalitesiz|kırık|çalışmıyor|kusur",
+      "training_count": 1303,
+      "all_negative_count": 1715,
+      "all_negative_share": 0.11634217488637134,
+      "coefficient_evidence": [
+        {
+          "term": "kırıklığı",
+          "coefficient": -1.4820845856781204
+        },
+        {
+          "term": "hayal kırıklığı",
+          "coefficient": -1.476541870324263
+        },
+        {
+          "term": "kalitesiz",
+          "coefficient": -1.0216075984912838
+        },
+        {
+          "term": "arıza",
+          "coefficient": -0.7965160714904816
+        },
+        {
+          "term": "çalışmıyor",
+          "coefficient": -0.7047226223183161
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 100,
+          "text": "amd tabanlı bir ekran kartı satın aldım. ürün bana ulaştığında kutusu ve kablosu eksikti. ekran kartını taktığımda fanın çalıştığını gördüm ancak görüntü alamadım. ürünün arızalı olduğu anlaşıldı ve iade etmek istedim."
+        },
+        {
+          "source_row": 135,
+          "text": "atasay kuyumculuk yanıltıyor. kayseri kayseri park avm atasay mağazasından aldığımız 7000 tl'lik hediye bileziği 2 gün sonra iade etmek istedik iade almadılar. 14 ayar bileziği 2700 tl bozarız dediler. i̇nsanları önce %30 zararınız olur diye kandırıyorlar bozdurmaya kalktığında %60 zararınız oluyor."
+        }
+      ]
+    },
+    {
+      "name": "İade ve iptal",
+      "pattern": "iade|iptal|cayma",
+      "training_count": 1135,
+      "all_negative_count": 1520,
+      "all_negative_share": 0.1031137643307781,
+      "coefficient_evidence": [
+        {
+          "term": "iptal",
+          "coefficient": -1.8411141281215107
+        },
+        {
+          "term": "iade",
+          "coefficient": -1.373322496015793
+        },
+        {
+          "term": "iadesi",
+          "coefficient": -0.46762634708984846
+        },
+        {
+          "term": "iadesini",
+          "coefficient": -0.328914355813594
+        },
+        {
+          "term": "iptali",
+          "coefficient": -0.27694934756856704
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 54,
+          "text": "despec steelseries rival 3 mouse aldım, servisi aradım, ücretsiz gönderi kodu paylaştı. yolladım, 11 gün sonra kendileri ürünleri iade etti. neymiş, irsaliye yokmuş. "
+        },
+        {
+          "source_row": 100,
+          "text": "amd tabanlı bir ekran kartı satın aldım. ürün bana ulaştığında kutusu ve kablosu eksikti. ekran kartını taktığımda fanın çalıştığını gördüm ancak görüntü alamadım. ürünün arızalı olduğu anlaşıldı ve iade etmek istedim."
+        }
+      ]
+    },
+    {
+      "name": "Bağlantı ve hizmet kesintisi",
+      "pattern": "internet|bağlantı|çekmiyor|kesinti|şebeke",
+      "training_count": 645,
+      "all_negative_count": 862,
+      "all_negative_share": 0.05847635845600706,
+      "coefficient_evidence": [
+        {
+          "term": "bağlantı",
+          "coefficient": -0.413251162953539
+        },
+        {
+          "term": "internetten",
+          "coefficient": -0.33351753614912816
+        },
+        {
+          "term": "kesintisi",
+          "coefficient": -0.311976937157194
+        },
+        {
+          "term": "internet",
+          "coefficient": -0.23670700352992854
+        },
+        {
+          "term": "bağlantısı",
+          "coefficient": -0.2266376195790353
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 310,
+          "text": "bimcell hattının yanlışlıkla 4.5g internetini bimcell mobilden kapattım. i̇nternet komple gitti, tekrardan açamadım. müşteri hizmetleri yardımcı olmuyor madur oluyoruz."
+        },
+        {
+          "source_row": 1256,
+          "text": "lenovo bilgisayar'ın şarjı çok çabuk bitiyor. laptopumu daha geçen hafta almama rağmen şarjı çok basit işlemlerde bile 2.5 saat gitmiyor. sorun bir hafta geçmesine rağmen düzelmedi. örneğin internette sörf yaparken bile şarj süresi değişmiyor. i̇lgilenirseniz sevinirim."
+        }
+      ]
+    },
+    {
+      "name": "Uygulama ve erişim",
+      "pattern": "uygulama|giriş yap|şifre|hesabım|oturum",
+      "training_count": 518,
+      "all_negative_count": 696,
+      "all_negative_share": 0.0472152499830405,
+      "coefficient_evidence": [
+        {
+          "term": "uygulama",
+          "coefficient": -0.5350356582098271
+        },
+        {
+          "term": "hesabıma",
+          "coefficient": -0.3543765862530177
+        },
+        {
+          "term": "uygulaması sık",
+          "coefficient": -0.34463905105581694
+        },
+        {
+          "term": "şifre",
+          "coefficient": -0.3417853820540766
+        },
+        {
+          "term": "dostu uygulamaları",
+          "coefficient": -0.3186140813865178
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 338,
+          "text": "udemy’nin mobil uygulaması genellikle yavaş ve hatalı. daha stabil bir uygulama sağlamalısınız."
+        },
+        {
+          "source_row": 657,
+          "text": "github’ın mobil uygulaması genellikle eksik ve hatalı. daha kapsamlı ve stabil bir mobil uygulama sağlamalısınız."
+        }
+      ]
+    }
+  ],
+  "top_negative_terms": [
+    {
+      "term": "daha",
+      "coefficient": -10.939787626478921
+    },
+    {
+      "term": "bazı",
+      "coefficient": -5.624437620239313
+    },
+    {
+      "term": "sunmalısınız",
+      "coefficient": -5.219373545383789
+    },
+    {
+      "term": "sadece",
+      "coefficient": -4.862875710672133
+    },
+    {
+      "term": "düşük",
+      "coefficient": -4.379793316763493
+    },
+    {
+      "term": "bu",
+      "coefficient": -4.306160175583841
+    },
+    {
+      "term": "yetersiz",
+      "coefficient": -4.097380810072633
+    },
+    {
+      "term": "bekliyoruz",
+      "coefficient": -3.329646122283687
+    },
+    {
+      "term": "değil",
+      "coefficient": -3.1902069955284573
+    },
+    {
+      "term": "yok",
+      "coefficient": -3.17333741675165
+    },
+    {
+      "term": "gibi",
+      "coefficient": -2.9517391955502554
+    },
+    {
+      "term": "rağmen",
+      "coefficient": -2.912295030293141
+    },
+    {
+      "term": "sağlamalısınız",
+      "coefficient": -2.847137051856003
+    },
+    {
+      "term": "bazen",
+      "coefficient": -2.74975013622972
+    },
+    {
+      "term": "kadar",
+      "coefficient": -2.7452622354136746
+    },
+    {
+      "term": "diğer",
+      "coefficient": -2.617045926616838
+    },
+    {
+      "term": "sonra",
+      "coefficient": -2.5484702404820423
+    },
+    {
+      "term": "uzak",
+      "coefficient": -2.4502517130213883
+    },
+    {
+      "term": "tl",
+      "coefficient": -2.441716982802951
+    },
+    {
+      "term": "sınırlı",
+      "coefficient": -2.4296729186641435
+    },
+    {
+      "term": "ama",
+      "coefficient": -2.373724229515715
+    },
+    {
+      "term": "aldığım",
+      "coefficient": -2.3141355553266036
+    },
+    {
+      "term": "de",
+      "coefficient": -2.2974469533617077
+    },
+    {
+      "term": "da",
+      "coefficient": -2.270605014220983
+    },
+    {
+      "term": "var",
+      "coefficient": -2.2567935554190197
+    },
+    {
+      "term": "karmaşık",
+      "coefficient": -2.2489868975546004
+    },
+    {
+      "term": "ne",
+      "coefficient": -2.239737262525319
+    },
+    {
+      "term": "daha hızlı",
+      "coefficient": -2.237757709770954
+    },
+    {
+      "term": "eksik",
+      "coefficient": -2.2192395481835927
+    },
+    {
+      "term": "fakat",
+      "coefficient": -2.1362594366343384
+    },
+    {
+      "term": "aldım",
+      "coefficient": -2.1305407093220396
+    },
+    {
+      "term": "sipariş",
+      "coefficient": -2.1266589140537655
+    },
+    {
+      "term": "gün",
+      "coefficient": -2.1095626375174743
+    },
+    {
+      "term": "yeterince",
+      "coefficient": -2.1037992832042187
+    },
+    {
+      "term": "yavaş",
+      "coefficient": -2.0955478349473537
+    },
+    {
+      "term": "aynı",
+      "coefficient": -2.0401446175008977
+    },
+    {
+      "term": "eski",
+      "coefficient": -2.005285095564228
+    },
+    {
+      "term": "hiçbir",
+      "coefficient": -1.98542736840543
+    },
+    {
+      "term": "sorunu",
+      "coefficient": -1.9842150285795028
+    },
+    {
+      "term": "2020",
+      "coefficient": -1.979605498097194
+    },
+    {
+      "term": "ve düşük",
+      "coefficient": -1.9736766700512247
+    },
+    {
+      "term": "ki",
+      "coefficient": -1.9444359743031954
+    },
+    {
+      "term": "tarihinde",
+      "coefficient": -1.933414945601028
+    },
+    {
+      "term": "yaşanabilir",
+      "coefficient": -1.9330498541647185
+    },
+    {
+      "term": "diye",
+      "coefficient": -1.9318117233282521
+    },
+    {
+      "term": "daha iyi",
+      "coefficient": -1.9244860138972235
+    },
+    {
+      "term": "daha uygun",
+      "coefficient": -1.9048107456207135
+    },
+    {
+      "term": "yerine",
+      "coefficient": -1.9018509217615858
+    },
+    {
+      "term": "önce",
+      "coefficient": -1.8968668811064626
+    },
+    {
+      "term": "sürekli",
+      "coefficient": -1.8670572789637836
+    },
+    {
+      "term": "ay",
+      "coefficient": -1.860593542140253
+    },
+    {
+      "term": "iptal",
+      "coefficient": -1.8411141281215107
+    },
+    {
+      "term": "sunmalı",
+      "coefficient": -1.8355141191664848
+    },
+    {
+      "term": "geri",
+      "coefficient": -1.8114643712690817
+    },
+    {
+      "term": "hayal",
+      "coefficient": -1.7826791384894516
+    },
+    {
+      "term": "hala",
+      "coefficient": -1.760014288917996
+    },
+    {
+      "term": "bulunmayabilir",
+      "coefficient": -1.753996748387693
+    },
+    {
+      "term": "sorun",
+      "coefficient": -1.7457179011452564
+    },
+    {
+      "term": "sık",
+      "coefficient": -1.7144948708483176
+    },
+    {
+      "term": "olabilir ancak",
+      "coefficient": -1.6834903235645207
+    }
+  ],
+  "versions": {
+    "python": "3.13.1",
+    "pandas": "2.2.3",
+    "numpy": "2.2.3",
+    "sklearn": "1.7.2",
+    "matplotlib": "3.10.3"
+  }
+}

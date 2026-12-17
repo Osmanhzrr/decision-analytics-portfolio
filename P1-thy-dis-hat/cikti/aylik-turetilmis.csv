@@ -1,0 +1,639 @@
+﻿month,airport,dom25,int25,dom26,int26
+1,İstanbul Atatürk,0,0,0,0
+1,İstanbul,1256814,5212732,1329833,5580975
+1,İstanbul Sabiha Gökçen,1582298,2089204,1752332,2437642
+1,Ankara Esenboğa,824175,260739,902348,341962
+1,İzmir Adnan Menderes,586312,253751,689814,288833
+1,Antalya,489534,513242,547435,526842
+1,Gazipaşa Alanya,33461,9391,25474,9208
+1,Muğla Dalaman,72626,8536,79429,9624
+1,Muğla Milas-Bodrum,98770,4463,104214,4549
+1,Adana,0,0,0,0
+1,Çukurova,365031,97467,373674,99440
+1,Trabzon,220131,19563,233320,21590
+1,Erzurum,116744,900,126338,3090
+1,Gaziantep,207042,44640,210767,48884
+1,Adıyaman,31541,440,31122,913
+1,Ağrı Ahmed-i Hani,26968,126,34968,342
+1,Amasya Merzifon,11181,3229,11090,3459
+1,Aydın Çıldır,0,0,0,0
+1,Balıkesir Koca Seyit,9045,2447,10968,3581
+1,Balıkesir Merkez,0,0,0,0
+1,Batman,53841,1136,70143,1516
+1,Bingöl,17714,332,15541,163
+1,Bursa Yenişehir,18689,5985,14081,8622
+1,Çanakkale,9650,742,9724,607
+1,Çanakkale Gökçeada,0,0,0,0
+1,Denizli Çardak,36732,2358,37902,2419
+1,Diyarbakır,168036,16553,122432,15554
+1,Elazığ,77249,5115,90369,8300
+1,Erzincan Yıldırım Akbulut,32714,549,34056,1150
+1,Eskişehir Hasan Polatkan,0,8606,0,11776
+1,Hakkari Yüksekova Selahaddin Eyyubi,6753,0,2075,0
+1,Hatay,32385,0,61839,9152
+1,Iğdır Şehit Bülent Aydın,28153,0,28874,0
+1,Isparta Süleyman Demirel,4504,977,4726,1295
+1,Kahramanmaraş,21436,552,21289,173
+1,Kapadokya,36319,356,41538,851
+1,Kars Harakani,53200,0,58383,0
+1,Kastamonu,4269,569,4508,1097
+1,Kayseri,165000,41384,181395,42811
+1,Kocaeli Cengiz Topel,0,894,0,494
+1,Konya,57612,21794,67127,26071
+1,Malatya,68276,2288,76501,3062
+1,Mardin Prof. Dr. Aziz Sancar,65561,1769,83203,5390
+1,Muş Sultan Alparslan,40663,868,40413,1641
+1,Ordu-Giresun,88503,3200,104056,5183
+1,Rize-Artvin,87597,2177,107310,1905
+1,Samsun Çarşamba,113002,13903,128600,14095
+1,Siirt,5887,0,0,0
+1,Sinop,9030,0,9797,0
+1,Sivas Nuri Demirağ,41184,1878,34681,2946
+1,Şanlıurfa GAP,83072,6219,90003,10464
+1,Şırnak Şerafettin Elçi,32508,0,31195,220
+1,Tekirdağ Çorlu Atatürk,2288,0,2377,0
+1,Tokat,12307,1323,12516,2207
+1,Uşak,0,0,0,0
+1,Van Ferit Melen,145391,1335,143817,2941
+1,Zafer,4101,3993,4193,6421
+1,Zonguldak Çaycuma,2900,4671,2355,3462
+2,İstanbul Atatürk,0,0,0,0
+2,İstanbul,1100910,4616268,1167984,4692989
+2,İstanbul Sabiha Gökçen,1282825,1936444,1551469,2174752
+2,Ankara Esenboğa,742326,237648,765736,266302
+2,İzmir Adnan Menderes,532646,218140,565414,213788
+2,Antalya,433347,480773,442056,432757
+2,Gazipaşa Alanya,22040,5838,21005,6026
+2,Muğla Dalaman,60990,7689,73468,7853
+2,Muğla Milas-Bodrum,78822,4283,91427,3361
+2,Adana,0,0,0,0
+2,Çukurova,312533,83390,300674,73783
+2,Trabzon,182273,14772,189477,12109
+2,Erzurum,99850,1141,108463,1148
+2,Gaziantep,174320,39203,178149,30161
+2,Adıyaman,27239,869,27604,0
+2,Ağrı Ahmed-i Hani,22035,0,27640,105
+2,Amasya Merzifon,9280,3672,9940,1389
+2,Aydın Çıldır,0,0,0,0
+2,Balıkesir Koca Seyit,8282,4058,9726,1007
+2,Balıkesir Merkez,0,0,0,0
+2,Batman,49770,745,53127,174
+2,Bingöl,12319,149,14026,0
+2,Bursa Yenişehir,16210,6892,12981,4162
+2,Çanakkale,9723,482,9146,323
+2,Çanakkale Gökçeada,0,0,0,0
+2,Denizli Çardak,30422,1152,34456,829
+2,Diyarbakır,146436,15487,150964,11242
+2,Elazığ,66449,4223,74573,2867
+2,Erzincan Yıldırım Akbulut,25298,940,27138,191
+2,Eskişehir Hasan Polatkan,0,8423,0,7231
+2,Hakkari Yüksekova Selahaddin Eyyubi,5695,0,2366,0
+2,Hatay,27146,0,56036,5937
+2,Iğdır Şehit Bülent Aydın,21982,0,25947,0
+2,Isparta Süleyman Demirel,4171,968,4006,909
+2,Kahramanmaraş,18870,0,22156,0
+2,Kapadokya,32105,190,43700,176
+2,Kars Harakani,44992,0,51180,0
+2,Kastamonu,3211,384,3710,536
+2,Kayseri,137610,40734,163763,31161
+2,Kocaeli Cengiz Topel,0,1092,0,0
+2,Konya,54086,19648,58579,12210
+2,Malatya,55766,1009,60392,883
+2,Mardin Prof. Dr. Aziz Sancar,54349,1225,64588,702
+2,Muş Sultan Alparslan,33904,172,38526,305
+2,Ordu-Giresun,67597,4039,86717,1116
+2,Rize-Artvin,61559,1274,88782,622
+2,Samsun Çarşamba,94053,10424,108490,7185
+2,Siirt,5235,0,0,0
+2,Sinop,6256,351,7689,0
+2,Sivas Nuri Demirağ,30112,2381,30585,1041
+2,Şanlıurfa GAP,75408,6598,76853,4630
+2,Şırnak Şerafettin Elçi,29523,0,27344,220
+2,Tekirdağ Çorlu Atatürk,2262,0,2209,0
+2,Tokat,10591,191,12499,360
+2,Uşak,0,0,0,0
+2,Van Ferit Melen,121038,1064,117121,726
+2,Zafer,2415,5952,2984,3925
+2,Zonguldak Çaycuma,1091,2202,1552,2913
+3,İstanbul Atatürk,0,0,0,0
+3,İstanbul,1125708,4741303,1327317,5006168
+3,İstanbul Sabiha Gökçen,1457734,1956377,1730706,1930874
+3,Ankara Esenboğa,727525,202612,858782,255115
+3,İzmir Adnan Menderes,546553,221783,634535,251384
+3,Antalya,406006,660966,501841,687568
+3,Gazipaşa Alanya,30144,12579,28572,11564
+3,Muğla Dalaman,78614,27944,90922,25854
+3,Muğla Milas-Bodrum,102060,5586,118626,7495
+3,Adana,0,0,0,0
+3,Çukurova,298683,74261,343064,75722
+3,Trabzon,177277,8253,203844,15886
+3,Erzurum,89799,106,111597,1029
+3,Gaziantep,173589,24848,204231,29647
+3,Adıyaman,28341,0,31743,0
+3,Ağrı Ahmed-i Hani,23468,0,34040,107
+3,Amasya Merzifon,10529,173,12705,1030
+3,Aydın Çıldır,0,0,0,0
+3,Balıkesir Koca Seyit,9913,244,11094,1700
+3,Balıkesir Merkez,0,0,0,0
+3,Batman,46952,0,62858,386
+3,Bingöl,13404,0,10434,0
+3,Bursa Yenişehir,13022,186,14196,3604
+3,Çanakkale,8642,0,9942,152
+3,Çanakkale Gökçeada,0,0,0,0
+3,Denizli Çardak,30859,3189,36847,536
+3,Diyarbakır,140610,7781,178823,12312
+3,Elazığ,65082,1827,86187,2123
+3,Erzincan Yıldırım Akbulut,28182,0,34370,193
+3,Eskişehir Hasan Polatkan,0,5139,13,7257
+3,Hakkari Yüksekova Selahaddin Eyyubi,9334,0,0,0
+3,Hatay,30702,0,66186,8557
+3,Iğdır Şehit Bülent Aydın,27597,0,32114,2018
+3,Isparta Süleyman Demirel,5305,1776,5119,514
+3,Kahramanmaraş,19479,0,26835,0
+3,Kapadokya,39467,0,45370,185
+3,Kars Harakani,43779,0,53467,0
+3,Kastamonu,3266,0,4394,188
+3,Kayseri,144153,25551,169129,27365
+3,Kocaeli Cengiz Topel,0,0,0,170
+3,Konya,53651,4448,61053,15241
+3,Malatya,59904,0,68801,688
+3,Mardin Prof. Dr. Aziz Sancar,57331,0,81544,611
+3,Muş Sultan Alparslan,36399,0,45467,0
+3,Ordu-Giresun,79553,1039,93731,1336
+3,Rize-Artvin,73991,0,95683,0
+3,Samsun Çarşamba,99665,6610,122539,7238
+3,Siirt,4963,0,0,0
+3,Sinop,6972,0,9429,0
+3,Sivas Nuri Demirağ,31293,0,36781,1201
+3,Şanlıurfa GAP,71801,0,87948,2737
+3,Şırnak Şerafettin Elçi,28831,0,43990,2986
+3,Tekirdağ Çorlu Atatürk,2180,0,2621,520
+3,Tokat,12116,0,15312,665
+3,Uşak,0,0,0,0
+3,Van Ferit Melen,125556,0,159622,1029
+3,Zafer,2316,0,3197,3633
+3,Zonguldak Çaycuma,1993,3562,2443,3921
+4,İstanbul Atatürk,0,0,0,0
+4,İstanbul,1485643,5539115,1339948,5233793
+4,İstanbul Sabiha Gökçen,1661134,2139950,1747000,1927362
+4,Ankara Esenboğa,838448,268260,845171,258943
+4,İzmir Adnan Menderes,582259,369669,646627,332698
+4,Antalya,554640,2043877,580124,1738959
+4,Gazipaşa Alanya,33940,34155,30080,25348
+4,Muğla Dalaman,127086,219192,123586,176449
+4,Muğla Milas-Bodrum,154969,56569,143726,52146
+4,Adana,0,0,0,0
+4,Çukurova,344555,101070,333583,84083
+4,Trabzon,228920,27914,224636,20619
+4,Erzurum,96885,522,90233,1660
+4,Gaziantep,213752,34855,213446,34233
+4,Adıyaman,33925,183,28380,359
+4,Ağrı Ahmed-i Hani,26367,0,32398,106
+4,Amasya Merzifon,11618,902,12924,1257
+4,Aydın Çıldır,0,0,0,0
+4,Balıkesir Koca Seyit,16175,3013,11799,3615
+4,Balıkesir Merkez,0,0,0,0
+4,Batman,61652,386,71960,386
+4,Bingöl,15328,0,0,0
+4,Bursa Yenişehir,16099,4660,14789,5663
+4,Çanakkale,13475,192,10392,0
+4,Çanakkale Gökçeada,0,0,0,0
+4,Denizli Çardak,36744,4536,35657,1471
+4,Diyarbakır,171388,16200,176968,20114
+4,Elazığ,82886,6121,86900,5125
+4,Erzincan Yıldırım Akbulut,35560,244,34626,385
+4,Eskişehir Hasan Polatkan,0,10440,0,10541
+4,Hakkari Yüksekova Selahaddin Eyyubi,15134,0,0,0
+4,Hatay,31149,0,71341,11445
+4,Iğdır Şehit Bülent Aydın,30076,0,28800,0
+4,Isparta Süleyman Demirel,4812,1699,4171,1145
+4,Kahramanmaraş,29149,302,26110,0
+4,Kapadokya,66746,159,72702,333
+4,Kars Harakani,48207,0,43388,0
+4,Kastamonu,3316,315,2909,378
+4,Kayseri,184651,41758,181583,35240
+4,Kocaeli Cengiz Topel,0,340,535,170
+4,Konya,65067,16656,62997,15715
+4,Malatya,70818,165,59991,874
+4,Mardin Prof. Dr. Aziz Sancar,70301,0,87214,132
+4,Muş Sultan Alparslan,44027,0,47998,0
+4,Ordu-Giresun,80522,3324,87347,3242
+4,Rize-Artvin,78026,0,97965,199
+4,Samsun Çarşamba,121388,13264,114816,10046
+4,Siirt,5875,0,0,0
+4,Sinop,9147,0,7832,97
+4,Sivas Nuri Demirağ,42515,1077,36612,1527
+4,Şanlıurfa GAP,89566,1964,81924,2224
+4,Şırnak Şerafettin Elçi,34699,0,38258,737
+4,Tekirdağ Çorlu Atatürk,2297,316,2122,0
+4,Tokat,14105,0,14875,536
+4,Uşak,0,0,0,0
+4,Van Ferit Melen,131730,838,142251,1650
+4,Zafer,2911,3539,2141,3583
+4,Zonguldak Çaycuma,1946,6077,1743,5118
+5,İstanbul Atatürk,0,0,0,0
+5,İstanbul,1513956,5475952,1524941,5598327
+5,İstanbul Sabiha Gökçen,1776882,2175476,1984920,2076328
+5,Ankara Esenboğa,859729,265662,909331,265118
+5,İzmir Adnan Menderes,606931,440596,741090,447574
+5,Antalya,579549,3331047,654944,3057275
+5,Gazipaşa Alanya,34392,56466,36586,45715
+5,Muğla Dalaman,165570,440425,190601,362347
+5,Muğla Milas-Bodrum,208398,194377,229361,185425
+5,Adana,0,0,0,0
+5,Çukurova,350009,106122,350571,89382
+5,Trabzon,254983,49696,269849,38676
+5,Erzurum,95284,1026,100251,224
+5,Gaziantep,227460,32580,226546,36491
+5,Adıyaman,32474,297,32554,295
+5,Ağrı Ahmed-i Hani,25186,164,33374,388
+5,Amasya Merzifon,11279,616,11937,278
+5,Aydın Çıldır,0,0,0,0
+5,Balıkesir Koca Seyit,17004,3670,15630,6013
+5,Balıkesir Merkez,0,0,0,0
+5,Batman,59098,545,75866,496
+5,Bingöl,15492,0,0,0
+5,Bursa Yenişehir,17330,4391,15082,284
+5,Çanakkale,21695,0,10318,202
+5,Çanakkale Gökçeada,0,0,0,0
+5,Denizli Çardak,37583,5600,35270,495
+5,Diyarbakır,171234,14723,196263,19806
+5,Elazığ,83104,7505,98575,7346
+5,Erzincan Yıldırım Akbulut,39131,191,35452,0
+5,Eskişehir Hasan Polatkan,0,9646,0,8455
+5,Hakkari Yüksekova Selahaddin Eyyubi,16465,0,0,0
+5,Hatay,31672,0,80304,11798
+5,Iğdır Şehit Bülent Aydın,29537,0,31776,0
+5,Isparta Süleyman Demirel,4763,1766,3965,0
+5,Kahramanmaraş,29041,0,30236,0
+5,Kapadokya,77154,1568,85044,1003
+5,Kars Harakani,48146,0,50742,0
+5,Kastamonu,4218,236,3620,0
+5,Kayseri,197942,38413,191366,33529
+5,Kocaeli Cengiz Topel,0,0,0,0
+5,Konya,66675,10775,66090,8779
+5,Malatya,70204,555,71028,378
+5,Mardin Prof. Dr. Aziz Sancar,67297,385,87931,370
+5,Muş Sultan Alparslan,44974,289,54720,334
+5,Ordu-Giresun,84188,3226,86052,2675
+5,Rize-Artvin,81766,247,115073,0
+5,Samsun Çarşamba,117445,12034,121359,13922
+5,Siirt,7087,0,0,0
+5,Sinop,9846,0,9396,0
+5,Sivas Nuri Demirağ,42746,383,41486,0
+5,Şanlıurfa GAP,88664,1362,84616,634
+5,Şırnak Şerafettin Elçi,32642,0,35265,0
+5,Tekirdağ Çorlu Atatürk,2574,0,2586,0
+5,Tokat,13534,373,16786,323
+5,Uşak,0,0,0,0
+5,Van Ferit Melen,103117,826,147176,424
+5,Zafer,3134,2989,2594,2862
+5,Zonguldak Çaycuma,2295,9067,2309,7417
+6,İstanbul Atatürk,0,0,0,0
+6,İstanbul,1755499,5428141,1545275,5574563
+6,İstanbul Sabiha Gökçen,1890572,2158713,2084198,2127911
+6,Ankara Esenboğa,880969,307786,920688,305269
+6,İzmir Adnan Menderes,629175,522488,695406,487421
+6,Antalya,629250,4331903,632017,3852676
+6,Gazipaşa Alanya,41190,67706,38588,63047
+6,Muğla Dalaman,229760,547666,237856,470693
+6,Muğla Milas-Bodrum,304993,304647,299431,279323
+6,Adana,0,0,0,0
+6,Çukurova,345078,118086,340593,92667
+6,Trabzon,281522,112198,265310,82791
+6,Erzurum,102644,1316,90376,1003
+6,Gaziantep,225206,45228,217080,41136
+6,Adıyaman,35137,294,31072,0
+6,Ağrı Ahmed-i Hani,37696,163,37886,262
+6,Amasya Merzifon,13447,739,9690,811
+6,Aydın Çıldır,0,0,0,0
+6,Balıkesir Koca Seyit,28625,6417,35448,8468
+6,Balıkesir Merkez,0,0,0,0
+6,Batman,63583,558,70893,497
+6,Bingöl,17340,0,0,0
+6,Bursa Yenişehir,17174,4687,10976,2696
+6,Çanakkale,18642,204,10167,206
+6,Çanakkale Gökçeada,0,0,0,0
+6,Denizli Çardak,33942,1533,36615,654
+6,Diyarbakır,180280,19193,191129,18246
+6,Elazığ,92625,9784,102582,8161
+6,Erzincan Yıldırım Akbulut,46274,190,40212,193
+6,Eskişehir Hasan Polatkan,0,8183,0,8549
+6,Hakkari Yüksekova Selahaddin Eyyubi,20512,0,0,0
+6,Hatay,32275,0,90295,14953
+6,Iğdır Şehit Bülent Aydın,41759,0,29868,0
+6,Isparta Süleyman Demirel,5466,882,3230,698
+6,Kahramanmaraş,31171,0,30797,0
+6,Kapadokya,74950,194,78694,570
+6,Kars Harakani,55777,0,50637,0
+6,Kastamonu,5990,238,3248,188
+6,Kayseri,188294,45090,178188,40214
+6,Kocaeli Cengiz Topel,0,0,0,0
+6,Konya,63451,15197,66806,20576
+6,Malatya,72914,1441,74086,661
+6,Mardin Prof. Dr. Aziz Sancar,77254,0,90186,164
+6,Muş Sultan Alparslan,51216,288,60919,333
+6,Ordu-Giresun,101703,5338,88002,4518
+6,Rize-Artvin,103682,2031,115341,1173
+6,Samsun Çarşamba,122538,18167,123791,16138
+6,Siirt,8469,0,0,0
+6,Sinop,10510,0,8927,0
+6,Sivas Nuri Demirağ,44204,508,43503,324
+6,Şanlıurfa GAP,88761,1335,85296,1284
+6,Şırnak Şerafettin Elçi,43383,0,35205,0
+6,Tekirdağ Çorlu Atatürk,2701,0,2658,0
+6,Tokat,14474,373,16426,323
+6,Uşak,0,0,0,0
+6,Van Ferit Melen,123686,411,150464,594
+6,Zafer,3501,2792,2315,2981
+6,Zonguldak Çaycuma,3162,11728,2461,8231
+7,İstanbul Atatürk,0,0,0,0
+7,İstanbul,1857173,6115855,1816429,6329982
+7,İstanbul Sabiha Gökçen,2047967,2350121,2081886,2407186
+7,Ankara Esenboğa,956824,364970,1023462,419877
+7,İzmir Adnan Menderes,676881,656041,770946,641116
+7,Antalya,678115,4963341,733437,4822048
+7,Gazipaşa Alanya,44348,112328,46736,96562
+7,Muğla Dalaman,285998,609374,332254,558756
+7,Muğla Milas-Bodrum,405626,353608,470631,359091
+7,Adana,0,0,0,0
+7,Çukurova,356747,137600,355971,128702
+7,Trabzon,320009,225944,305394,236757
+7,Erzurum,109997,2576,101111,1955
+7,Gaziantep,243773,42793,238804,49166
+7,Adıyaman,36377,0,34619,182
+7,Ağrı Ahmed-i Hani,35942,0,37188,0
+7,Amasya Merzifon,12224,0,11375,0
+7,Aydın Çıldır,0,0,0,0
+7,Balıkesir Koca Seyit,34126,9684,51756,14154
+7,Balıkesir Merkez,0,0,0,0
+7,Batman,65271,0,72072,0
+7,Bingöl,17429,0,0,0
+7,Bursa Yenişehir,17959,4166,11833,683
+7,Çanakkale,22849,0,9952,0
+7,Çanakkale Gökçeada,0,0,0,0
+7,Denizli Çardak,34796,1187,41057,1779
+7,Diyarbakır,185470,23161,205798,29047
+7,Elazığ,97516,9785,106703,10227
+7,Erzincan Yıldırım Akbulut,47898,0,47986,0
+7,Eskişehir Hasan Polatkan,0,12132,0,13240
+7,Hakkari Yüksekova Selahaddin Eyyubi,20173,0,0,0
+7,Hatay,31061,0,102379,17652
+7,Iğdır Şehit Bülent Aydın,39267,0,34101,0
+7,Isparta Süleyman Demirel,5084,195,3790,237
+7,Kahramanmaraş,29892,0,33417,0
+7,Kapadokya,73520,199,86370,0
+7,Kars Harakani,57260,0,57980,162
+7,Kastamonu,6357,0,4169,0
+7,Kayseri,200199,68646,205114,71536
+7,Kocaeli Cengiz Topel,0,0,0,0
+7,Konya,68937,26223,81641,36457
+7,Malatya,75476,1519,73865,1564
+7,Mardin Prof. Dr. Aziz Sancar,70422,378,85244,0
+7,Muş Sultan Alparslan,53864,0,62079,0
+7,Ordu-Giresun,109856,5722,98668,4513
+7,Rize-Artvin,111898,12302,126394,13189
+7,Samsun Çarşamba,136566,26039,143533,25703
+7,Siirt,7812,0,0,0
+7,Sinop,11949,0,11210,0
+7,Sivas Nuri Demirağ,48294,0,46948,1270
+7,Şanlıurfa GAP,88505,0,87943,0
+7,Şırnak Şerafettin Elçi,39668,0,41166,0
+7,Tekirdağ Çorlu Atatürk,2747,0,2394,0
+7,Tokat,16076,0,17970,0
+7,Uşak,0,0,0,0
+7,Van Ferit Melen,114131,181,158241,105
+7,Zafer,3334,2525,2940,2219
+7,Zonguldak Çaycuma,3660,16204,3195,16281
+8,İstanbul Atatürk,0,0,0,0
+8,İstanbul,1888846,6448120,1882925,6697516
+8,İstanbul Sabiha Gökçen,2114705,2581620,2329411,2812633
+8,Ankara Esenboğa,993444,405199,1099609,486393
+8,İzmir Adnan Menderes,734134,728454,816849,701910
+8,Antalya,733573,5220668,756612,5136990
+8,Gazipaşa Alanya,49924,90501,47693,83766
+8,Muğla Dalaman,296810,673435,371182,615622
+8,Muğla Milas-Bodrum,432387,378438,505661,386019
+8,Adana,0,0,0,0
+8,Çukurova,389323,143448,372915,134777
+8,Trabzon,348950,227618,326984,253968
+8,Erzurum,114627,1563,104901,1727
+8,Gaziantep,249154,44842,250038,53771
+8,Adıyaman,35925,0,36406,0
+8,Ağrı Ahmed-i Hani,34962,0,37624,99
+8,Amasya Merzifon,12167,0,11042,0
+8,Aydın Çıldır,0,0,0,0
+8,Balıkesir Koca Seyit,38307,11479,57110,16858
+8,Balıkesir Merkez,0,0,0,0
+8,Batman,69759,0,74828,0
+8,Bingöl,16987,0,0,0
+8,Bursa Yenişehir,18248,5719,11529,632
+8,Çanakkale,23067,0,10967,0
+8,Çanakkale Gökçeada,0,0,0,0
+8,Denizli Çardak,36962,3073,42535,184
+8,Diyarbakır,197433,27344,216658,32640
+8,Elazığ,102721,10725,109731,10612
+8,Erzincan Yıldırım Akbulut,52917,0,46746,380
+8,Eskişehir Hasan Polatkan,0,14389,0,15229
+8,Hakkari Yüksekova Selahaddin Eyyubi,19903,0,0,0
+8,Hatay,0,0,105687,16374
+8,Iğdır Şehit Bülent Aydın,38308,0,35289,0
+8,Isparta Süleyman Demirel,5028,0,3299,1877
+8,Kahramanmaraş,32877,0,36258,0
+8,Kapadokya,86051,0,96037,0
+8,Kars Harakani,54526,0,55904,1539
+8,Kastamonu,7094,0,4728,0
+8,Kayseri,215977,77846,220170,82943
+8,Kocaeli Cengiz Topel,0,0,0,0
+8,Konya,69562,21392,86339,28929
+8,Malatya,79696,1380,73636,1396
+8,Mardin Prof. Dr. Aziz Sancar,75206,0,86307,0
+8,Muş Sultan Alparslan,55611,0,65788,0
+8,Ordu-Giresun,111722,5783,106889,4922
+8,Rize-Artvin,116100,11035,130023,10934
+8,Samsun Çarşamba,140899,29476,151551,28466
+8,Siirt,8022,0,0,0
+8,Sinop,12233,0,11999,0
+8,Sivas Nuri Demirağ,49776,0,48350,1823
+8,Şanlıurfa GAP,89927,66,87435,0
+8,Şırnak Şerafettin Elçi,39693,0,39363,0
+8,Tekirdağ Çorlu Atatürk,2329,0,968,0
+8,Tokat,17794,0,18203,0
+8,Uşak,0,0,0,0
+8,Van Ferit Melen,117400,0,154539,277
+8,Zafer,3726,3795,2866,3685
+8,Zonguldak Çaycuma,3638,18294,3165,18605
+9,İstanbul Atatürk,0,0,0,0
+9,İstanbul,1667714,5975819,1631070,6222834
+9,İstanbul Sabiha Gökçen,1989246,2428349,2203910,2588317
+9,Ankara Esenboğa,939016,348768,980746,408695
+9,İzmir Adnan Menderes,696728,587981,744924,595876
+9,Antalya,634452,4497809,695492,4345788
+9,Gazipaşa Alanya,41697,72749,42150,72177
+9,Muğla Dalaman,264003,577656,321714,523235
+9,Muğla Milas-Bodrum,330719,299079,371483,306145
+9,Adana,0,0,0,0
+9,Çukurova,340813,123186,355810,113907
+9,Trabzon,297530,84526,303503,98902
+9,Erzurum,100766,1134,95642,535
+9,Gaziantep,234712,40061,230702,44248
+9,Adıyaman,32700,0,30276,0
+9,Ağrı Ahmed-i Hani,52035,0,34010,98
+9,Amasya Merzifon,11288,0,9675,0
+9,Aydın Çıldır,0,0,0,0
+9,Balıkesir Koca Seyit,27611,6430,42338,8998
+9,Balıkesir Merkez,0,0,0,0
+9,Batman,69895,0,72007,0
+9,Bingöl,15142,0,0,0
+9,Bursa Yenişehir,16325,3305,9962,478
+9,Çanakkale,21193,0,10421,0
+9,Çanakkale Gökçeada,0,0,0,0
+9,Denizli Çardak,35390,1632,40324,716
+9,Diyarbakır,187221,21061,199198,26477
+9,Elazığ,93617,8665,102876,9308
+9,Erzincan Yıldırım Akbulut,44776,0,40577,0
+9,Eskişehir Hasan Polatkan,0,7809,0,8694
+9,Hakkari Yüksekova Selahaddin Eyyubi,22814,0,0,0
+9,Hatay,64236,5245,91005,16295
+9,Iğdır Şehit Bülent Aydın,35857,0,31017,0
+9,Isparta Süleyman Demirel,4043,122,3181,2767
+9,Kahramanmaraş,30857,0,32365,0
+9,Kapadokya,81814,709,97284,858
+9,Kars Harakani,52794,0,49197,1431
+9,Kastamonu,4903,0,3256,0
+9,Kayseri,211159,53024,222543,55242
+9,Kocaeli Cengiz Topel,0,0,0,0
+9,Konya,67679,14584,75528,16584
+9,Malatya,73940,1253,71083,1464
+9,Mardin Prof. Dr. Aziz Sancar,75402,0,82955,0
+9,Muş Sultan Alparslan,81219,0,56306,0
+9,Ordu-Giresun,102056,5284,98819,4869
+9,Rize-Artvin,111947,1697,117734,143
+9,Samsun Çarşamba,127437,20941,132753,20449
+9,Siirt,7731,0,2926,0
+9,Sinop,9916,0,9038,0
+9,Sivas Nuri Demirağ,43628,0,43071,659
+9,Şanlıurfa GAP,85796,155,85314,0
+9,Şırnak Şerafettin Elçi,39794,0,36881,0
+9,Tekirdağ Çorlu Atatürk,2579,0,0,0
+9,Tokat,16220,0,16705,190
+9,Uşak,0,0,0,0
+9,Van Ferit Melen,17573,0,151096,1189
+9,Zafer,3262,1841,2456,1679
+9,Zonguldak Çaycuma,3279,13828,2610,11666
+10,İstanbul Atatürk,0,0,0,0
+10,İstanbul,1556036,6066295,1437823,6028876
+10,İstanbul Sabiha Gökçen,1879022,2562092,2026612,2663126
+10,Ankara Esenboğa,873492,337790,874600,382235
+10,İzmir Adnan Menderes,671850,516807,691436,519383
+10,Antalya,623866,4357770,675417,4017327
+10,Gazipaşa Alanya,41423,70467,35792,56056
+10,Muğla Dalaman,193896,456298,203743,408934
+10,Muğla Milas-Bodrum,208478,199416,208542,189233
+10,Adana,0,0,0,0
+10,Çukurova,343298,112901,343476,95727
+10,Trabzon,253812,38526,266730,40374
+10,Erzurum,102365,1403,92926,318
+10,Gaziantep,236614,37104,224448,39912
+10,Adıyaman,30730,0,29286,0
+10,Ağrı Ahmed-i Hani,42523,284,31573,93
+10,Amasya Merzifon,10899,713,10545,363
+10,Aydın Çıldır,0,0,0,0
+10,Balıkesir Koca Seyit,18631,2587,21610,4147
+10,Balıkesir Merkez,0,0,0,0
+10,Batman,67640,0,68408,0
+10,Bingöl,14992,0,0,0
+10,Bursa Yenişehir,15711,3147,10562,544
+10,Çanakkale,20143,0,9949,194
+10,Çanakkale Gökçeada,0,0,0,0
+10,Denizli Çardak,36839,949,37621,930
+10,Diyarbakır,183604,19479,187080,22093
+10,Elazığ,90019,7296,90200,7113
+10,Erzincan Yıldırım Akbulut,40435,0,36515,0
+10,Eskişehir Hasan Polatkan,0,6990,0,7732
+10,Hakkari Yüksekova Selahaddin Eyyubi,18556,0,0,0
+10,Hatay,67192,6670,86557,14058
+10,Iğdır Şehit Bülent Aydın,33242,0,27839,0
+10,Isparta Süleyman Demirel,5229,194,3297,261
+10,Kahramanmaraş,29595,0,29207,184
+10,Kapadokya,82489,1666,86754,1792
+10,Kars Harakani,48856,0,47828,1275
+10,Kastamonu,4733,0,2639,0
+10,Kayseri,214229,42928,220301,42306
+10,Kocaeli Cengiz Topel,0,56,0,95
+10,Konya,66236,13840,69184,13213
+10,Malatya,69559,1169,66855,1112
+10,Mardin Prof. Dr. Aziz Sancar,76891,183,85764,552
+10,Muş Sultan Alparslan,83738,0,46349,0
+10,Ordu-Giresun,96786,3694,95065,3662
+10,Rize-Artvin,106140,0,107260,0
+10,Samsun Çarşamba,124419,16328,124490,14031
+10,Siirt,4436,0,4328,0
+10,Sinop,9656,0,8066,0
+10,Sivas Nuri Demirağ,42466,472,43334,667
+10,Şanlıurfa GAP,87469,870,86736,908
+10,Şırnak Şerafettin Elçi,36168,0,32889,0
+10,Tekirdağ Çorlu Atatürk,2636,152,0,0
+10,Tokat,15444,171,15761,374
+10,Uşak,0,0,0,0
+10,Van Ferit Melen,0,0,133810,668
+10,Zafer,3222,2169,2577,1787
+10,Zonguldak Çaycuma,2577,10631,2151,7972
+11,İstanbul Atatürk,0,0,0,0
+11,İstanbul,1396678,5516340,1231073,5300455
+11,İstanbul Sabiha Gökçen,1758770,2387785,1935942,2405114
+11,Ankara Esenboğa,843262,289704,813768,312617
+11,İzmir Adnan Menderes,671727,284372,664795,277982
+11,Antalya,584326,1181087,668296,924575
+11,Gazipaşa Alanya,30619,19536,30172,16162
+11,Muğla Dalaman,92041,47521,99707,30429
+11,Muğla Milas-Bodrum,111812,10992,113475,3771
+11,Adana,0,0,0,0
+11,Çukurova,354123,96673,367392,79533
+11,Trabzon,240765,18147,236743,16632
+11,Erzurum,110885,752,98410,2108
+11,Gaziantep,214646,35983,220169,37520
+11,Adıyaman,32005,0,27726,707
+11,Ağrı Ahmed-i Hani,34606,164,27465,365
+11,Amasya Merzifon,11341,2655,9404,4255
+11,Aydın Çıldır,0,0,0,0
+11,Balıkesir Koca Seyit,11311,1941,10499,3415
+11,Balıkesir Merkez,0,0,0,0
+11,Batman,63505,0,67295,724
+11,Bingöl,16812,186,0,0
+11,Bursa Yenişehir,14496,3932,10448,3749
+11,Çanakkale,9663,1065,8613,612
+11,Çanakkale Gökçeada,0,0,0,0
+11,Denizli Çardak,39933,3238,36070,2380
+11,Diyarbakır,192418,16044,175414,22529
+11,Elazığ,86334,5091,93532,4675
+11,Erzincan Yıldırım Akbulut,33298,384,32500,990
+11,Eskişehir Hasan Polatkan,0,8323,0,7921
+11,Hakkari Yüksekova Selahaddin Eyyubi,12354,0,0,0
+11,Hatay,66235,6927,79598,13828
+11,Iğdır Şehit Bülent Aydın,30251,0,25056,0
+11,Isparta Süleyman Demirel,5021,1134,3362,882
+11,Kahramanmaraş,27369,1141,27305,1370
+11,Kapadokya,52354,424,46427,340
+11,Kars Harakani,51805,302,53454,640
+11,Kastamonu,4445,1031,3031,1607
+11,Kayseri,185653,32734,191689,31094
+11,Kocaeli Cengiz Topel,0,859,92,1347
+11,Konya,68454,15662,70241,16872
+11,Malatya,72166,866,70575,763
+11,Mardin Prof. Dr. Aziz Sancar,78291,688,83486,1209
+11,Muş Sultan Alparslan,69500,695,48414,180
+11,Ordu-Giresun,96404,1877,92054,1238
+11,Rize-Artvin,99761,0,97069,301
+11,Samsun Çarşamba,122612,12074,124831,11297
+11,Siirt,0,0,4072,0
+11,Sinop,9653,240,7637,336
+11,Sivas Nuri Demirağ,39992,999,40570,2790
+11,Şanlıurfa GAP,94729,2064,80865,4098
+11,Şırnak Şerafettin Elçi,33876,241,28736,358
+11,Tekirdağ Çorlu Atatürk,2288,0,0,0
+11,Tokat,12937,1669,14082,1598
+11,Uşak,0,0,0,0
+11,Van Ferit Melen,36431,396,121102,1844
+11,Zafer,3832,4322,2735,7227
+11,Zonguldak Çaycuma,2590,6128,2396,5654

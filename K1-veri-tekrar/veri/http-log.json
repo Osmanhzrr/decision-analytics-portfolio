@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://huggingface.co/datasets/tugrulkaya/turkish-news-headlines",
+    "status": 200,
+    "redirects": 0,
+    "retrieved_at": "2026-12-16T15:32:02.299492+00:00",
+    "file": "card.html",
+    "url_origin": "search result",
+    "bytes": 532707,
+    "sha256": "6a7c41a4b150a6d98371f674100afe8e49d376f6e2354691ff6d7ac895741fe0"
+  },
+  {
+    "url": "https://huggingface.co/datasets/tugrulkaya/turkish-news-headlines/resolve/main/README.md",
+    "status": 200,
+    "redirects": 1,
+    "retrieved_at": "2026-12-16T15:32:02.624836+00:00",
+    "file": "README-source.md",
+    "url_origin": "URL tahmini: resolve template + known repository path",
+    "bytes": 3132,
+    "sha256": "25544d45e3d8425bc40ef15b7b996f4f9bf42312144f2c6ae254dbcdff5d7eb7"
+  },
+  {
+    "url": "https://huggingface.co/datasets/tugrulkaya/turkish-news-headlines/resolve/main/data/test-00000-of-00001.parquet",
+    "status": 200,
+    "redirects": 1,
+    "retrieved_at": "2026-12-16T15:32:03.356407+00:00",
+    "file": "news-test.parquet",
+    "url_origin": "URL tahmini: resolve template + known repository path",
+    "bytes": 4937,
+    "sha256": "a662a74af08e84a3a7f9c0f42c54759716c5ce1ef1be7b8311aee0f22301a859"
+  },
+  {
+    "url": "https://huggingface.co/datasets/tugrulkaya/turkish-news-headlines/resolve/main/data/validation-00000-of-00001.parquet",
+    "status": 200,
+    "redirects": 1,
+    "retrieved_at": "2026-12-16T15:32:03.701506+00:00",
+    "file": "news-validation.parquet",
+    "url_origin": "URL tahmini: resolve template + known repository path",
+    "bytes": 4877,
+    "sha256": "483add539e02171e94c4d2c7cf1967f9b834e1d557e6910cd37a97a6c7c5aeb1"
+  }
+]

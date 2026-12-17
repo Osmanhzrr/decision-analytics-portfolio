@@ -1,0 +1,46 @@
+normalized,headline,category,split,rows
+5g teknolojisi yaygınlaşıyor,5G teknolojisi yaygınlaşıyor,teknoloji,test,16
+5g teknolojisi yaygınlaşıyor,5G teknolojisi yaygınlaşıyor,teknoloji,train,73
+5g teknolojisi yaygınlaşıyor,5G teknolojisi yaygınlaşıyor,teknoloji,validation,11
+aşı çalışmaları devam ediyor,Aşı çalışmaları devam ediyor,sağlık,test,16
+aşı çalışmaları devam ediyor,Aşı çalışmaları devam ediyor,sağlık,train,62
+aşı çalışmaları devam ediyor,Aşı çalışmaları devam ediyor,sağlık,validation,22
+cumhurbaşkanı toplantı gerçekleştirdi,Cumhurbaşkanı toplantı gerçekleştirdi,politika,test,18
+cumhurbaşkanı toplantı gerçekleştirdi,Cumhurbaşkanı toplantı gerçekleştirdi,politika,train,71
+cumhurbaşkanı toplantı gerçekleştirdi,Cumhurbaşkanı toplantı gerçekleştirdi,politika,validation,11
+dolar kuru yükselişte,Dolar kuru yükselişte,ekonomi,test,19
+dolar kuru yükselişte,Dolar kuru yükselişte,ekonomi,train,67
+dolar kuru yükselişte,Dolar kuru yükselişte,ekonomi,validation,14
+enflasyon rakamları beklentilerin üzerinde,Enflasyon rakamları beklentilerin üzerinde,ekonomi,test,7
+enflasyon rakamları beklentilerin üzerinde,Enflasyon rakamları beklentilerin üzerinde,ekonomi,train,73
+enflasyon rakamları beklentilerin üzerinde,Enflasyon rakamları beklentilerin üzerinde,ekonomi,validation,20
+galatasaray derbide galip geldi,Galatasaray derbide galip geldi,spor,test,16
+galatasaray derbide galip geldi,Galatasaray derbide galip geldi,spor,train,67
+galatasaray derbide galip geldi,Galatasaray derbide galip geldi,spor,validation,17
+hastanelere yeni tıbbi cihazlar alındı,Hastanelere yeni tıbbi cihazlar alındı,sağlık,test,14
+hastanelere yeni tıbbi cihazlar alındı,Hastanelere yeni tıbbi cihazlar alındı,sağlık,train,73
+hastanelere yeni tıbbi cihazlar alındı,Hastanelere yeni tıbbi cihazlar alındı,sağlık,validation,13
+meclis önemli tasarıyı görüşüyor,Meclis önemli tasarıyı görüşüyor,politika,test,13
+meclis önemli tasarıyı görüşüyor,Meclis önemli tasarıyı görüşüyor,politika,train,71
+meclis önemli tasarıyı görüşüyor,Meclis önemli tasarıyı görüşüyor,politika,validation,16
+merkez bankası faiz kararını açıkladı,Merkez Bankası faiz kararını açıkladı,ekonomi,test,19
+merkez bankası faiz kararını açıkladı,Merkez Bankası faiz kararını açıkladı,ekonomi,train,70
+merkez bankası faiz kararını açıkladı,Merkez Bankası faiz kararını açıkladı,ekonomi,validation,11
+milli takım kritik maçı kazandı,Milli takım kritik maçı kazandı,spor,test,15
+milli takım kritik maçı kazandı,Milli takım kritik maçı kazandı,spor,train,70
+milli takım kritik maçı kazandı,Milli takım kritik maçı kazandı,spor,validation,15
+sağlık bakanlığı yeni tedavi yöntemini açıkladı,Sağlık Bakanlığı yeni tedavi yöntemini açıkladı,sağlık,test,15
+sağlık bakanlığı yeni tedavi yöntemini açıkladı,Sağlık Bakanlığı yeni tedavi yöntemini açıkladı,sağlık,train,75
+sağlık bakanlığı yeni tedavi yöntemini açıkladı,Sağlık Bakanlığı yeni tedavi yöntemini açıkladı,sağlık,validation,10
+transfer sezonu hareketli geçiyor,Transfer sezonu hareketli geçiyor,spor,test,14
+transfer sezonu hareketli geçiyor,Transfer sezonu hareketli geçiyor,spor,train,73
+transfer sezonu hareketli geçiyor,Transfer sezonu hareketli geçiyor,spor,validation,13
+yapay zeka teknolojileri hızla gelişiyor,Yapay zeka teknolojileri hızla gelişiyor,teknoloji,test,18
+yapay zeka teknolojileri hızla gelişiyor,Yapay zeka teknolojileri hızla gelişiyor,teknoloji,train,66
+yapay zeka teknolojileri hızla gelişiyor,Yapay zeka teknolojileri hızla gelişiyor,teknoloji,validation,16
+yeni akıllı telefon modeli tanıtıldı,Yeni akıllı telefon modeli tanıtıldı,teknoloji,test,11
+yeni akıllı telefon modeli tanıtıldı,Yeni akıllı telefon modeli tanıtıldı,teknoloji,train,71
+yeni akıllı telefon modeli tanıtıldı,Yeni akıllı telefon modeli tanıtıldı,teknoloji,validation,18
+yeni reform paketi açıklandı,Yeni reform paketi açıklandı,politika,test,14
+yeni reform paketi açıklandı,Yeni reform paketi açıklandı,politika,train,68
+yeni reform paketi açıklandı,Yeni reform paketi açıklandı,politika,validation,18

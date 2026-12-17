@@ -1,0 +1,14 @@
+{
+  "all_deliverables": true,
+  "confusion_matrix_matches_exports": true,
+  "uncertainty_200_errors_match_exports": true,
+  "random_mean_matches_draws": true,
+  "raw_accounting": true,
+  "raw_sha_matches_download": true,
+  "readme_25_to_45_lines": true,
+  "case_word_limits": true,
+  "dashboard_no_external_resources": true,
+  "three_themes_two_examples": true,
+  "training_test_hashes_disjoint": true,
+  "bootstrap_positive_lower_bound": true
+}

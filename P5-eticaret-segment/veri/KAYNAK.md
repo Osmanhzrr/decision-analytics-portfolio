@@ -1,0 +1,9 @@
+# Veri kaynakları
+
+Kurum: Eurostat. İndirme zamanı HTTP günlüğünde yerel saatle kayıtlı. Kullanım: Eurostat yeniden kullanım politikasına tabi; kaynak atfı verilir, üçüncü taraf istisnaları saklıdır. Lisans sayfası bu koşuda ayrıca doğrulanmadı.
+
+- `shopping.json`: sayfa https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table (standart tablo yolu; URL tahmini); doğrudan URL https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ib20?lang=EN&geo=TR&geo=EU27_2020&unit=PC_IND&indic_is=I_BLT12&sinceTimePeriod=2022 (belgeli endpoint ile oluşturuldu; URL tahmini, HTTP ile doğrulandı); indirme 2026-12-16T18:43:21.400651; SHA256 10a56fe4574f310afcff026aaa956e523ef8a53017cdb021c61d13171340ca39
+- `population.json`: sayfa https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table (standart tablo yolu; URL tahmini); doğrudan URL https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=EN&geo=TR&sex=T&unit=NR&sinceTimePeriod=2022 (belgeli endpoint ile oluşturuldu; URL tahmini, HTTP ile doğrulandı); indirme 2026-12-16T18:43:22.115517; SHA256 a56ad7b3bc490a2e86a84679932737541590eb32100eea9bdf691e26e34aadfc
+- `categories.json`: sayfa https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ibgs/default/table (standart tablo yolu; URL tahmini); doğrudan URL https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ibgs?lang=EN&geo=TR&geo=EU27_2020&unit=PC_IND&ind_type=IND_TOTAL&sinceTimePeriod=2022 (belgeli endpoint ile oluşturuldu; URL tahmini, HTTP ile doğrulandı); indirme 2026-12-16T18:43:22.879790; SHA256 41335fc9bd4a1a9267988e258dd092475b044afc5c28a50cfbc1081dab1516c8
+
+Alışveriş: I_BLT12, PC_IND, son on iki ay; nüfus: demo_pjan, NR, sex=T, tek yaşlar, yıl başı. Kategoriler: PC_IND, IND_TOTAL, son üç ay. JSON-stat seyrek boş hücreler eksiktir; sıfır değildir. http-log.json indirme izidir, analiz girdisi değildir.

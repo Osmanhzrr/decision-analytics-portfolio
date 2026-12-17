@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-16",
+  "scope": "DHMİ Ocak–Kasım karşılaştırmalarıyla üç Anadolu meydanı için dış hat fizibilitesi/pazarlama önceliği; mevcut direkt hat örneği kontrolü.",
+  "primary_exec_command_calls": 14,
+  "worker_exec_command_calls": 2,
+  "total_exec_command_calls": 16,
+  "apply_patch_calls": 9,
+  "failed_patch_calls": 1,
+  "web_calls": 7,
+  "web_calls_containing_search": 6,
+  "search_queries": 17,
+  "python_http_requests": 2,
+  "view_image_calls": 2,
+  "worker_agents": 1,
+  "counting_rule": "Komut sayısı exec_command çağrısıdır; son kabul ve tekrar üretim kontrolünü de içerir. Aynı shell içindeki Python alt süreçleri ayrı tool çağrısı sayılmaz. functions.exec orkestrasyon kabı ayrı sayılmadı. Web HTTP iç istek sayısı görünmez; HTTP sayısı yalnız açık Python istekleridir.",
+  "failures": [
+    "Kaynak araştırma işçisinin ilk shell komutu PowerShell alıntılama hatasıyla başarısız; düzeltilen komut çalıştı.",
+    "Ana veri hattı ilk koşuda ad eşleştirme denetiminde durdu; Şanlıurfa GAP/Gap açık alias düzeltmesiyle geçti.",
+    "Bir apply_patch beklenen bağlamı bulamadı; dosyaya değişiklik uygulamadı, daha dar yama başarılı oldu.",
+    "Uzun PowerShell inline kabul komutu yalnız alt süreç çıktısı üretti; son doğrulama güvenilir biçimde analiz/kontrol.py dosyasına taşındı."
+  ],
+  "qa_status": "Yerel veri ve teslim kontrolleri uygulandı; bağımsız Sonnet QA ve insanın nihai karar onayı bekliyor.",
+  "no_actions": "Git commit/push, klasör dışına yazma, indirilmiş kod çalıştırma veya kurum adına işlem yapılmadı."
+}

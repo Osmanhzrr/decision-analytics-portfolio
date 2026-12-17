@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://archive.ics.uci.edu/static/public/769/turkish+user+review+dataset.zip",
+    "status": 200,
+    "bytes": 7497900,
+    "sha256": "34edb4e14ae2fbea0ecce0c31d9830d2361bb4adc5db25258be6a20ff6242142",
+    "utc": "2026-12-16T15:31:44.575042+00:00",
+    "redirects": 0
+  },
+  {
+    "url": "https://huggingface.co/datasets/We-Bears/Turkish-Review-Sentiment-Data/resolve/main/README.md",
+    "status": 200,
+    "bytes": 2855,
+    "sha256": "e7fab8c38e380c61f215fc3fa6416f0e4a86e3ac35ed1fdaa06fda22723e897e",
+    "utc": "2026-12-16T15:31:55.184570+00:00",
+    "redirects": 1
+  },
+  {
+    "url": "https://huggingface.co/datasets/We-Bears/Turkish-Review-Sentiment-Data/resolve/main/Turkish-Review-Sentiment-Data.csv",
+    "status": 200,
+    "bytes": 9071589,
+    "sha256": "6bfe241729718ce142c995064c0ee2194f470a5dd881f202f1588d7246c7a95b",
+    "utc": "2026-12-16T15:31:55.995959+00:00",
+    "redirects": 1
+  },
+  {
+    "url": "https://archive.ics.uci.edu/dataset/769/turkish+user+review+dataset",
+    "status": 200,
+    "bytes": 85039,
+    "sha256": "1b183d18df3b43ee5c94d4f46b174ab3beb96bdab3adc0f03a2304cd2326ddc7",
+    "utc": "2026-12-16T15:37:06.488508+00:00",
+    "redirects": 0
+  }
+]

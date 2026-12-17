@@ -1,0 +1,196 @@
+tarih,model,ajan,is_turu,sonuc,duzeltme,hata
+2026-11-02,opus x2,general-purpose,ozetleme,✅,hayır,-
+2026-10-27,sonnet x2,uygulayici-sonnet,vault-tarama,✅,hayır,-
+2026-10-27,sonnet x6,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-27,sonnet x1,uygulayici-sonnet,web-arastirma,⚠️,hayır,erişim
+2026-10-27,sonnet x1,uygulayici-sonnet,web-arastirma,⚠️,evet,erişim
+2026-10-27,sonnet x1,uygulayici-sonnet,web-arastirma,❌,evet,model
+2026-10-27,sonnet x1,uygulayici-sonnet,web-arastirma,⚠️,hayır,model
+2026-10-27,sonnet x5,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-27,sonnet x1,uygulayici-sonnet,sentez,⚠️,evet,model
+2026-10-27,sonnet x5,uygulayici-sonnet,sentez,✅,hayır,-
+2026-10-27,sonnet x2,uygulayici-sonnet,denetim,✅,hayır,-
+2026-12-15,gpt-6.1-sol,codex-ajan,web-arastirma,✅,hayır,-
+2026-12-15,gemini-4-neon-high,agy,web-arastirma,⚠️,evet,model
+2026-12-15,sonnet x5,uygulayici-sonnet,web-arastirma,✅,hayır,erişim
+2026-11-06,luna x4,codex-ajan,denetim,❌,hayır,model
+2026-11-06,luna x1,codex-ajan,denetim,✅,hayır,-
+2026-11-06,sol x2,codex-ajan,denetim,✅,hayır,-
+2026-11-06,haiku x6,claude-p,kod,✅,hayır,-
+2026-11-06,sonnet x2,claude-p,kod,✅,hayır,-
+2026-11-06,luna x7,codex-ajan,kod,✅,hayır,-
+2026-11-06,terra x3,codex-ajan,kod,✅,hayır,-
+2026-11-06,sol x3,codex-ajan,kod,✅,hayır,-
+2026-11-06,luna x3,codex-ajan,web-arastirma,✅,hayır,-
+2026-11-06,terra x1,codex-ajan,web-arastirma,✅,hayır,-
+2026-11-06,sol x2,codex-ajan,web-arastirma,✅,hayır,-
+2026-11-06,"sol x1, luna x1",codex-ajan,denetim,⚠️,hayır,erişim
+2026-10-26,haiku x4,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-12-03,sonnet x3,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-31,sonnet x4,uygulayici-sonnet,web-arastirma,✅,evet,erişim
+2026-10-31,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-12-15,opus,general-purpose,sentez,✅,hayır,-
+2026-10-30,haiku x1,isci-haiku,vault-tarama,✅,hayır,-
+2026-12-11,terra x2,codex-ajan,ozetleme,✅,hayır,-
+2026-11-06,luna x4,codex-ajan,kod,✅,hayır,-
+2026-11-06,terra,codex-ajan,kod,✅,hayır,-
+2026-11-06,haiku x2,general-purpose,kod,✅,hayır,-
+2026-10-30,sonnet x1,uygulayici-sonnet,ozetleme,✅,evet,model
+2026-11-03,haiku x4,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-11-03,sonnet x1,uygulayici-sonnet,sentez,⚠️,evet,model
+2026-11-03,sonnet x1,uygulayici-sonnet,denetim,✅,hayır,-
+2026-10-30,sonnet x1,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-30,sonnet x2,uygulayici-sonnet,kod,✅,evet,brief
+2026-11-06,sonnet x2,uygulayici-sonnet,ozetleme,✅,hayır,-
+2026-10-26,sonnet x3,uygulayici-sonnet,web-arastirma,✅,hayır,erişim
+2026-11-28,sonnet,uygulayici-sonnet,kod,✅,hayır,-
+2026-10-26,opus x4,general-purpose,web-arastirma,✅,hayır,erişim
+2026-11-22,gpt-6.2-sol,codex-ajan,web-arastirma,✅,hayır,-
+2026-11-25,web-fetch x3,web-fetch,web-arastirma,⚠️,evet,erişim
+2026-11-22,sonnet,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-22,luna,codex-ajan,web-arastirma,⚠️,hayır,erişim
+2026-11-22,sonnet x3,uygulayici-sonnet,web-arastirma+kod,✅,evet,-
+2026-12-09,sonnet,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-02,opus x5,general-purpose,ozetleme,✅,hayır,-
+2026-10-25,sonnet x4,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-12-01,haiku x1,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-11-02,sonnet x2,uygulayici-sonnet,ozetleme,✅,hayır,-
+2026-11-06,opus,general-purpose,sentez,⚠️,evet,model
+2026-12-01,haiku x4,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-12-01,sonnet,uygulayici-sonnet,sentez,⚠️,evet,model
+2026-12-01,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-12-15,haiku x4,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-12-15,haiku x3,web-fetch,denetim,✅,hayır,-
+2026-12-15,sonnet,uygulayici-sonnet (danışman),sentez,⚠️,evet,model
+2026-12-15,sonnet,uygulayici-sonnet (eleştirmen),denetim,✅,hayır,-
+2026-12-11,sonnet x2,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-23,sonnet x3,uygulayici-sonnet,web-arastirma,⚠️,evet,erişim
+2026-10-23,sonnet x1,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-23,sonnet x1,uygulayici-sonnet,denetim,✅,evet,model
+2026-12-07,opus,general-purpose,kod,✅,hayır,-
+2026-12-07,sonnet x2,uygulayici-sonnet,kod,⚠️,hayır,erişim
+2026-10-25,sonnet x4,uygulayici-sonnet,web-arastirma,⚠️,hayır,erişim
+2026-11-29,sonnet x1,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-29,haiku x1,isci-haiku,vault-tarama,✅,hayır,-
+2026-11-25,sonnet,uygulayici-sonnet,sentez,⚠️,evet,model
+2026-11-25,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-11-06,sonnet,uygulayici-sonnet,kod,⚠️,evet,model
+2026-11-06,sonnet,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-06,sonnet,uygulayici-sonnet,sentez,✅,hayır,-
+2026-11-06,sonnet,uygulayici-sonnet,web-arastirma,⚠️,evet,erişim
+2026-11-06,sonnet,web-fetch,denetim,✅,hayır,-
+2026-11-29,gemini-4-neon-high x2,agy,web-arastirma,⚠️,hayır,erişim
+2026-10-26,sonnet x1,uygulayici-sonnet,kod,✅,hayır,-
+2026-11-22,gpt-6.2-sol,codex-ajan,web-arastirma,✅,evet,brief
+2026-11-22,gpt-6-luna x2,codex-ajan,web-arastirma,⚠️,evet,brief
+2026-12-11,gemini-4-neon-medium x2,agy,denetim,⚠️,evet,erişim
+2026-12-11,sonnet x2,web-fetch,denetim,⚠️,evet,erişim
+2026-11-28,sonnet,uygulayici-sonnet,kod,⚠️,hayır,-
+2026-12-11,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-12-15,sonnet x2,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-16,sonnet x3,uygulayici-sonnet,vault-tarama,✅,hayır,-
+2026-11-16,sonnet x4,uygulayici-sonnet,kod,⚠️,evet,brief
+2026-11-15,sonnet x2,uygulayici-sonnet,kod,✅,evet,brief
+2026-10-27,sonnet x1,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-12-06,sonnet x3,uygulayici-sonnet,web-arastirma,✅,evet,brief
+2026-12-06,sonnet x2,uygulayici-sonnet,sentez,⚠️,evet,model
+2026-12-12,sonnet x4,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-12-08,sonnet x2,uygulayici-sonnet,kod,✅,hayır,-
+2026-10-25,sonnet x1,uygulayici-sonnet,web-arastirma,⚠️,hayır,erişim
+2026-11-01,sonnet x3,uygulayici-sonnet,web-arastirma,⚠️,hayır,erişim
+2026-11-01,sonnet x1,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-06,sonnet x2,uygulayici-sonnet,ozetleme,✅,hayır,-
+2026-11-29,sonnet x1,uygulayici-sonnet,kod,✅,evet,model
+2026-12-09,sonnet,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-30,sonnet x4,uygulayici-sonnet,denetim,✅,hayır,-
+2026-12-01,haiku x2,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-12-11,sol6.2,codex-ajan,web-arastirma,✅,hayır,-
+2026-12-11,gemini-4-neon-high,agy,web-arastirma,⚠️,hayır,-
+2026-12-12,sonnet,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-12-12,sol6.2 x2,codex-ajan,web-arastirma,✅,hayır,-
+2026-12-12,gemini-4-neon-high,agy,sentez,✅,hayır,-
+2026-12-11,sonnet x4,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-12-01,haiku x4,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-11-25,haiku x4,isci-haiku,web-arastirma,⚠️,evet,erişim
+2026-11-25,web-fetch,web-fetch,denetim,✅,hayır,-
+2026-12-07,sonnet,uygulayici-sonnet,kod,✅,hayır,-
+2026-12-07,sonnet,uygulayici-sonnet,sentez,✅,hayır,-
+2026-10-30,sonnet x4,uygulayici-sonnet,denetim,✅,hayır,-
+2026-10-30,sonnet x6,uygulayici-sonnet,sentez,✅,hayır,-
+2026-11-12,sonnet x3,uygulayici-sonnet,vault-tarama+web-arastirma,✅,hayır,-
+2026-11-12,haiku,isci-haiku,vault-tarama,✅,hayır,-
+2026-11-12,sonnet,uygulayici-sonnet,kod,✅,hayır,-
+2026-11-29,sonnet x1,uygulayici-sonnet,kod,⚠️,hayır,erişim
+2026-12-09,sonnet,uygulayici-sonnet,web-arastirma,⚠️,evet,model
+2026-12-08,sonnet,uygulayici-sonnet,web-arastirma,✅,hayır,erişim
+2026-12-09,opus,general-purpose,sentez,✅,hayır,brief
+2026-12-12,gemini-4-neon-high x8,agy,denetim,✅,hayır,-
+2026-11-09,opus x4,general-purpose,denetim,✅,hayır,erişim
+2026-11-06,sonnet x4,uygulayici-sonnet,ozetleme,⚠️,evet,model
+2026-11-06,sonnet x1,uygulayici-sonnet,ozetleme,❌,hayır,-
+2026-11-10,haiku x4,isci-haiku,web-arastirma,⚠️,evet,erişim
+2026-11-10,sonnet,uygulayici-sonnet,sentez,⚠️,evet,model
+2026-11-10,sonnet,uygulayici-sonnet,denetim,⚠️,evet,model
+2026-12-07,sonnet x2,uygulayici-sonnet,sentez,✅,hayır,-
+2026-10-31,sonnet x5,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-31,sonnet,uygulayici-sonnet,web-arastirma,⚠️,evet,model
+2026-10-31,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-11-17,haiku x4,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-11-17,sonnet,uygulayici-sonnet,sentez,⚠️,evet,model
+2026-11-17,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-10-26,haiku x4,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-10-26,sonnet x1,uygulayici-sonnet,sentez,⚠️,evet,model
+2026-10-26,sonnet x1,uygulayici-sonnet,denetim,✅,hayır,-
+2026-11-06,haiku x3,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-11-06,haiku,web-fetch,web-arastirma,⚠️,hayır,erişim
+2026-11-06,sonnet,uygulayici-sonnet,kod,✅,hayır,-
+2026-11-06,sol,codex-ajan,kod,✅,hayır,-
+2026-11-06,terra,codex-ajan,kod,✅,hayır,-
+2026-11-06,luna,codex-ajan,kod,✅,hayır,-
+2026-11-06,sol,codex-ajan,denetim,✅,hayır,-
+2026-11-28,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-11-09,opus x4,general-purpose,denetim,✅,hayır,erişim
+2026-12-11,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-10-31,sonnet,uygulayici-sonnet,web-arastirma,⚠️,evet,model
+2026-10-31,sonnet x2,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-20,opus,ana-oturum,kod,✅,hayır,-
+2026-10-24,sonnet x3,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-22,sol6.2,codex-ajan,web-arastirma,✅,hayır,-
+2026-11-22,luna,codex-ajan,denetim,✅,hayır,erişim
+2026-11-22,sonnet,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-06,haiku,web-fetch,web-arastirma,✅,hayır,-
+2026-11-01,sonnet x3,uygulayici-sonnet,denetim,✅,evet,model
+2026-10-31,sonnet x5,uygulayici-sonnet,web-arastirma,⚠️,hayır,-
+2026-12-07,sonnet,uygulayici-sonnet,web-arastirma,⚠️,hayır,-
+2026-12-07,sonnet,uygulayici-sonnet,kod,❌,hayır,erişim
+2026-12-12,sol6.2 x2,codex-ajan,web-arastirma,✅,hayır,-
+2026-12-12,gemini-4-neon-high,agy,sentez,⚠️,evet,model
+2026-12-12,gpt-image (codex-gorsel) x5,codex_image.py,gorsel,✅,hayır,-
+2026-10-26,sonnet x4,uygulayici-sonnet,ozetleme,✅,hayır,-
+2026-10-26,haiku,isci-haiku,vault-tarama,✅,hayır,-
+2026-12-07,opus,general-purpose,ozetleme,✅,hayır,-
+2026-12-07,sonnet,uygulayici-sonnet,denetim,✅,hayır,-
+2026-10-30,sonnet x6,uygulayici-sonnet,sentez,✅,hayır,-
+2026-10-30,sonnet x1,uygulayici-sonnet,kod,✅,hayır,-
+2026-10-31,sonnet,uygulayici-sonnet,sentez,✅,hayır,-
+2026-12-07,sonnet,uygulayici-sonnet,sentez,✅,hayır,-
+2026-12-08,haiku x4,isci-haiku,web-arastirma,⚠️,hayır,erişim
+2026-12-08,sonnet x2,uygulayici-sonnet,sentez,✅,evet,model
+2026-11-22,sonnet,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-22,codex-gorsel x4,codex_image.py,gorsel,✅,hayır,-
+2026-11-01,sonnet x1,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-11-01,sonnet x4,uygulayici-sonnet,denetim,✅,hayır,-
+2026-12-11,luna,codex-ajan,web-arastirma,⚠️,hayır,-
+2026-12-07,sonnet,uygulayici-sonnet,web-arastirma,⚠️,hayır,brief
+2026-12-07,sol6.2,codex-ajan,kod,✅,hayır,-
+2026-11-16,sonnet,uygulayici-sonnet,kod,✅,evet,model
+2026-11-06,sonnet,uygulayici-sonnet,vault-tarama,⚠️,evet,model
+2026-11-29,sonnet x1,uygulayici-sonnet,kod,✅,evet,model
+2026-12-11,sol6.2,codex-ajan,web-arastirma,✅,hayır,-
+2026-10-25,sonnet x2,uygulayici-sonnet,web-arastirma,✅,hayır,-
+2026-10-25,sonnet x1,uygulayici-sonnet,web-arastirma,⚠️,hayır,- (sürüyor)
+2026-11-09,sonnet,uygulayici-sonnet,kod,✅,hayır,-
+2026-10-30,sonnet x1,uygulayici-sonnet,vault-tarama,✅,hayır,-
+2026-11-10,opus,general-purpose,kod,✅,hayır,-
+2026-12-12,sol6.2,codex-ajan,web-arastirma,✅,hayır,-
+2026-12-15,gpt-6.1-sol,codex-ajan,web-arastirma,⚠️,evet,brief

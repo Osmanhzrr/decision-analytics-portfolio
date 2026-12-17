@@ -1,0 +1,1823 @@
+{
+  "source_rows": {
+    "runs": 1428,
+    "quality": 195
+  },
+  "source_columns": {
+    "runs": 13,
+    "quality": 7
+  },
+  "period": {
+    "runs_start": "2026-10-01",
+    "runs_end": "2026-12-15",
+    "quality_start": "2026-10-20",
+    "quality_end": "2026-12-15"
+  },
+  "cutoff": "2026-11-06",
+  "threshold": 0.8,
+  "min_cell_n": 5,
+  "confidence": 0.95,
+  "total_tokens": 11214973670,
+  "main_tokens": 5911358458,
+  "main_share": 0.5270951704338687,
+  "opus_main_share": 0.510196861300344,
+  "all_opus_share": 0.7360611397672591,
+  "token_components": {
+    "input_tokens": 112510,
+    "cache_creation_tokens": 355502231,
+    "cache_read_tokens": 10805851905,
+    "output_tokens": 53507024
+  },
+  "kind_counts": {
+    "main": 426,
+    "sub": 1002
+  },
+  "quality_success": 132,
+  "quality_rate": 0.676923076923077,
+  "quality_results": {
+    "✅": 132,
+    "⚠️": 59,
+    "❌": 4
+  },
+  "error_types": {
+    "-": 118,
+    "erişim": 38,
+    "model": 29,
+    "brief": 9,
+    "- (sürüyor)": 1
+  },
+  "correction_count": 44,
+  "periods": [
+    {
+      "period": "before",
+      "n": 1007,
+      "main_n": 310,
+      "total_tokens": 8972169320,
+      "main_tokens": 4683014571,
+      "main_share": 0.5219489739857027,
+      "opus_main_tokens": 4623152469,
+      "opus_main_share": 0.5152769975812271,
+      "start": "2026-10-01",
+      "end": "2026-11-05"
+    },
+    {
+      "period": "after",
+      "n": 421,
+      "main_n": 116,
+      "total_tokens": 2242804350,
+      "main_tokens": 1228343887,
+      "main_share": 0.5476821404417198,
+      "opus_main_tokens": 1098691897,
+      "opus_main_share": 0.48987415999973427,
+      "start": "2026-11-06",
+      "end": "2026-12-15"
+    }
+  ],
+  "main_share_change_pp": 2.5733166456017087,
+  "opus_main_share_change_pp": -2.5402837581492865,
+  "weekly": [
+    {
+      "week": "2026-09-28",
+      "n": 44,
+      "total_tokens": 135924165,
+      "main_share": 0.8065876807115203,
+      "opus_main_share": 0.6501385607187655
+    },
+    {
+      "week": "2026-10-05",
+      "n": 229,
+      "total_tokens": 934081810,
+      "main_share": 0.3541578387015159,
+      "opus_main_share": 0.3541578387015159
+    },
+    {
+      "week": "2026-10-12",
+      "n": 349,
+      "total_tokens": 2503771345,
+      "main_share": 0.2904454799565573,
+      "opus_main_share": 0.28972973568399074
+    },
+    {
+      "week": "2026-10-19",
+      "n": 150,
+      "total_tokens": 1664264643,
+      "main_share": 0.490737885609218,
+      "opus_main_share": 0.4880313388956614
+    },
+    {
+      "week": "2026-10-26",
+      "n": 188,
+      "total_tokens": 2546876895,
+      "main_share": 0.6468006519019444,
+      "opus_main_share": 0.6468006519019444
+    },
+    {
+      "week": "2026-11-02",
+      "n": 125,
+      "total_tokens": 1683153032,
+      "main_share": 0.762468648186471,
+      "opus_main_share": 0.7107504845109057
+    },
+    {
+      "week": "2026-11-09",
+      "n": 86,
+      "total_tokens": 523960666,
+      "main_share": 0.24570376242708264,
+      "opus_main_share": 0.1260379209457681
+    },
+    {
+      "week": "2026-11-16",
+      "n": 35,
+      "total_tokens": 160085942,
+      "main_share": 0.8144177019616126,
+      "opus_main_share": 0.8144177019616126
+    },
+    {
+      "week": "2026-11-23",
+      "n": 36,
+      "total_tokens": 333629837,
+      "main_share": 0.815503674510982,
+      "opus_main_share": 0.8146366986955067
+    },
+    {
+      "week": "2026-11-30",
+      "n": 70,
+      "total_tokens": 295064316,
+      "main_share": 0.716622046564248,
+      "opus_main_share": 0.6762465136583985
+    },
+    {
+      "week": "2026-12-07",
+      "n": 92,
+      "total_tokens": 346189692,
+      "main_share": 0.638917406009882,
+      "opus_main_share": 0.638917406009882
+    },
+    {
+      "week": "2026-12-14",
+      "n": 24,
+      "total_tokens": 87971327,
+      "main_share": 0.3692449359096288,
+      "opus_main_share": 0.3692449359096288
+    }
+  ],
+  "token_by_kind_model": [
+    {
+      "kind": "main",
+      "model": "claude-fable-5-2",
+      "n": 6,
+      "input_tokens": 658,
+      "cache_creation_tokens": 1878162,
+      "cache_read_tokens": 43122634,
+      "output_tokens": 422393,
+      "total_tokens": 45423847,
+      "token_share": 0.004050285657068333
+    },
+    {
+      "kind": "main",
+      "model": "claude-haiku-5-5",
+      "n": 6,
+      "input_tokens": 84,
+      "cache_creation_tokens": 217291,
+      "cache_read_tokens": 2192666,
+      "output_tokens": 76284,
+      "total_tokens": 2486325,
+      "token_share": 0.0002216969092536443
+    },
+    {
+      "kind": "main",
+      "model": "claude-opus-5-5",
+      "n": 333,
+      "input_tokens": 49946,
+      "cache_creation_tokens": 118314435,
+      "cache_read_tokens": 5579665867,
+      "output_tokens": 23814118,
+      "total_tokens": 5721844366,
+      "token_share": 0.510196861300344
+    },
+    {
+      "kind": "main",
+      "model": "claude-sonnet-5-5",
+      "n": 81,
+      "input_tokens": 1740,
+      "cache_creation_tokens": 4364682,
+      "cache_read_tokens": 136125835,
+      "output_tokens": 1111663,
+      "total_tokens": 141603920,
+      "token_share": 0.01262632656720272
+    },
+    {
+      "kind": "sub",
+      "model": "claude-haiku-5-5",
+      "n": 103,
+      "input_tokens": 1852,
+      "cache_creation_tokens": 8787499,
+      "cache_read_tokens": 72771848,
+      "output_tokens": 1744679,
+      "total_tokens": 83305878,
+      "token_share": 0.007428093943978024
+    },
+    {
+      "kind": "sub",
+      "model": "claude-opus-5-5",
+      "n": 227,
+      "input_tokens": 22184,
+      "cache_creation_tokens": 79597726,
+      "cache_read_tokens": 2442987287,
+      "output_tokens": 10454739,
+      "total_tokens": 2533061936,
+      "token_share": 0.22586427846691504
+    },
+    {
+      "kind": "sub",
+      "model": "claude-sonnet-5-5",
+      "n": 672,
+      "input_tokens": 36046,
+      "cache_creation_tokens": 142342436,
+      "cache_read_tokens": 2528985768,
+      "output_tokens": 15883148,
+      "total_tokens": 2687247398,
+      "token_share": 0.23961245715523824
+    }
+  ],
+  "cells": [
+    {
+      "task": "denetim",
+      "model": "gemini",
+      "n": 2,
+      "success": 1,
+      "rate": 0.5,
+      "lower": 0.09453120573423074,
+      "upper": 0.9054687942657693,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "denetim",
+      "model": "haiku",
+      "n": 1,
+      "success": 1,
+      "rate": 1.0,
+      "lower": 0.20654931437723745,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "denetim",
+      "model": "luna",
+      "n": 3,
+      "success": 2,
+      "rate": 0.6666666666666666,
+      "lower": 0.2076596008020477,
+      "upper": 0.9385080552796037,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "denetim",
+      "model": "opus",
+      "n": 2,
+      "success": 2,
+      "rate": 1.0,
+      "lower": 0.34238022750665303,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "denetim",
+      "model": "sol",
+      "n": 2,
+      "success": 2,
+      "rate": 1.0,
+      "lower": 0.34238022750665303,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "denetim",
+      "model": "sonnet",
+      "n": 21,
+      "success": 19,
+      "rate": 0.9047619047619048,
+      "lower": 0.7108586092608176,
+      "upper": 0.9734812325619255,
+      "insufficient": false,
+      "qualifies": false
+    },
+    {
+      "task": "gorsel",
+      "model": "codex-image",
+      "n": 2,
+      "success": 2,
+      "rate": 1.0,
+      "lower": 0.34238022750665303,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "kod",
+      "model": "haiku",
+      "n": 2,
+      "success": 2,
+      "rate": 1.0,
+      "lower": 0.34238022750665303,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "kod",
+      "model": "luna",
+      "n": 3,
+      "success": 3,
+      "rate": 1.0,
+      "lower": 0.4385029682449546,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "kod",
+      "model": "opus",
+      "n": 3,
+      "success": 3,
+      "rate": 1.0,
+      "lower": 0.4385029682449546,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "kod",
+      "model": "sol",
+      "n": 3,
+      "success": 3,
+      "rate": 1.0,
+      "lower": 0.4385029682449546,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "kod",
+      "model": "sonnet",
+      "n": 20,
+      "success": 14,
+      "rate": 0.7,
+      "lower": 0.4810271816464765,
+      "upper": 0.8545227551323956,
+      "insufficient": false,
+      "qualifies": false
+    },
+    {
+      "task": "kod",
+      "model": "terra",
+      "n": 3,
+      "success": 3,
+      "rate": 1.0,
+      "lower": 0.4385029682449546,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "ozetleme",
+      "model": "opus",
+      "n": 3,
+      "success": 3,
+      "rate": 1.0,
+      "lower": 0.4385029682449546,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "ozetleme",
+      "model": "sonnet",
+      "n": 7,
+      "success": 5,
+      "rate": 0.7142857142857143,
+      "lower": 0.35893445183261935,
+      "upper": 0.9177810759959433,
+      "insufficient": false,
+      "qualifies": false
+    },
+    {
+      "task": "ozetleme",
+      "model": "terra",
+      "n": 1,
+      "success": 1,
+      "rate": 1.0,
+      "lower": 0.20654931437723745,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "sentez",
+      "model": "gemini",
+      "n": 2,
+      "success": 1,
+      "rate": 0.5,
+      "lower": 0.09453120573423074,
+      "upper": 0.9054687942657693,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "sentez",
+      "model": "opus",
+      "n": 3,
+      "success": 2,
+      "rate": 0.6666666666666666,
+      "lower": 0.2076596008020477,
+      "upper": 0.9385080552796037,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "sentez",
+      "model": "sonnet",
+      "n": 18,
+      "success": 9,
+      "rate": 0.5,
+      "lower": 0.29031021505169974,
+      "upper": 0.7096897849483003,
+      "insufficient": false,
+      "qualifies": false
+    },
+    {
+      "task": "vault-tarama",
+      "model": "haiku",
+      "n": 4,
+      "success": 4,
+      "rate": 1.0,
+      "lower": 0.5101091635454027,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "vault-tarama",
+      "model": "sonnet",
+      "n": 4,
+      "success": 3,
+      "rate": 0.75,
+      "lower": 0.30064184258240184,
+      "upper": 0.9544127391902995,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "vault-tarama+web-arastirma",
+      "model": "sonnet",
+      "n": 1,
+      "success": 1,
+      "rate": 1.0,
+      "lower": 0.20654931437723745,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "web-arastirma",
+      "model": "gemini",
+      "n": 3,
+      "success": 0,
+      "rate": 0.0,
+      "lower": 0.0,
+      "upper": 0.5614970317550454,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "web-arastirma",
+      "model": "haiku",
+      "n": 15,
+      "success": 1,
+      "rate": 0.06666666666666667,
+      "lower": 0.011866895493268553,
+      "upper": 0.2981652987378003,
+      "insufficient": false,
+      "qualifies": false
+    },
+    {
+      "task": "web-arastirma",
+      "model": "luna",
+      "n": 4,
+      "success": 1,
+      "rate": 0.25,
+      "lower": 0.04558726080970055,
+      "upper": 0.6993581574175981,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "web-arastirma",
+      "model": "opus",
+      "n": 1,
+      "success": 1,
+      "rate": 1.0,
+      "lower": 0.20654931437723745,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "web-arastirma",
+      "model": "sol",
+      "n": 11,
+      "success": 10,
+      "rate": 0.9090909090909091,
+      "lower": 0.6226415635484043,
+      "upper": 0.9837678271141151,
+      "insufficient": false,
+      "qualifies": false
+    },
+    {
+      "task": "web-arastirma",
+      "model": "sonnet",
+      "n": 46,
+      "success": 30,
+      "rate": 0.6521739130434783,
+      "lower": 0.5077005884206276,
+      "upper": 0.7731900662924567,
+      "insufficient": false,
+      "qualifies": false
+    },
+    {
+      "task": "web-arastirma",
+      "model": "terra",
+      "n": 1,
+      "success": 1,
+      "rate": 1.0,
+      "lower": 0.20654931437723745,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    },
+    {
+      "task": "web-arastirma+kod",
+      "model": "sonnet",
+      "n": 1,
+      "success": 1,
+      "rate": 1.0,
+      "lower": 0.20654931437723745,
+      "upper": 1.0,
+      "insufficient": true,
+      "qualifies": false
+    }
+  ],
+  "recommendations": [
+    {
+      "task": "denetim",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "sonnet",
+      "pilot_n": 21,
+      "pilot_lower": 0.7108586092608176,
+      "pilot_insufficient": false,
+      "action": "controlled pilot; retain review"
+    },
+    {
+      "task": "gorsel",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "codex-image",
+      "pilot_n": 2,
+      "pilot_lower": 0.34238022750665303,
+      "pilot_insufficient": true,
+      "action": "controlled pilot; retain review"
+    },
+    {
+      "task": "kod",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "sonnet",
+      "pilot_n": 20,
+      "pilot_lower": 0.4810271816464765,
+      "pilot_insufficient": false,
+      "action": "controlled pilot; retain review"
+    },
+    {
+      "task": "ozetleme",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "sonnet",
+      "pilot_n": 7,
+      "pilot_lower": 0.35893445183261935,
+      "pilot_insufficient": false,
+      "action": "controlled pilot; retain review"
+    },
+    {
+      "task": "sentez",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "sonnet",
+      "pilot_n": 18,
+      "pilot_lower": 0.29031021505169974,
+      "pilot_insufficient": false,
+      "action": "controlled pilot; retain review"
+    },
+    {
+      "task": "vault-tarama",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "haiku",
+      "pilot_n": 4,
+      "pilot_lower": 0.5101091635454027,
+      "pilot_insufficient": true,
+      "action": "controlled pilot; retain review"
+    },
+    {
+      "task": "vault-tarama+web-arastirma",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "sonnet",
+      "pilot_n": 1,
+      "pilot_lower": 0.20654931437723745,
+      "pilot_insufficient": true,
+      "action": "controlled pilot; retain review"
+    },
+    {
+      "task": "web-arastirma",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "sol",
+      "pilot_n": 11,
+      "pilot_lower": 0.6226415635484043,
+      "pilot_insufficient": false,
+      "action": "controlled pilot; retain review"
+    },
+    {
+      "task": "web-arastirma+kod",
+      "qualified_models": [],
+      "cheapest": "not identifiable: no prices",
+      "pilot_candidate": "sonnet",
+      "pilot_n": 1,
+      "pilot_lower": 0.20654931437723745,
+      "pilot_insufficient": true,
+      "action": "controlled pilot; retain review"
+    }
+  ],
+  "sensitivity": [
+    {
+      "threshold": 0.6,
+      "qualifying_cells": 2
+    },
+    {
+      "threshold": 0.7,
+      "qualifying_cells": 1
+    },
+    {
+      "threshold": 0.8,
+      "qualifying_cells": 0
+    },
+    {
+      "threshold": 0.9,
+      "qualifying_cells": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "reassigned_main_fraction": 0.1,
+      "reassigned_tokens": 591135846,
+      "total_token_saving": 0,
+      "remaining_main_share": 0.47438565337264854,
+      "assumed_worker_token_ratio": 1,
+      "weighted_cost_formula": "q * main_token_share * (1-r); r = worker/main effective weighted token price; unknown",
+      "weighted_cost_saving_if_r_half": 0.026354758521693434
+    },
+    {
+      "reassigned_main_fraction": 0.25,
+      "reassigned_tokens": 1477839614,
+      "total_token_saving": 0,
+      "remaining_main_share": 0.3953213778699848,
+      "assumed_worker_token_ratio": 1,
+      "weighted_cost_formula": "q * main_token_share * (1-r); r = worker/main effective weighted token price; unknown",
+      "weighted_cost_saving_if_r_half": 0.06588689630423358
+    }
+  ],
+  "normalized_mapping": [
+    {
+      "model": "codex-gorsel x4",
+      "model_family": "codex-image",
+      "agent_count": 4,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "gemini-4-neon-high",
+      "model_family": "gemini",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "gemini-4-neon-high x2",
+      "model_family": "gemini",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "gemini-4-neon-high x8",
+      "model_family": "gemini",
+      "agent_count": 8,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "gemini-4-neon-medium x2",
+      "model_family": "gemini",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "gpt-6-luna x2",
+      "model_family": "luna",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "model_family": "sol",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "model_family": "sol",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "gpt-image (codex-gorsel) x5",
+      "model_family": "codex-image",
+      "agent_count": 5,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "haiku",
+      "model_family": "haiku",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "haiku x1",
+      "model_family": "haiku",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "haiku x2",
+      "model_family": "haiku",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "haiku x3",
+      "model_family": "haiku",
+      "agent_count": 3,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "haiku x4",
+      "model_family": "haiku",
+      "agent_count": 4,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "haiku x6",
+      "model_family": "haiku",
+      "agent_count": 6,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "luna",
+      "model_family": "luna",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "luna x1",
+      "model_family": "luna",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "luna x3",
+      "model_family": "luna",
+      "agent_count": 3,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "luna x4",
+      "model_family": "luna",
+      "agent_count": 4,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "luna x7",
+      "model_family": "luna",
+      "agent_count": 7,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "opus",
+      "model_family": "opus",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "opus x2",
+      "model_family": "opus",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "opus x4",
+      "model_family": "opus",
+      "agent_count": 4,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "opus x5",
+      "model_family": "opus",
+      "agent_count": 5,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sol",
+      "model_family": "sol",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sol x1, luna x1",
+      "model_family": "mixed: sol+luna",
+      "agent_count": 2,
+      "normalization_note": "mixed; excluded from model comparison"
+    },
+    {
+      "model": "sol x2",
+      "model_family": "sol",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sol x3",
+      "model_family": "sol",
+      "agent_count": 3,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sol6.2",
+      "model_family": "sol",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sol6.2 x2",
+      "model_family": "sol",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sonnet",
+      "model_family": "sonnet",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sonnet x1",
+      "model_family": "sonnet",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sonnet x2",
+      "model_family": "sonnet",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sonnet x3",
+      "model_family": "sonnet",
+      "agent_count": 3,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sonnet x4",
+      "model_family": "sonnet",
+      "agent_count": 4,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sonnet x5",
+      "model_family": "sonnet",
+      "agent_count": 5,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "sonnet x6",
+      "model_family": "sonnet",
+      "agent_count": 6,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "terra",
+      "model_family": "terra",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "terra x1",
+      "model_family": "terra",
+      "agent_count": 1,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "terra x2",
+      "model_family": "terra",
+      "agent_count": 2,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "terra x3",
+      "model_family": "terra",
+      "agent_count": 3,
+      "normalization_note": "family pooled; version retained in raw model"
+    },
+    {
+      "model": "web-fetch",
+      "model_family": "tool: web-fetch",
+      "agent_count": 1,
+      "normalization_note": "tool; excluded"
+    },
+    {
+      "model": "web-fetch x3",
+      "model_family": "tool: web-fetch",
+      "agent_count": 3,
+      "normalization_note": "tool; excluded"
+    }
+  ],
+  "excluded_quality_rows": 3,
+  "small_cells": 23,
+  "checks": {
+    "missing_runs": {
+      "kind": 0,
+      "agent_type": 426,
+      "model": 0,
+      "project": 0,
+      "first_ts": 0,
+      "duration_min": 0,
+      "active_min": 0,
+      "api_calls": 0,
+      "input_tokens": 0,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "output_tokens": 0,
+      "tool_calls": 0
+    },
+    "missing_quality": {
+      "tarih": 0,
+      "model": 0,
+      "ajan": 0,
+      "is_turu": 0,
+      "sonuc": 0,
+      "duzeltme": 0,
+      "hata": 0
+    },
+    "exact_duplicate_runs": 0,
+    "exact_duplicate_quality": 18,
+    "active_gt_duration": 0,
+    "max_duration_min": 22948.5,
+    "max_active_min": 293.8,
+    "max_run_token_share": 0.014949957167398326,
+    "success_with_error": 20,
+    "warning_without_correction": 29,
+    "ongoing_rows": 1
+  },
+  "source_sha256": {
+    "runs-ozet.csv": "29f9d7d2561f56940d78c0b269e9d8cf37cb7c7b2e443cd3387b4d32341ab44f",
+    "model-kayitlari.csv": "fc43d5b5b78d1dcc248ebfa9c5cf34aad3405f4b76efbcf1e2f05f8d2b94ee1a",
+    "SISTEM.md": "2366d96b09c781229dc43745d858f402ffa822c5681e37e3a6600a57098f8446"
+  },
+  "reference_claim_percent": 89,
+  "reference_claim_gap_pp": -37.9803138699656,
+  "scenario_worker_price_ratio": 0.5,
+  "scenario_reassignment_fractions": [
+    0.1,
+    0.25
+  ],
+  "independent_review_performed": true,
+  "cost": {
+    "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "price_accessed": "2026-12-16",
+    "prices_usd_per_mtok": {
+      "claude-opus-5-5": [
+        4,
+        5,
+        8,
+        0.2,
+        20
+      ],
+      "claude-sonnet-5-5": [
+        2,
+        2.5,
+        4,
+        0.1,
+        10
+      ],
+      "claude-haiku-5-5": [
+        0.1,
+        0.125,
+        0.2,
+        0.01,
+        0.5
+      ],
+      "claude-fable-5-2": [
+        8,
+        10,
+        16,
+        0.2,
+        40
+      ]
+    },
+    "haiku_long_prices": [
+      0.5,
+      0.625,
+      1,
+      0.05,
+      2.5
+    ],
+    "cache_write_assumption": "5 minute write price; 1h write is a sensitivity",
+    "total_usd": 4130.15278289,
+    "opus_share": 0.7941006708969855,
+    "main_share": 0.5481700990612721,
+    "main_opus_share": 0.5287909690526738,
+    "sub_opus_share": 0.2653097018443117,
+    "sonnet_share": 0.19449707541760805,
+    "fable_share": 0.01072772198247758,
+    "haiku_share": 0.0006745317029290632,
+    "opus_share_writes_1h": 0.7815932634019256,
+    "opus_share_haiku_long": 0.7919638519940103,
+    "total_usd_writes_1h": 4955.89427414,
+    "total_usd_haiku_long": 4141.29645885,
+    "cache_read_token_share": 0.9635200423078657,
+    "cache_read_cost_share": 0.4552896858513338,
+    "output_token_share": 0.004771034295259295,
+    "output_cost_share": 0.2114041531628382,
+    "main_token_share": 0.5270951704338687,
+    "reference_claim_percent": 89,
+    "reference_gap_pp": -9.589932910301442,
+    "reference_gap_main_opus_pp": -36.120903094732626,
+    "by_kind_model": [
+      {
+        "kind": "main",
+        "model": "claude-fable-5-2",
+        "cost_in": 0.005264,
+        "cost_cw": 18.78162,
+        "cost_cr": 8.6245268,
+        "cost_out": 16.89572,
+        "cost": 44.3071308,
+        "cost_share": 0.01072772198247758
+      },
+      {
+        "kind": "main",
+        "model": "claude-haiku-5-5",
+        "cost_in": 8.400000000000001e-06,
+        "cost_cw": 0.027161374999999998,
+        "cost_cr": 0.02192666,
+        "cost_out": 0.038142,
+        "cost": 0.087238435,
+        "cost_share": 2.1122326360759102e-05
+      },
+      {
+        "kind": "main",
+        "model": "claude-opus-5-5",
+        "cost_in": 0.199784,
+        "cost_cw": 591.572175,
+        "cost_cr": 1115.9331734,
+        "cost_out": 476.28236,
+        "cost": 2183.9874924,
+        "cost_share": 0.5287909690526738
+      },
+      {
+        "kind": "main",
+        "model": "claude-sonnet-5-5",
+        "cost_in": 0.00348,
+        "cost_cw": 10.911705,
+        "cost_cr": 13.612583500000001,
+        "cost_out": 11.11663,
+        "cost": 35.6443985,
+        "cost_share": 0.008630285699760114
+      },
+      {
+        "kind": "sub",
+        "model": "claude-haiku-5-5",
+        "cost_in": 0.0001852,
+        "cost_cw": 1.098437375,
+        "cost_cr": 0.7277184800000001,
+        "cost_out": 0.8723395,
+        "cost": 2.698680555,
+        "cost_share": 0.0006534093765683039
+      },
+      {
+        "kind": "sub",
+        "model": "claude-opus-5-5",
+        "cost_in": 0.088736,
+        "cost_cw": 397.98863,
+        "cost_cr": 488.5974574,
+        "cost_out": 209.09478000000001,
+        "cost": 1095.7696034,
+        "cost_share": 0.2653097018443117
+      },
+      {
+        "kind": "sub",
+        "model": "claude-sonnet-5-5",
+        "cost_in": 0.072092,
+        "cost_cw": 355.85609,
+        "cost_cr": 252.8985768,
+        "cost_out": 158.83148,
+        "cost": 767.6582388,
+        "cost_share": 0.18586678971784792
+      }
+    ],
+    "periods": [
+      {
+        "period": "before",
+        "days": 36,
+        "cost": 3227.756875235,
+        "cost_per_day": 89.65991320097221,
+        "main_n": 310,
+        "main_per_day": 8.61111111111111,
+        "cost_per_main": 10.412118952370967,
+        "opus_cost_share": 0.8074497021744395,
+        "main_opus_cost_share": 0.539945218852059,
+        "sub_n": 697,
+        "sub_per_day": 19.36111111111111,
+        "sub_opus_n": 178,
+        "sub_opus_run_share": 0.25538020086083213,
+        "sub_opus_wilson": [
+          0.22440830844177023,
+          0.2890337179848618
+        ],
+        "sub_model_counts": {
+          "claude-sonnet-5-5": 479,
+          "claude-haiku-5-5": 40,
+          "claude-opus-5-5": 178
+        },
+        "sub_opus_cost": 863.4394352,
+        "sub_opus_cost_per_day": 23.984428755555555,
+        "sub_opus_cost_per_run": 4.850783343820225
+      },
+      {
+        "period": "after",
+        "days": 40,
+        "cost": 902.395907655,
+        "cost_per_day": 22.559897691375,
+        "main_n": 116,
+        "main_per_day": 2.9,
+        "cost_per_main": 7.779275065991379,
+        "opus_cost_share": 0.7463528618499583,
+        "main_opus_cost_share": 0.4888936178206476,
+        "sub_n": 305,
+        "sub_per_day": 7.625,
+        "sub_opus_n": 49,
+        "sub_opus_run_share": 0.16065573770491803,
+        "sub_opus_wilson": [
+          0.12370546363981154,
+          0.2060477346826352
+        ],
+        "sub_model_counts": {
+          "claude-sonnet-5-5": 193,
+          "claude-haiku-5-5": 63,
+          "claude-opus-5-5": 49
+        },
+        "sub_opus_cost": 232.3301682,
+        "sub_opus_cost_per_day": 5.808254205,
+        "sub_opus_cost_per_run": 4.7414320040816325
+      }
+    ],
+    "weekly": [
+      {
+        "week": "2026-09-28",
+        "n": 44,
+        "cost": 55.326983600000005,
+        "main_n": 13,
+        "cost_per_main": 4.255921815384616,
+        "opus_cost_share": 0.7391451862920646
+      },
+      {
+        "week": "2026-10-05",
+        "n": 229,
+        "cost": 334.998769995,
+        "main_n": 55,
+        "cost_per_main": 6.090886727181818,
+        "opus_cost_share": 0.8143583810891954
+      },
+      {
+        "week": "2026-10-12",
+        "n": 349,
+        "cost": 922.86574867,
+        "main_n": 148,
+        "cost_per_main": 6.235579382905406,
+        "opus_cost_share": 0.8487414665988268
+      },
+      {
+        "week": "2026-10-19",
+        "n": 150,
+        "cost": 567.770057765,
+        "main_n": 25,
+        "cost_per_main": 22.710802310600002,
+        "opus_cost_share": 0.7376986363964956
+      },
+      {
+        "week": "2026-10-26",
+        "n": 188,
+        "cost": 957.0219523499999,
+        "main_n": 46,
+        "cost_per_main": 20.804825051086954,
+        "opus_cost_share": 0.7609895142025475
+      },
+      {
+        "week": "2026-11-02",
+        "n": 125,
+        "cost": 590.10575689,
+        "main_n": 47,
+        "cost_per_main": 12.555441635957445,
+        "opus_cost_share": 0.882354146050229
+      },
+      {
+        "week": "2026-11-09",
+        "n": 86,
+        "cost": 241.81539315000003,
+        "main_n": 19,
+        "cost_per_main": 12.72712595526316,
+        "opus_cost_share": 0.6400982418186475
+      },
+      {
+        "week": "2026-11-16",
+        "n": 35,
+        "cost": 64.425757835,
+        "main_n": 13,
+        "cost_per_main": 4.955827525769231,
+        "opus_cost_share": 0.8343975392214336
+      },
+      {
+        "week": "2026-11-23",
+        "n": 36,
+        "cost": 112.17582089000003,
+        "main_n": 13,
+        "cost_per_main": 8.628909299230772,
+        "opus_cost_share": 0.8785543035752862
+      },
+      {
+        "week": "2026-11-30",
+        "n": 70,
+        "cost": 118.619835925,
+        "main_n": 20,
+        "cost_per_main": 5.93099179625,
+        "opus_cost_share": 0.7947542201930423
+      },
+      {
+        "week": "2026-12-07",
+        "n": 92,
+        "cost": 136.44254324000005,
+        "main_n": 24,
+        "cost_per_main": 5.685105968333335,
+        "opus_cost_share": 0.7307532359948699
+      },
+      {
+        "week": "2026-12-14",
+        "n": 24,
+        "cost": 28.58416258,
+        "main_n": 3,
+        "cost_per_main": 9.528054193333334,
+        "opus_cost_share": 0.48612621626083685
+      }
+    ],
+    "price_ratio_sonnet_over_opus_main": 0.5,
+    "price_ratio_sonnet_over_opus_sub": 0.5,
+    "main_opus_cost": 2183.9874924,
+    "sub_opus_cost": 1095.7696034,
+    "scenarios": [
+      {
+        "fraction": 0.1,
+        "main_opus_to_sonnet_usd": 109.19937462000001,
+        "main_share_of_total": 0.026439548452633688,
+        "sub_opus_to_sonnet_usd": 54.78848017000001,
+        "sub_share_of_total": 0.013265485092215586
+      },
+      {
+        "fraction": 0.25,
+        "main_opus_to_sonnet_usd": 272.99843655,
+        "main_share_of_total": 0.06609887113158422,
+        "sub_opus_to_sonnet_usd": 136.971200425,
+        "sub_share_of_total": 0.03316371273053896
+      }
+    ]
+  },
+  "shift": {
+    "cutoff": "2026-11-06",
+    "periods": [
+      {
+        "period": "before",
+        "days": 17,
+        "n": 60,
+        "counts": {
+          "claude": 60,
+          "codex": 0,
+          "gemini": 0
+        },
+        "shares": {
+          "claude": 1.0,
+          "codex": 0.0,
+          "gemini": 0.0
+        },
+        "records_per_day": 3.5294117647058822,
+        "agents": {
+          "claude": 145,
+          "codex": 0,
+          "gemini": 0
+        },
+        "non_claude_share": 0.0,
+        "non_claude_wilson": [
+          0.0,
+          0.06017185214208986
+        ]
+      },
+      {
+        "period": "after",
+        "days": 40,
+        "n": 135,
+        "counts": {
+          "claude": 94,
+          "codex": 34,
+          "gemini": 7
+        },
+        "shares": {
+          "claude": 0.6962962962962963,
+          "codex": 0.2518518518518518,
+          "gemini": 0.05185185185185185
+        },
+        "records_per_day": 3.375,
+        "agents": {
+          "claude": 172,
+          "codex": 66,
+          "gemini": 16
+        },
+        "non_claude_share": 0.3037037037037037,
+        "non_claude_wilson": [
+          0.23245120412638393,
+          0.38581843629531104
+        ]
+      }
+    ],
+    "after_by_task": [
+      {
+        "task": "denetim",
+        "n": 23,
+        "claude": 15,
+        "codex": 6,
+        "gemini": 2
+      },
+      {
+        "task": "gorsel",
+        "n": 2,
+        "claude": 0,
+        "codex": 2,
+        "gemini": 0
+      },
+      {
+        "task": "kod",
+        "n": 30,
+        "claude": 21,
+        "codex": 9,
+        "gemini": 0
+      },
+      {
+        "task": "ozetleme",
+        "n": 6,
+        "claude": 5,
+        "codex": 1,
+        "gemini": 0
+      },
+      {
+        "task": "sentez",
+        "n": 16,
+        "claude": 14,
+        "codex": 0,
+        "gemini": 2
+      },
+      {
+        "task": "vault-tarama",
+        "n": 4,
+        "claude": 4,
+        "codex": 0,
+        "gemini": 0
+      },
+      {
+        "task": "vault-tarama+web-arastirma",
+        "n": 1,
+        "claude": 1,
+        "codex": 0,
+        "gemini": 0
+      },
+      {
+        "task": "web-arastirma",
+        "n": 52,
+        "claude": 33,
+        "codex": 16,
+        "gemini": 3
+      },
+      {
+        "task": "web-arastirma+kod",
+        "n": 1,
+        "claude": 1,
+        "codex": 0,
+        "gemini": 0
+      }
+    ],
+    "after_provider_quality": {
+      "claude": {
+        "strict": {
+          "k": 59,
+          "n": 92,
+          "rate": 0.6413043478260869,
+          "lower": 0.5394527182418936,
+          "upper": 0.7318286282643436
+        },
+        "access_adjusted": {
+          "k": 55,
+          "n": 72,
+          "rate": 0.7638888888888888,
+          "lower": 0.6540123102714637,
+          "upper": 0.8470329041915168
+        }
+      },
+      "codex": {
+        "strict": {
+          "k": 28,
+          "n": 33,
+          "rate": 0.8484848484848485,
+          "lower": 0.6908012411955788,
+          "upper": 0.9334954271839244
+        },
+        "access_adjusted": {
+          "k": 27,
+          "n": 31,
+          "rate": 0.8709677419354839,
+          "lower": 0.7114759374369357,
+          "upper": 0.9486571562537085
+        }
+      }
+    },
+    "note": "Ledger starts 2026-10-20; whether Codex work was logged before the rule cannot be verified from the file."
+  },
+  "adjusted": {
+    "excluded_access_rows": 36,
+    "eligible_rows": 192,
+    "rows_kept": 156,
+    "cells": [
+      {
+        "task": "denetim",
+        "model": "gemini",
+        "n": 1,
+        "success": 1,
+        "rate": 1.0,
+        "lower": 0.20654931437723745,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "denetim",
+        "model": "haiku",
+        "n": 1,
+        "success": 1,
+        "rate": 1.0,
+        "lower": 0.20654931437723745,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "denetim",
+        "model": "luna",
+        "n": 2,
+        "success": 1,
+        "rate": 0.5,
+        "lower": 0.09453120573423074,
+        "upper": 0.9054687942657693,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "denetim",
+        "model": "sol",
+        "n": 2,
+        "success": 2,
+        "rate": 1.0,
+        "lower": 0.34238022750665303,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "denetim",
+        "model": "sonnet",
+        "n": 20,
+        "success": 19,
+        "rate": 0.95,
+        "lower": 0.763868806553258,
+        "upper": 0.9911185511992047,
+        "insufficient": false,
+        "qualifies": false
+      },
+      {
+        "task": "gorsel",
+        "model": "codex-image",
+        "n": 2,
+        "success": 2,
+        "rate": 1.0,
+        "lower": 0.34238022750665303,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "kod",
+        "model": "haiku",
+        "n": 2,
+        "success": 2,
+        "rate": 1.0,
+        "lower": 0.34238022750665303,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "kod",
+        "model": "luna",
+        "n": 3,
+        "success": 3,
+        "rate": 1.0,
+        "lower": 0.4385029682449546,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "kod",
+        "model": "opus",
+        "n": 3,
+        "success": 3,
+        "rate": 1.0,
+        "lower": 0.4385029682449546,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "kod",
+        "model": "sol",
+        "n": 3,
+        "success": 3,
+        "rate": 1.0,
+        "lower": 0.4385029682449546,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "kod",
+        "model": "sonnet",
+        "n": 17,
+        "success": 14,
+        "rate": 0.8235294117647058,
+        "lower": 0.5897054143116588,
+        "upper": 0.9380887336237901,
+        "insufficient": false,
+        "qualifies": false
+      },
+      {
+        "task": "kod",
+        "model": "terra",
+        "n": 3,
+        "success": 3,
+        "rate": 1.0,
+        "lower": 0.4385029682449546,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "ozetleme",
+        "model": "opus",
+        "n": 3,
+        "success": 3,
+        "rate": 1.0,
+        "lower": 0.4385029682449546,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "ozetleme",
+        "model": "sonnet",
+        "n": 7,
+        "success": 5,
+        "rate": 0.7142857142857143,
+        "lower": 0.35893445183261935,
+        "upper": 0.9177810759959433,
+        "insufficient": false,
+        "qualifies": false
+      },
+      {
+        "task": "ozetleme",
+        "model": "terra",
+        "n": 1,
+        "success": 1,
+        "rate": 1.0,
+        "lower": 0.20654931437723745,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "sentez",
+        "model": "gemini",
+        "n": 2,
+        "success": 1,
+        "rate": 0.5,
+        "lower": 0.09453120573423074,
+        "upper": 0.9054687942657693,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "sentez",
+        "model": "opus",
+        "n": 3,
+        "success": 2,
+        "rate": 0.6666666666666666,
+        "lower": 0.2076596008020477,
+        "upper": 0.9385080552796037,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "sentez",
+        "model": "sonnet",
+        "n": 18,
+        "success": 9,
+        "rate": 0.5,
+        "lower": 0.29031021505169974,
+        "upper": 0.7096897849483003,
+        "insufficient": false,
+        "qualifies": false
+      },
+      {
+        "task": "vault-tarama",
+        "model": "haiku",
+        "n": 4,
+        "success": 4,
+        "rate": 1.0,
+        "lower": 0.5101091635454027,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "vault-tarama",
+        "model": "sonnet",
+        "n": 4,
+        "success": 3,
+        "rate": 0.75,
+        "lower": 0.30064184258240184,
+        "upper": 0.9544127391902995,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "vault-tarama+web-arastirma",
+        "model": "sonnet",
+        "n": 1,
+        "success": 1,
+        "rate": 1.0,
+        "lower": 0.20654931437723745,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "web-arastirma",
+        "model": "gemini",
+        "n": 2,
+        "success": 0,
+        "rate": 0.0,
+        "lower": 0.0,
+        "upper": 0.6576197724933469,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "web-arastirma",
+        "model": "haiku",
+        "n": 1,
+        "success": 1,
+        "rate": 1.0,
+        "lower": 0.20654931437723745,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "web-arastirma",
+        "model": "luna",
+        "n": 3,
+        "success": 1,
+        "rate": 0.3333333333333333,
+        "lower": 0.06149194472039621,
+        "upper": 0.7923403991979522,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "web-arastirma",
+        "model": "sol",
+        "n": 11,
+        "success": 10,
+        "rate": 0.9090909090909091,
+        "lower": 0.6226415635484043,
+        "upper": 0.9837678271141151,
+        "insufficient": false,
+        "qualifies": false
+      },
+      {
+        "task": "web-arastirma",
+        "model": "sonnet",
+        "n": 35,
+        "success": 26,
+        "rate": 0.7428571428571429,
+        "lower": 0.5793069315616084,
+        "upper": 0.8583697293093955,
+        "insufficient": false,
+        "qualifies": false
+      },
+      {
+        "task": "web-arastirma",
+        "model": "terra",
+        "n": 1,
+        "success": 1,
+        "rate": 1.0,
+        "lower": 0.20654931437723745,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      },
+      {
+        "task": "web-arastirma+kod",
+        "model": "sonnet",
+        "n": 1,
+        "success": 1,
+        "rate": 1.0,
+        "lower": 0.20654931437723745,
+        "upper": 1.0,
+        "insufficient": true,
+        "qualifies": false
+      }
+    ],
+    "sensitivity": [
+      {
+        "threshold": 0.6,
+        "qualifying_cells": 2
+      },
+      {
+        "threshold": 0.7,
+        "qualifying_cells": 1
+      },
+      {
+        "threshold": 0.75,
+        "qualifying_cells": 1
+      },
+      {
+        "threshold": 0.8,
+        "qualifying_cells": 0
+      },
+      {
+        "threshold": 0.9,
+        "qualifying_cells": 0
+      }
+    ],
+    "haiku_web": {
+      "n": 15,
+      "access": 14,
+      "success": 1
+    }
+  },
+  "independent_review_note": "Claude Sonnet 5.5 re-ran run.py (sayilar.json byte-identical), recomputed price-weighted cost independently, and compared note numbers. See denetim.md."
+}

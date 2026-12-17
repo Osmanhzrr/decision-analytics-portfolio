@@ -1,0 +1,15 @@
+indic_is,time,EU27_2020,TR,gap_pp,label
+I_BCLOT1,2024,42.32,29.8,12.52,"Online purchases (3 months): clothes (including sport clothing), shoes or accessories"
+I_BOPG,2024,12.38,0.39,11.99,Online purchases (3 months): other physical goods
+I_BSPG,2024,15.41,5.82,9.59,Online purchases (3 months): sports goods (excluding sport clothing)
+I_BMED1,2024,14.6,5.06,9.54,Online purchases (3 months): medicine or dietary supplements such as vitamins (online renewal of prescriptions is not included)
+I_BFURN1,2024,18.01,9.12,8.890000000000002,"Online purchases (3 months): furniture, home accessories or gardening products"
+I_BHARD1,2024,13.74,6.25,7.49,"Online purchases (3 months): computers, tablets, mobile phones or accessories"
+I_BBOOKNLG,2024,14.69,7.35,7.34,"Online purchases (3 months): printed books, magazines or newspapers"
+I_BCBW,2024,18.82,12.57,6.25,"Online purchases (3 months): cosmetics, beauty or wellness products"
+I_BCG,2024,12.1,6.43,5.67,Online purchases (3 months): children toys or childcare items
+I_BEEQU1,2024,10.75,5.25,5.5,Online purchases (3 months): consumer electronics or household appliances
+I_BBMC,2024,5.56,2.21,3.3499999999999996,"Online purchases (3 months): bicycles, mopeds, cars, or other vehicles or their spare parts"
+I_BFDR,2024,19.8,18.47,1.3300000000000018,"Online purchases (3 months): deliveries from restaurants, fast-food chains, catering services"
+I_BCPH,2024,11.44,11.34,0.09999999999999964,Online purchases (3 months): cleaning products or personal hygiene products
+I_BFDS,2024,10.98,13.22,-2.24,Online purchases (3 months): food or beverages from stores or from meal-kits providers

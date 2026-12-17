@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "word_counts": {
+    "TR": 297,
+    "EN": 293
+  },
+  "readme_lines": 32,
+  "checks": [
+    "Wilson boundary and symmetry",
+    "token reconciliation",
+    "cost reconciliation by kind/model and by period",
+    "period counts",
+    "outcome counts",
+    "provider counts",
+    "access-excluded row arithmetic",
+    "independent total-cost recomputation",
+    "interval containment",
+    "normalization fixtures",
+    "narrative lengths",
+    "offline HTML"
+  ],
+  "sources_unchanged": true
+}

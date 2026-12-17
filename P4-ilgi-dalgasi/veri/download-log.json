@@ -1,0 +1,71 @@
+[
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/ChatGPT/daily/2024010100/2026121500",
+    "file": "en-ChatGPT.json",
+    "status": "açıldı",
+    "rows": 1080,
+    "downloaded": "2026-12-16T18:43:22.979817"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/OpenAI/daily/2024010100/2026121500",
+    "file": "en-OpenAI.json",
+    "status": "açıldı",
+    "rows": 1080,
+    "downloaded": "2026-12-16T18:43:24.773455"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Gemini_%28chatbot%29/daily/2024010100/2026121500",
+    "file": "en-Gemini_(chatbot).json",
+    "status": "açıldı",
+    "rows": 1042,
+    "downloaded": "2026-12-16T18:43:26.485280"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Claude_%28language_model%29/daily/2024010100/2026121500",
+    "file": "en-Claude_(language_model).json",
+    "status": "açıldı",
+    "rows": 1058,
+    "downloaded": "2026-12-16T18:43:28.199809"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Artificial_intelligence/daily/2024010100/2026121500",
+    "file": "en-Artificial_intelligence.json",
+    "status": "açıldı",
+    "rows": 1080,
+    "downloaded": "2026-12-16T18:43:29.905141"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/tr.wikipedia.org/all-access/user/ChatGPT/daily/2024010100/2026121500",
+    "file": "tr-ChatGPT.json",
+    "status": "açıldı",
+    "rows": 1080,
+    "downloaded": "2026-12-16T18:43:31.745881"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/tr.wikipedia.org/all-access/user/OpenAI/daily/2024010100/2026121500",
+    "file": "tr-OpenAI.json",
+    "status": "açıldı",
+    "rows": 1080,
+    "downloaded": "2026-12-16T18:43:33.251092"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/tr.wikipedia.org/all-access/user/Yapay_zek%C3%A2/daily/2024010100/2026121500",
+    "file": "tr-Yapay_zekâ.json",
+    "status": "açıldı",
+    "rows": 1080,
+    "downloaded": "2026-12-16T18:43:34.948542"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/tr.wikipedia.org/all-access/user/B%C3%BCy%C3%BCk_dil_modeli/daily/2024010100/2026121500",
+    "file": "tr-Büyük_dil_modeli.json",
+    "status": "açıldı",
+    "rows": 574,
+    "downloaded": "2026-12-16T18:43:36.524715"
+  },
+  {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/tr.wikipedia.org/all-access/user/Gemini_%28sohbet_robotu%29/daily/2024010100/2026121500",
+    "file": "tr-Gemini_(sohbet_robotu).json",
+    "status": "hata",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

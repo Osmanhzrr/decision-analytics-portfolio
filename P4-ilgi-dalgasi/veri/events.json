@@ -1,0 +1,82 @@
+[
+  {
+    "page": "en-ChatGPT",
+    "peak": "2024-06-11",
+    "event_date": "2024-06-10",
+    "event": "Apple ortaklığı",
+    "url": "https://openai.com/index/openai-and-apple-announce-partnership/",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "en-ChatGPT",
+    "peak": "2025-01-23",
+    "event_date": "2025-01-23",
+    "event": "ChatGPT kesintisi",
+    "url": "https://www.channelnewsasia.com/world/openai-chatgpt-down-outage-january-2025-4892466",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "en-ChatGPT",
+    "peak": "2025-04-08",
+    "event_date": "2025-04-01",
+    "event": "Ghibli görselleri ilgi dalgası (haber tarihi; başlangıç değil)",
+    "url": "https://en.yna.co.kr/view/AEN20250401001700320",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "tr-ChatGPT",
+    "peak": "2025-04-08",
+    "event_date": "2025-04-01",
+    "event": "Ghibli görselleri ilgi dalgası (haber tarihi; başlangıç değil)",
+    "url": "https://en.yna.co.kr/view/AEN20250401001700320",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "en-Gemini_(chatbot)",
+    "peak": "2025-09-14",
+    "event_date": "2025-09-14",
+    "event": "Nano Banana / uygulama mağazası zirvesi",
+    "url": "https://www.business-standard.com/amp/technology/tech-news/nano-banana-trends-push-gemini-to-lead-position-on-apple-google-app-stores-125091700899_1.html",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "en-OpenAI",
+    "peak": "2025-02-11",
+    "event_date": "2025-02-10",
+    "event": "Musk satın alma teklifi",
+    "url": "https://www.aljazeera.com/economy/2025/2/10/elon-musk-led-group-makes-97-4bn-bid-for-openai",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "tr-OpenAI",
+    "peak": "2025-02-11",
+    "event_date": "2025-02-10",
+    "event": "Musk satın alma teklifi",
+    "url": "https://www.aljazeera.com/economy/2025/2/10/elon-musk-led-group-makes-97-4bn-bid-for-openai",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "en-Claude_(language_model)",
+    "peak": "2024-03-07",
+    "event_date": "2024-03-04",
+    "event": "Claude 3 duyurusu",
+    "url": "https://www.anthropic.com/news/claude-3-family?trk=article-ssr-frontend-pulse_little-text-block",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "tr-OpenAI",
+    "peak": "2024-02-16",
+    "event_date": "2024-02-15",
+    "event": "Sora duyurusu",
+    "url": "https://openai.com/index/video-generation-models-as-world-simulators/",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  },
+  {
+    "page": "tr-OpenAI",
+    "peak": "2024-05-14",
+    "event_date": "2024-05-13",
+    "event": "GPT-4o duyurusu",
+    "url": "https://openai.com/index/gpt-4o-and-more-tools-to-chatgpt-free/",
+    "assessment": "Tarihsel eşleşme; nedensellik kanıtı değil"
+  }
+]

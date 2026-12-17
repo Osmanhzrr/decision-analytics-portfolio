@@ -1,0 +1,9 @@
+# CV
+TR: Kendi çok ajanlı yapay zekâ sistemimin 1,428 koşusunu ve 195 kalite kaydını yeniden üretilebilir AgentOps hattıyla ölçtüm; Opus'un API-karşılığı maliyetin 79.4%'ini taşıdığını gösterdim (kural dosyamdaki ~%89 iddiasını düzelttim) ve kural sonrası alt ajan Opus payını 25.5% → 16.1% ölçtüm.
+
+EN: Measured 1,428 runs and 195 outcome records from my self-built multi-agent system with a reproducible AgentOps pipeline; showed Opus carries 79.4% of API-equivalent cost (correcting a ~89% claim in my own rules) and measured the sub-agent Opus share falling 25.5% → 16.1% after my cost-aware routing rule.
+
+## Mülakat konuşma noktaları
+- Durum/Görev/Eylem/Sonuç (STAR): Durum: Codex'in ürettiği analiz "toplu model devrini erteleyin" diyordu. Görev: sonucu bağımsız denetlemek. Eylem: çıktıyı bağımsız ikinci model (Claude Sonnet) denetimine verdim; yeniden üretim ve hata etiketi çapraz tablosu erişim hatalarının (403) model başarısızlığı sayıldığını gösterdi. Sonuç: Haiku'nun web araştırmasındaki 14/15 başarısızlığı modelden değil erişimden geliyordu; erişim hariç yeniden hesapladım, öneri "ertele" yerine "denetimde Sonnet (19/20), web araştırmada Codex sol (10/11) pilotu" oldu.
+- Ölç → karar → değiştir → yeniden ölç: Ana oturum ham token payı kural öncesi 52.2%, sonrası 54.8% (+2.6 puan); fiyat ağırlıklı pay ise 80.7% → 74.6% (tüm Opus). Kuralın etkisini yorumlarken: Karıştıran etkenler: takvim günü başına ana oturum sayısı da 8.6 → 2.9 düştü ve defter Codex kayıtlarını kural öncesinde tutmuş olmayabilir; nedensellik iddia edilmiyor.
+- Sistem tasarımı: orkestratör–işçi mimarisi (multi-agent orchestration), iz raporu ve defterle gözlemlenebilirlik (agent observability, audit trail), insan onay kapıları (HITL). Tek kullanıcılı kişisel sistem; bu bir sınır olduğu kadar güç: tüm veri ve kuralların sahibi benim, hata yaptığımda kuralı kendi düzeltiyorum.

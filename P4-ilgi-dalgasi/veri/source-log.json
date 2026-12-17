@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://openai.com/index/openai-and-apple-announce-partnership/",
+    "status": "açıldı",
+    "file": "source-0.html",
+    "bytes": 303577
+  },
+  {
+    "url": "https://www.channelnewsasia.com/world/openai-chatgpt-down-outage-january-2025-4892466",
+    "status": "açıldı",
+    "file": "source-1.html",
+    "bytes": 514604
+  },
+  {
+    "url": "https://en.yna.co.kr/view/AEN20250401001700320",
+    "status": "açıldı",
+    "file": "source-2.html",
+    "bytes": 66411
+  },
+  {
+    "url": "https://www.business-standard.com/amp/technology/tech-news/nano-banana-trends-push-gemini-to-lead-position-on-apple-google-app-stores-125091700899_1.html",
+    "status": "engel/hata",
+    "error": "IncompleteRead(177496 bytes read)"
+  },
+  {
+    "url": "https://www.investing.com/news/stock-market-news/openai-board-rejects-musks-974-billion-offer-3871537",
+    "status": "engel/hata",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://www.anthropic.com/news/claude-3-family?trk=article-ssr-frontend-pulse_little-text-block",
+    "status": "açıldı",
+    "file": "source-5.html",
+    "bytes": 200166
+  },
+  {
+    "url": "https://openai.com/index/video-generation-models-as-world-simulators/",
+    "status": "açıldı",
+    "file": "source-6.html",
+    "bytes": 530515
+  },
+  {
+    "url": "https://openai.com/index/gpt-4o-and-more-tools-to-chatgpt-free/",
+    "status": "açıldı",
+    "file": "source-7.html",
+    "bytes": 388846
+  },
+  {
+    "url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+    "status": "açıldı",
+    "file": "source-8.html",
+    "bytes": 27946
+  }
+]

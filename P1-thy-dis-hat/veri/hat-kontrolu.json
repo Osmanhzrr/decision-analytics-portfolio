@@ -1,0 +1,72 @@
+{
+  "status": "completed_with_source_limits",
+  "checked_on": "2026-12-16",
+  "scope": "İlk üç adayın mevcut doğrudan dış hat örnekleri; tam AJet ağ envanteri değil.",
+  "search_calls": 6,
+  "search_queries": 17,
+  "web_calls": 7,
+  "web_open_attempts": 9,
+  "python_http_requests": 2,
+  "worker_shell_commands": 2,
+  "worker_failed_shell_commands": 1,
+  "queries_primary": [
+    "site.esenbogaairport.com/en/pages/departure-flights 16.12.2026 VF587",
+    "Gaziantep Düsseldorf directflights December 2026 AJet June 2027",
+    "Diyarbakir Dusseldorf FlightConnections December 2026 SunExpress non-stop",
+    "site.esenbogaairport.com VF587 Moscow",
+    "site.esenbogaairport.com 16.12.2026"
+  ],
+  "worker_search_summary": "Dört arama içeren çağrıda toplam on iki sorgu: üç şehirde direkt hat, resmî SunExpress/AJet/havalimanı kaynakları, Gaziantep gelecek hat duyurusu. İlk sorguda site.ajet.com yazımı daha sonra düzeltildi.",
+  "cities": [
+    {
+      "city": "Ankara",
+      "airport": "Ankara Esenboğa",
+      "finding": "Resmî havalimanı sayfasının arama indeksinde AJet ile Moskova-Vnukovo ve Cidde çıkışları görülüyor; doğrudan uluslararası hizmet örneği var.",
+      "finding_en": "The official airport page's search index lists AJet departures to Moscow-Vnukovo and Jeddah, supporting existing direct international service.",
+      "url": "https://esenbogaairport.com/en/pages/departure-flights",
+      "source_title": "Esenboğa resmî giden uçuşlar",
+      "source_date": "2026-12-16",
+      "qualification": "Arama indeksi kanıtı; web açılışı hata verdi, Python yalnız dinamik kabuğu okudu. Canlı operasyon sayfası ayrıca doğrulanmadı.",
+      "qualification_en": "Search-index evidence dated 16 December 2026; web opening failed and Python returned a dynamic shell. Live operations were not independently verified.",
+      "evidence_type": "official_search_index",
+      "url_guessed": false
+    },
+    {
+      "city": "Gaziantep",
+      "airport": "Gaziantep",
+      "finding": "Düsseldorf'a SunExpress ve Pegasus ile aktarmasız hat listeleniyor. Aynı sayfadaki AJet başlangıcı gelecekte; bugün işletilen hat gibi sayılmadı.",
+      "finding_en": "Nonstop service to Düsseldorf is listed for SunExpress and Pegasus. AJet's future start is explicitly excluded from current-service evidence.",
+      "url": "https://www.directflights.com/GZT-DUS",
+      "source_title": "Directflights GZT–DUS",
+      "source_date": "2026-12-07",
+      "qualification": "Üçüncü taraf tarife; uçuş gerçekleşme garantisi değildir. AJet ayrıntısında başlangıç Haziran 2027.",
+      "qualification_en": "Third-party timetable updated 7 December 2026; no operation guarantee. AJet starts in June 2027 according to the detailed listing.",
+      "evidence_type": "opened_schedule_page",
+      "url_guessed": false
+    },
+    {
+      "city": "Diyarbakır",
+      "airport": "Diyarbakır",
+      "finding": "Düsseldorf'a SunExpress aktarmasız hattı listeleniyor; mevcut doğrudan dış hat örneği var.",
+      "finding_en": "SunExpress nonstop service to Düsseldorf is listed, supporting an existing direct international route.",
+      "url": "https://www.flightconnections.com/flights-from-diy-to-dus",
+      "source_title": "FlightConnections DIY–DUS",
+      "source_date": "2026-12",
+      "qualification": "Üçüncü taraf Aralık tarifesi. Arama özeti ve açılan sayfada frekans farklı; sıklık sayısı kullanılmadı.",
+      "qualification_en": "Third-party December 2026 timetable. Search and page frequency differ, so no frequency figure is reported.",
+      "evidence_type": "opened_schedule_page",
+      "url_guessed": false
+    }
+  ],
+  "visits": [
+    {"url": "https://esenbogaairport.com/en/pages/departure-flights", "status": "hata/kısmen açıldı", "finding": "Web açılışı hata; Python HTTP200 dinamik kabuk. Resmî arama indeksi güncel AJet dış hat kaydı sunuyor.", "by": "worker; search rechecked by primary"},
+    {"url": "https://esenbogaairport.com/tr/departure-flights", "status": "açıldı", "finding": "Web okunabilir satır bulamadı; işçi ajan arama indeksinde Londra örneği gördü; ana kanıt olarak kullanılmadı.", "by": "worker"},
+    {"url": "https://esenbogaairport.com/tr-TR/yolcu-ve-ziyaretciler", "status": "açıldı", "finding": "Web okunabilir satır bulamadı; ana kanıt olarak kullanılmadı.", "by": "worker"},
+    {"url": "https://www.directflights.com/GZT-DUS", "status": "açıldı", "finding": "Mevcut SunExpress/Pegasus aktarmasız hat; AJet başlangıcı gelecekte.", "by": "worker and primary"},
+    {"url": "https://www.flightconnections.com/flights-from-diy-to-dus", "status": "açıldı", "finding": "SunExpress aktarmasız hat; çelişen frekans sayısı dışlandı.", "by": "worker and primary"},
+    {"url": "https://www.enuygun.com/ucak-bileti/diyarbakir-dusseldorf-diya-dusa/", "status": "açıldı", "finding": "Bilet arama içeriği; ana kanıt olarak kullanılmadı.", "by": "worker"},
+    {"url": "https://www.anadoluajansi.gov.tr/tr/ekonomi/ajet-anadolu-ile-almanya-arasinda-yeni-direkt-hatlarin-biletlerini-satisa-sundu/4122649", "status": "hata", "finding": "Web erişim hatası; Python SSL alan adı uyuşmazlığı. İçerik okunamadı, ana kanıt olarak kullanılmadı.", "by": "worker"}
+  ],
+  "browser_required_if_live_verification": "https://esenbogaairport.com/en/pages/departure-flights",
+  "limits": "Sıklık, tüm hat ağı, gerçek uçuş operasyonu ve yeni kapasitenin ekonomik etkisi doğrulanmadı. URL tahmini yok; bağlantılar arama sonucunda bulundu. Kaynak araştırması bağımsız model QA değildir."
+}

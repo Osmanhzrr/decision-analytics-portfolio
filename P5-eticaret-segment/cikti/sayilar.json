@@ -1,0 +1,232 @@
+{
+  "years": [
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ],
+  "segments": 6,
+  "category_year": "2024",
+  "latest_year": "2025",
+  "segment_ranking": [
+    {
+      "ind_type": "Y45_54",
+      "time": "2025",
+      "EU27_2020": 77.19,
+      "TR": 36.92,
+      "gap_pp": 40.269999999999996,
+      "population": 11378297.0,
+      "opportunity_people": 4582040.2019,
+      "gap_closing_pp_per_year": 0.5999999999999991
+    },
+    {
+      "ind_type": "Y55_64",
+      "time": "2025",
+      "EU27_2020": 63.96,
+      "TR": 18.41,
+      "gap_pp": 45.55,
+      "population": 8812648.0,
+      "opportunity_people": 4014161.164,
+      "gap_closing_pp_per_year": -0.18333333333333238
+    },
+    {
+      "ind_type": "Y35_44",
+      "time": "2025",
+      "EU27_2020": 85.15,
+      "TR": 60.39,
+      "gap_pp": 24.760000000000005,
+      "population": 12828760.0,
+      "opportunity_people": 3176400.9760000007,
+      "gap_closing_pp_per_year": 2.6033333333333317
+    },
+    {
+      "ind_type": "Y65_74",
+      "time": "2025",
+      "EU27_2020": 44.38,
+      "TR": 8.41,
+      "gap_pp": 35.97,
+      "population": 5775432.0,
+      "opportunity_people": 2077422.8904,
+      "gap_closing_pp_per_year": -1.8133333333333326
+    },
+    {
+      "ind_type": "Y25_34",
+      "time": "2025",
+      "EU27_2020": 88.51,
+      "TR": 77.39,
+      "gap_pp": 11.120000000000005,
+      "population": 12843217.0,
+      "opportunity_people": 1428165.7304000005,
+      "gap_closing_pp_per_year": 2.4066666666666663
+    },
+    {
+      "ind_type": "Y16_24",
+      "time": "2025",
+      "EU27_2020": 83.16,
+      "TR": 73.33,
+      "gap_pp": 9.829999999999998,
+      "population": 11491672.0,
+      "opportunity_people": 1129631.3575999998,
+      "gap_closing_pp_per_year": 2.5933333333333337
+    }
+  ],
+  "category_ranking": [
+    {
+      "indic_is": "I_BCLOT1",
+      "time": "2024",
+      "EU27_2020": 42.32,
+      "TR": 29.8,
+      "gap_pp": 12.52,
+      "label": "Online purchases (3 months): clothes (including sport clothing), shoes or accessories"
+    },
+    {
+      "indic_is": "I_BOPG",
+      "time": "2024",
+      "EU27_2020": 12.38,
+      "TR": 0.39,
+      "gap_pp": 11.99,
+      "label": "Online purchases (3 months): other physical goods"
+    },
+    {
+      "indic_is": "I_BSPG",
+      "time": "2024",
+      "EU27_2020": 15.41,
+      "TR": 5.82,
+      "gap_pp": 9.59,
+      "label": "Online purchases (3 months): sports goods (excluding sport clothing)"
+    },
+    {
+      "indic_is": "I_BMED1",
+      "time": "2024",
+      "EU27_2020": 14.6,
+      "TR": 5.06,
+      "gap_pp": 9.54,
+      "label": "Online purchases (3 months): medicine or dietary supplements such as vitamins (online renewal of prescriptions is not included)"
+    },
+    {
+      "indic_is": "I_BFURN1",
+      "time": "2024",
+      "EU27_2020": 18.01,
+      "TR": 9.12,
+      "gap_pp": 8.890000000000002,
+      "label": "Online purchases (3 months): furniture, home accessories or gardening products"
+    },
+    {
+      "indic_is": "I_BHARD1",
+      "time": "2024",
+      "EU27_2020": 13.74,
+      "TR": 6.25,
+      "gap_pp": 7.49,
+      "label": "Online purchases (3 months): computers, tablets, mobile phones or accessories"
+    },
+    {
+      "indic_is": "I_BBOOKNLG",
+      "time": "2024",
+      "EU27_2020": 14.69,
+      "TR": 7.35,
+      "gap_pp": 7.34,
+      "label": "Online purchases (3 months): printed books, magazines or newspapers"
+    },
+    {
+      "indic_is": "I_BCBW",
+      "time": "2024",
+      "EU27_2020": 18.82,
+      "TR": 12.57,
+      "gap_pp": 6.25,
+      "label": "Online purchases (3 months): cosmetics, beauty or wellness products"
+    },
+    {
+      "indic_is": "I_BCG",
+      "time": "2024",
+      "EU27_2020": 12.1,
+      "TR": 6.43,
+      "gap_pp": 5.67,
+      "label": "Online purchases (3 months): children toys or childcare items"
+    },
+    {
+      "indic_is": "I_BEEQU1",
+      "time": "2024",
+      "EU27_2020": 10.75,
+      "TR": 5.25,
+      "gap_pp": 5.5,
+      "label": "Online purchases (3 months): consumer electronics or household appliances"
+    },
+    {
+      "indic_is": "I_BBMC",
+      "time": "2024",
+      "EU27_2020": 5.56,
+      "TR": 2.21,
+      "gap_pp": 3.3499999999999996,
+      "label": "Online purchases (3 months): bicycles, mopeds, cars, or other vehicles or their spare parts"
+    },
+    {
+      "indic_is": "I_BFDR",
+      "time": "2024",
+      "EU27_2020": 19.8,
+      "TR": 18.47,
+      "gap_pp": 1.3300000000000018,
+      "label": "Online purchases (3 months): deliveries from restaurants, fast-food chains, catering services"
+    },
+    {
+      "indic_is": "I_BCPH",
+      "time": "2024",
+      "EU27_2020": 11.44,
+      "TR": 11.34,
+      "gap_pp": 0.09999999999999964,
+      "label": "Online purchases (3 months): cleaning products or personal hygiene products"
+    },
+    {
+      "indic_is": "I_BFDS",
+      "time": "2024",
+      "EU27_2020": 10.98,
+      "TR": 13.22,
+      "gap_pp": -2.24,
+      "label": "Online purchases (3 months): food or beverages from stores or from meal-kits providers"
+    }
+  ],
+  "raw_rows": {
+    "shopping": 785,
+    "population": 409,
+    "categories": 232
+  },
+  "checks": {
+    "analysis_rows": 24,
+    "missing_analysis": 0,
+    "duplicate_analysis": 0,
+    "rate_range_ok": true
+  },
+  "population_date": "1 January 2025",
+  "combined_top2_people": 8596201.365899999,
+  "raw_columns": {
+    "shopping": 8,
+    "population": 8,
+    "categories": 8
+  },
+  "top2_by_year": {
+    "2022": [
+      "45–54",
+      "35–44"
+    ],
+    "2023": [
+      "45–54",
+      "35–44"
+    ],
+    "2024": [
+      "45–54",
+      "55–64"
+    ],
+    "2025": [
+      "45–54",
+      "55–64"
+    ]
+  },
+  "third_segment_people_latest": 3176400.9760000007,
+  "top2_stable_years": [
+    "2024",
+    "2025"
+  ],
+  "catchall_category_flag": {
+    "indic_is": "I_BOPG",
+    "TR": 0.39
+  }
+}

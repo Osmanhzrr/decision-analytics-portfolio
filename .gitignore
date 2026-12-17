@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+P4-ilgi-dalgasi/veri/source-*.html
