@@ -1,15 +1,19 @@
-Reject as a benchmark: 1050 training rows contain only 15 distinct headlines, and all 225 test rows repeat training headlines.
+Do not use this public dataset as an independent benchmark: 1,050 training rows hold only 15 distinct headlines, and all 225 test rows repeat training headlines.
 
 ## Question
-Should an NLP/AI technical lead accept this public dataset for model or agent evaluation? This is an outside view using public data.
+An NLP/AI technical lead is about to pick a text classifier, or an AI agent, by its score on a public Turkish news-headline dataset. It looks ready to use: 1,500 rows, five populated categories and a card that says there are no duplicates. Before anything is built on it, I counted what is actually inside. Should this dataset be accepted for model or agent evaluation?
+
 ## Short answer
-Do not use it as independent evaluation evidence. Keep it for data quality exercises or pipeline smoke checks.
+No, not as independent evaluation evidence. Across all splits there are only 15 distinct headlines, and every test row repeats one the model has seen in training, so a high score would measure memory, not skill. It is still fine for data-quality exercises or a pipeline smoke test.
+
 ## Evidence
-- Exact and normalized training uniqueness both equal 15; 1035 excess repetitions (98.57%). Across all splits, 1500 rows still contain only 15 distinct headlines.
-- Validation and test each contain 225 rows and the same 15 headlines as training. Every evaluation row is contaminated by headline overlap.
-- The card's split sizes match. Its duplicate-free claim fails. It lists 8 categories but only 5 are populated; its own category table already shows empty categories. Claimed period: 2023-2024; observed: 2024-10-25–2025-10-25.
-- A training headline-to-label lookup scores 225/225 on test. This demonstrates memorization capacity, not generalization. See [chart](tekrar.png).
-## What this analysis does not establish
-Effective count means distinct normalized headlines, not a statistical effective sample size or independent semantic units. Near-duplicates, true publication dates, upstream rights and external model training contamination were not verified.
+- **Repetition:** 1,035 of the 1,050 training rows are excess repeats (98.57%), so the apparent size is inflated 70×. Validation and test have 225 rows each, with the same 15 headlines; 15 headlines are shared between train and test, and 0 test headlines are unseen.
+- **Why it hides:** training has 338 distinct dates over only 15 headlines, so the date column manufactures variety. A whole-row duplicate check finds only 89 repeats; the real count is 1,035. The independent review caught this.
+- **Memorisation test:** a lookup table from training headline to label scores 225/225 on test without learning anything. That shows capacity to memorise, not generalisation.
+- **The dataset card:** row counts are right, the no-duplicates claim is wrong. It lists 8 categories but only 5 are populated; the claimed period is 2023–2024, the observed one 2024-10-25–2025-10-25. Charts: [hero.png](hero.png), [tekrar.png](tekrar.png).
+
+## What this analysis does not say
+"Distinct headlines" means distinct normalised headlines, not a statistical effective sample size or independent semantic units. Near-duplicates in meaning, true publication dates, upstream rights and training contamination of external models were not verified. The card is a licence declaration; no legal check was done. An outside view from public data.
+
 ## Next step
-Acquire source-traceable new headlines and separate whole headline groups before evaluation. Apply the [acceptance checklist](kabul-kontrol-listesi.md). Deduplication alone cannot create unseen test examples.
+Acquire new, source-traceable headlines; separate whole headline groups before splitting; apply the [five-point acceptance checklist](kabul-kontrol-listesi.md). Deduplicating the current data cannot create unseen test headlines.

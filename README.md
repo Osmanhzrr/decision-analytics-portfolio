@@ -48,16 +48,53 @@ I am a third-year Statistics student at Yıldız Technical University, and I lik
 **What it gives the team:** a first place to test acquisition spend, counted in people rather than points.
 
 ## How I work
-Each project runs through the same layered, auditable pipeline inside MentatOS:
 
-**Question** (me) → **Brief** (Claude Opus) → **Build** (OpenAI Codex) → **SQL ⇄ pandas check** → **Independent review** (Claude Sonnet) → **Decision** (me)
+Every project here was produced by **MentatOS**, the multi-agent AI system I built and run. I own the question and the final call; a team of models from three providers does the heavy lifting; and nothing reaches a decision note without passing several independent checks.
 
-- **Question and acceptance criteria are mine.** I decide what counts as a good answer before anything is built.
-- **Orchestration.** A planning model (Claude Opus) turns the question into precise briefs and routes each job to the model that suits it (context engineering, multi-agent orchestration, cost-aware model routing).
-- **Build.** OpenAI Codex writes the pipeline (agentic coding); every run returns a trace of what it opened, ran and could not reach, so the report can be compared with the trail (agent observability).
-- **Two independent paths to the key numbers.** The headline figures are computed in DuckDB SQL and in pandas and compared; each project stores the result in `sayilar.json`.
-- **Cross-model review.** A different model (Claude Sonnet) re-runs everything and has caught something in every project.
-- **Reproducible.** A result that one command (`python analiz/run.py`) cannot rebuild from the raw data does not go in. The last decision is mine (human-in-the-loop).
+```mermaid
+flowchart LR
+    Q(["🧭 <b>Question & success criteria</b><br/>me"]):::human
+    subgraph OS["⚙️ MentatOS · multi-agent system"]
+        direction LR
+        O["🧠 <b>Orchestrator</b><br/>Claude Opus<br/><i>plans · writes briefs · routes each job</i>"]:::orch
+        subgraph W["Worker agents, run in parallel"]
+            direction TB
+            C["🛠️ <b>Build</b><br/>OpenAI Codex<br/><i>data pipeline · analysis code</i>"]:::work
+            R["🔎 <b>Research & scans</b><br/>Codex · Claude Haiku<br/><i>web sources · bulk reading</i>"]:::work
+            G["🎨 <b>Visuals</b><br/>GPT image · Gemini"]:::work
+        end
+        subgraph V["Verification gates"]
+            direction TB
+            V1["📜 Trace check<br/><i>sources opened / blocked,<br/>every acceptance criterion</i>"]:::gate
+            V2["🧮 SQL ⇄ pandas<br/><i>key numbers computed twice</i>"]:::gate
+            V3["🔁 One-command rebuild<br/><i>python analiz/run.py</i>"]:::gate
+            V4["👥 Cross-model review<br/>Claude Sonnet"]:::gate
+        end
+        L[("📊 <b>Run ledger</b><br/>every agent run logged:<br/>tokens · time · outcome")]:::loop
+        K["📏 <b>Weekly evals</b><br/>success rates with Wilson CIs<br/>→ routing rules updated"]:::loop
+    end
+    D(["✅ <b>Decision note</b><br/>recommendation + number<br/>my call"]):::human
+
+    Q --> O --> W --> V --> D
+    O -. "brief + acceptance criteria" .-> V
+    W -. logged .-> L --> K -. "better routing" .-> O
+    D -. "my corrections become rules" .-> O
+
+    classDef human fill:#1F2328,color:#ffffff,stroke:#1F2328,stroke-width:2px
+    classDef orch fill:#6A4CE2,color:#ffffff,stroke:#4B32B0,stroke-width:2px
+    classDef work fill:#E8F1FD,color:#123A70,stroke:#1E6FD9
+    classDef gate fill:#E7F6EE,color:#0F5132,stroke:#1F9D55
+    classDef loop fill:#FDF0E8,color:#7A2E0B,stroke:#E0622A
+    style OS fill:#FAFBFC,stroke:#C5CCD6,stroke-width:1px
+    style W fill:#F5F9FF,stroke:#9BBDEB
+    style V fill:#F3FBF6,stroke:#8FD0AC
+```
+
+**What this adds to a team:**
+- **Speed without blind trust.** Agents build in parallel, but every number has to survive a trace check, a second computation path, a clean rebuild and a review by a different model. In this portfolio that review caught something in all seven projects.
+- **The right model for each job.** Expensive models plan and judge; cheaper ones read, scan and build. I measure the split ([P6](P6-mentatos-model/)) and change it when the data says so.
+- **A system that learns from its mistakes.** Every agent run is logged, success rates are reviewed weekly, and when I correct the system the correction becomes a written rule it follows next time.
+- **Decisions stay human.** I set what counts as a good answer before anything is built, and I make the final call.
 
 ## Toolkit
 **Data:** Python · pandas · SQL (DuckDB: CTEs, window functions) · matplotlib

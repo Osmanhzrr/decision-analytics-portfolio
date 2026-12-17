@@ -51,8 +51,8 @@ from gorsel import turkce
 turkce(nums,O)
 def write(path,text):
  # Preserve immutable inputs and the separately maintained README.
- # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
- if path.parts[0] == 'veri' or path == pathlib.Path('README.md') or path.name in ('cv-satiri.md', 'vaka-calismasi.md'): return
+ # cv-satiri.md, vaka-calismasi.md, karar-notu.md and decision-note.md are curated narrative text, maintained by hand.
+ if path.parts[0] == 'veri' or path == pathlib.Path('README.md') or path.name in ('cv-satiri.md', 'vaka-calismasi.md', 'karar-notu.md', 'decision-note.md'): return
  (ROOT/path).write_text(text.strip()+'\n',encoding='utf-8')
 stab='İlk iki yaş sıralaması yalnız '+', '.join(nums['top2_stable_years'])+' yıllarında aynıdır; diğer yıllarda ikinci sırada başka grup vardı (nums.top2_by_year).'
 bopg=f"“Diğer fiziksel ürünler” (I_BOPG) Türkiye’de %{trn(nums['catchall_category_flag']['TR'],'.2f')} görünüyor; kapsam/tanım farkı olası, kategori önerisine alınmadı."

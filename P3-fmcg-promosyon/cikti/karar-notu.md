@@ -1,8 +1,10 @@
-# Soru
-Kategori/gelir yönetimi ekibi hangi kategoride promosyonu, hangisinde fiyat adımını yılın hangi döneminde değerlendirmeli?
+7 FMCG kategorisinin 4'ünde göreli fiyat baskısı her yıl aynı aylara düşüyor; 2'sinde güvenilir bir takvim yok.
+
+## Soru
+Bir kategori ve gelir yönetimi ekibi yılı iki soruya göre planlar: promosyon ne zaman işe yarar, fiyat adımı ne zaman sindirilir? Enflasyon her ay bütün rafı birlikte oynattığı için gerçek bir mevsimsel örüntüyü genel fiyat düzeyinden ayırmak zor. Hangi kategoride, yılın hangi döneminde neyi değerlendirmeli?
 
 ## Kısa cevap
-7 FMCG kategorisinin 4'ünde (tahıl ve tahıl ürünleri, süt ürünleri ve yumurta, sıvı ve katı yağlar, ev temizlik ürünleri) göreli fiyat baskısı yıldan yıla aynı aylarda yoğunlaşıyor; örnek: süt ürünleri ve yumurta için promosyonu Ağustos, Kasım, fiyat adımını Mart, Nisan penceresinde değerlendirin (dışarıda bırakılan yılda 9 yılın 7 ve 8'sinde tuttu); 2 kategoride takvim güvenilmez. Açık veriyle dışarıdan bakış. Satış/hacim verisi yok, yalnız fiyat tarafı: endeks tüketici davranışı değildir.
+Tahıl, süt ürünleri ve yumurta, sıvı ve katı yağlar ile ev temizlik ürünlerinde takvim yıldan yıla tutuyor. Örnek: süt ürünleri ve yumurta için promosyonu Ağustos ve Kasım'da, fiyat adımını Mart ve Nisan'da değerlendirin; pencereler dışarıda bırakılan yılda 9 yılın 7'sinde ve 8'inde tuttu. Şeker ve kişisel bakımda takvim güvenilmez; orada takvim kilitlemeyin. Veri açık fiyat endeksidir, satış değil.
 
 | Kategori | Promosyon penceresi (yüksek baskı) | Fiyat adımı penceresi (düşük baskı) | Yıl dışı tutarlılık promo / fiyat | Güven |
 |---|---|---|---|---|
@@ -15,12 +17,12 @@ Kategori/gelir yönetimi ekibi hangi kategoride promosyonu, hangisinde fiyat ad�
 | Kişisel bakım ürünleri | Haziran, Eylül | Şubat, Mayıs | 4/9 · 1/9 | Düşük |
 
 ## Kanıt
-- 2016-12–2026-10: 952 gözlem; 2017–2025 arası 9 tam yıl. Göreli baskı = kategori aylık değişimi − genel HICP aylık değişimi; her kategori-yılın ortalaması çıkarıldı, böylece enflasyon düzeyi mevsimsellik sanılmıyor. Grafik: `ay-etkisi.png`.
-- Tutarlılık: her yıl için pencere diğer 8 yıldan seçilip o yılda sınandı (yıl dışı doğrulama). Yüksek güven: iki pencerede de en az 7/9; orta: en az 6/9. Grafik: `tutarlilik.png`.
-- Dağılım: 4 yüksek, 1 orta, 2 düşük güven. Ham aylık ortalama `sayilar.json` içinde `raw_mean_mom_pct` olarak karşılaştırma için durur.
+- **Enflasyondan arındırma:** 952 gözlem (2016-12–2026-10), 9 tam yıl (2017–2025). Göreli baskı = kategorinin aylık değişimi eksi genel HICP aylık değişimi; her kategori-yılın ortalaması çıkarıldı, böylece enflasyon düzeyi mevsimsellik sanılmıyor. Grafik: [ay-etkisi.png](ay-etkisi.png), özet: [hero.png](hero.png).
+- **Takvim gerçekten tutuyor mu:** her yıl için pencereyi diğer 8 yıldan seçip o yılda sınadım. Yüksek güven: iki pencerede de en az 7/9; orta: en az 6/9. Grafik: [tutarlilik.png](tutarlilik.png).
+- **Sonuç:** 4 kategori yüksek, 1 orta, 2 düşük güvenli.
 
 ## Bu analiz neyi söylemez
-Satış/hacim, marj, rakip kampanyası ve tüketici davranışı verisi yok; endeks davranış veya fiyat esnekliği değildir ve satış etkisi hesaplanmadı. Pencereler nedensellik veya tahmin değil, test adayıdır. Genel HICP sepeti bu kategorileri de içerir (göreli baskı bu yüzden hafif sönümlenir). Kur, vergi, ağırlık ve sınıflama değişimleri kalır.
+Satış, hacim, marj, rakip kampanya ve tüketici davranışı verisi yok; endeks davranış ya da fiyat esnekliği değildir ve satış etkisi hesaplanmadı. Pencereler nedensellik ya da tahmin değil, test adayıdır. Genel HICP sepeti bu kategorileri de içerir, bu yüzden göreli baskı hafif sönümlenir. Kur, vergi, ağırlık ve sınıflama değişimleri kalır.
 
 ## Sonraki adım
-Yüksek/orta güvenli kategorilerde güncel maliyet ve rakip fiyatıyla pencereyi tekrar kontrol et; SKU/mağaza kontrollü satış ve marj testiyle kararı ver. Düşük güvenli satırlarda takvim kilitleme.
+Yüksek ve orta güvenli kategorilerde pencereyi güncel maliyet ve rakip fiyatlarıyla yeniden kontrol edin; kararı SKU/mağaza kontrollü bir satış ve marj pilotuyla verin. Düşük güvenli satırlarda takvim kilitlemeyin.

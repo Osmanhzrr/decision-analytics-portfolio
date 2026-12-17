@@ -85,8 +85,8 @@ turkce(numbers, OUT)
 
 def write(name,text):
     # Preserve protected deliverables during offline regeneration.
-    # README, cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
-    if name == Path('README.md') or name.parts[0] == 'veri' or name.name in ('cv-satiri.md', 'vaka-calismasi.md'):
+    # README, cv-satiri.md, vaka-calismasi.md, karar-notu.md and decision-note.md are curated narrative text, maintained by hand.
+    if name == Path('README.md') or name.parts[0] == 'veri' or name.name in ('cv-satiri.md', 'vaka-calismasi.md', 'karar-notu.md', 'decision-note.md'):
         return
     (ROOT/name).write_text(text.strip()+'\n',encoding='utf-8')
 

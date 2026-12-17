@@ -1,8 +1,10 @@
-# Question
-In which category should a revenue/category team consider promotions or price steps, and in which months?
+In 4 of 7 Turkish FMCG categories relative price pressure lands in the same months every year; in 2 there is no reliable calendar.
+
+## Question
+A category and revenue team plans the year around two questions: when does a promotion pay off, and when will a price step be absorbed? Inflation moves the whole shelf every month, so it is hard to tell a real seasonal pattern from the general price level. In which category, and in which months, should each be considered?
 
 ## Short answer
-In 4 of 7 FMCG categories (cereals, dairy and eggs, oils and fats, household cleaning) relative price pressure concentrates in the same months year after year; e.g. for dairy and eggs, evaluate promotions in Aug, Nov and price steps in Mar, Apr (held up in 7 and 8 of 9 held-out years); 2 categories have no reliable calendar. Outside-in view from public data. No sales/volume data; price indices are not consumer behaviour.
+For cereals, dairy and eggs, oils and fats, and household cleaning the calendar holds from year to year. Example: for dairy and eggs, consider promotions in August and November and price steps in March and April; the windows held in 7 and 8 of 9 held-out years. For sugar and personal care the calendar is unreliable, so do not lock one in. This is public price-index data, not sales.
 
 | Category | Promotion window (high pressure) | Price-step window (low pressure) | Out-of-year consistency promo / price | Confidence |
 |---|---|---|---|---|
@@ -15,12 +17,12 @@ In 4 of 7 FMCG categories (cereals, dairy and eggs, oils and fats, household cle
 | Personal care | Jun, Sep | Feb, May | 4/9 · 1/9 | Low |
 
 ## Evidence
-- 952 observations, 2016-12–2026-10; 9 complete years (2017–2025). Relative pressure = category m/m minus headline HICP m/m, demeaned within each category-year so the inflation level is not mistaken for seasonality (`ay-etkisi.png`).
-- Consistency: for each year the windows are chosen on the other 8 years and tested on that year (leave-one-year-out). High confidence = at least 7/9 in both windows; medium = at least 6/9 (`tutarlilik.png`).
-- Result: 4 high, 1 medium, 2 low confidence categories.
+- **Stripping out inflation:** 952 observations (2016-12–2026-10), 9 complete years (2017–2025). Relative pressure is a category's monthly change minus the headline HICP monthly change, demeaned within each category-year so the inflation level is not mistaken for seasonality. Charts: [ay-etkisi.png](ay-etkisi.png), overview [hero.png](hero.png).
+- **Does the calendar hold:** for each year I picked the windows from the other 8 years and tested them on that year. High confidence means at least 7/9 in both windows; medium, at least 6/9. Chart: [tutarlilik.png](tutarlilik.png).
+- **Result:** 4 categories with high, 1 with medium, 2 with low confidence.
 
-## What this analysis does not tell us
-No sales, volume, margin, competitor-promotion or consumer-behaviour data; indices are not behaviour or elasticity and no sales effect was measured. Windows are test candidates, not causal effects or forecasts. The headline HICP basket includes these categories, which slightly dampens relative pressure. Exchange rate, tax, weight and classification changes remain.
+## What this analysis does not say
+There are no sales, volume, margin, competitor-promotion or consumer-behaviour data; an index is not behaviour or elasticity, and no sales effect was measured. Windows are candidates to test, not causal effects or forecasts. The headline HICP basket includes these categories, which slightly dampens relative pressure. Exchange-rate, tax, weight and classification changes remain.
 
 ## Next step
-Recheck high/medium-confidence windows against current cost and competitor prices; decide with a controlled SKU/store sales and margin pilot. Do not lock calendars for low-confidence rows.
+Recheck high- and medium-confidence windows against current costs and competitor prices, and decide with a controlled SKU/store sales and margin pilot. Do not lock a calendar for low-confidence categories.

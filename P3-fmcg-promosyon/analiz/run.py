@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'cikti'
 OUT.mkdir(exist_ok=True)
 def write(name, text):
-    # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
-    if name in ('cv-satiri.md', 'vaka-calismasi.md'):
+    # cv-satiri.md, vaka-calismasi.md, karar-notu.md and decision-note.md are curated narrative text, maintained by hand.
+    if name in ('cv-satiri.md', 'vaka-calismasi.md', 'karar-notu.md', 'decision-note.md'):
         return
     (OUT / name).write_text(text, encoding='utf-8')
 raw = ROOT / 'veri/hicp-tr.json'

@@ -25,8 +25,8 @@ THRESHOLD = .80
 TOKENS = ['input_tokens', 'cache_creation_tokens', 'cache_read_tokens', 'output_tokens']
 
 def write(path, text):
-    # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
-    if path.name in ('cv-satiri.md', 'vaka-calismasi.md'):
+    # cv-satiri.md, vaka-calismasi.md, karar-notu.md and decision-note.md are curated narrative text, maintained by hand.
+    if path.name in ('cv-satiri.md', 'vaka-calismasi.md', 'karar-notu.md', 'decision-note.md'):
         return
     path.write_text(text.strip() + '\n', encoding='utf-8')
 

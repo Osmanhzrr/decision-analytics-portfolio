@@ -1,23 +1,22 @@
-Ankara Esenboğa, Gaziantep, Diyarbakır için doğrudan dış hat fizibilitesine öncelik verin: üçünün dış hat yolcu hareketi birlikte %12,0 büyüdü (+469.454); Ankara hariç tutulunca Gaziantep ve Diyarbakır 33 ağırlık denemesinde sırasıyla 33 ve 33 kez ilk üçte.
+Ankara, Gaziantep ve Diyarbakır: İstanbul dışında doğrudan dış hat fizibilitesine ilk bakılacak üç meydan. Birlikte dış hat yolcu hareketleri %12,0 büyüdü (+469.454).
 
 ## Soru
-THY/AJet ağ planlama ve pazarlama ekibi, İstanbul dışındaki hangi Anadolu meydanlarını doğrudan dış hat incelemesinde öne almalı?
+Ağ planlama ve pazarlama ekibinin birkaç pazar etüdüne yetecek kaynağı var; doğrudan dış hat isteyen Anadolu şehirleri listesi ise uzun. Yanlış şehri etüt etmek aylara mal olur. İlk hangi meydanlara bakılmalı?
 
 ## Kısa cevap
-Öneri: **Ankara, Gaziantep, Diyarbakır**; hat açılışını onaylamadan önce pazar fizibilitesi yapın. Bu hacim yeni taşınacak yolcu tahmini değildir.
+Ankara, Gaziantep ve Diyarbakır'a bakın; hat açılışına karar vermeden önce pazar fizibilitesi yapın. Liste sorguya dayanıklı: Ankara çıkarılsa bile Gaziantep ve Diyarbakır, denediğim 33 ağırlık ayarının 33'ünde ilk üçte. Rakamlar gözlenmiş bir pazar işaretidir, yeni taşınacak yolcu tahmini değildir.
 
 ## Kanıt
-- **Ankara:** %12,6 dış hat büyümesi, 3.702.526 hareket ve en yoğun üç ayda %35,5 pay, ölçek ve yayılımı birlikte destekliyor.
-- **Gaziantep:** %5,5 dış büyüme, iç büyümeden 4,9 yüzde puan yüksek; yoğun üç ayın %34,1 payı adaylar içinde en dengeli yayılımı veriyor.
-- **Diyarbakır:** %16,8 dış büyüme, iç büyümeden 12,8 puan yüksek; 230.060 hareket yeni pazar incelemesini destekliyor.
-- **Ankara etkisi:** Ankara üç meydanın dış hat hacminin %84,6'i ve ölçek puanı yüzünden 33/33 denemede birinci; mevcut büyük bir merkez olduğundan bu "yeni hat" değil "ek hat/frekans" sorusudur. Ankara hariç ilk üç: Gaziantep → Diyarbakır → Konya; Gaziantep ve Diyarbakır 33 denemenin 33 ve 33 tanesinde ilk üçte, Konya 18 tanesinde.
-- Ağırlık ızgarasında 33 senaryonun 23 tanesinde aynı üçlü kaldı; büyüme ağırlığı yükselince Konya Gaziantep'in yerini alıyor. Grafikler: [büyüme](buyume.png), [sezon](sezon.png). Karar sahibi soru ve kapsamı belirledi; Codex birikimleri aylık farklara çevirip kontrol etti. Yakalanan risk: birikimleri aylık saymak sezonu yanlış ölçer; fark aldık ve negatifleri kontrol ettik.
+- **Ankara:** dış hat %12,6 büyüdü, 3.702.526 hareket; üç meydanın dış hat hacminin %84,6'sı bu kadar. Büyük ve yerleşik bir merkez olduğu için soru "yeni hat" değil "ek hat/frekans".
+- **Gaziantep:** dış hat iç hattan 4,9 puan hızlı büyüdü; en yoğun üç ay trafiğin %34,1'ini taşıyor, yani talep yalnız yaz tepesinden gelmiyor (adaylar arasında en dengeli dağılım).
+- **Diyarbakır:** dış hat %16,8 büyüdü, iç hattan 12,8 puan hızlı, 230.060 hareket üzerinde.
+- **Dayanıklılık:** Ankara hariç sıralama Gaziantep → Diyarbakır → Konya; üçlü 33 ayarın 23'ünde aynı kalıyor, büyümeye ağırlık verilince Konya Gaziantep'in yerini alıyor, o yüzden yedek aday. Aylık dosyalar birikimli olduğundan önce ardışık farkları aldım; yoksa mevsimsellik yanlış ölçülürdü. Grafikler: [hero.png](hero.png), [buyume.png](buyume.png), [sezon.png](sezon.png).
 
 ## Bu analiz neyi söylemez
-Açık veriyle dışarıdan bakış: gelen–giden yolcu hareketi benzersiz kişi, yerleşik nüfus veya gerçek başlangıç–varış talebi değildir. İstanbul aktarmalı yolcunun çoğunluk olduğu varsayımı bu veriyle sınanamaz. Ülke/varış, ücret, maliyet, kapasite ve rakip ağ verisi yoktur. AJet’in tüm mevcut hatları kontrol edilmedi; yalnız aşağıdaki dış hat örnekleri arandı. Kesin olmayan veriler ve revizyonlar aylık farkları etkileyebilir; Aralık kapsam dışıdır.
+Açık veriyle dışarıdan bakış. Gelen ve giden yolcu hareketi benzersiz kişi ya da gerçek başlangıç–varış talebi değildir; İstanbul aktarmasının payı bu veriyle ölçülemez. Ülke/varış, ücret, maliyet, kapasite ve rakip ağ verisi yok; AJet'in tüm hatları taranmadı. Veriler geçici olabilir ve revizyonlar aylık farkları etkiler; Aralık kapsam dışı.
 
 ## Sonraki adım
-Mevcut direkt hatları ve bağlantılı O&D verisini doğrulayın; havayolu bazında ücret, kapasite, maliyet ve mevsimlik tarife ile yeni hat/ek frekans/pazarlama alternatiflerini karşılaştırın. Konya'yı yedek aday tutun. Mevcut doğrudan dış hat kanıtı:
-- **Ankara:** Resmî havalimanı sayfasının arama indeksinde AJet ile Moskova-Vnukovo ve Cidde çıkışları görülüyor; doğrudan uluslararası hizmet örneği var. [Esenboğa resmî giden uçuşlar](https://esenbogaairport.com/en/pages/departure-flights) — Arama indeksi kanıtı; web açılışı hata verdi, Python yalnız dinamik kabuğu okudu. Canlı operasyon sayfası ayrıca doğrulanmadı.
-- **Gaziantep:** Düsseldorf'a SunExpress ve Pegasus ile aktarmasız hat listeleniyor. Aynı sayfadaki AJet başlangıcı gelecekte; bugün işletilen hat gibi sayılmadı. [Directflights GZT–DUS](https://www.directflights.com/GZT-DUS) — Üçüncü taraf tarife; uçuş gerçekleşme garantisi değildir. AJet ayrıntısında başlangıç Haziran 2027.
-- **Diyarbakır:** Düsseldorf'a SunExpress aktarmasız hattı listeleniyor; mevcut doğrudan dış hat örneği var. [FlightConnections DIY–DUS](https://www.flightconnections.com/flights-from-diy-to-dus) — Üçüncü taraf Aralık tarifesi. Arama özeti ve açılan sayfada frekans farklı; sıklık sayısı kullanılmadı.
+Güncel tarifeleri ve bağlantılı O&D talebini doğrulayın; hat açılışı, ek frekans ve pazarlama seçeneklerini havayolu bazında ücret, kapasite ve maliyetle karşılaştırın. Konya'yı yedekte tutun. Mevcut doğrudan dış hat örnekleri (16 Aralık 2026 kontrolü):
+- **Ankara:** resmî havalimanı sayfasının arama indeksinde AJet'in Moskova-Vnukovo ve Cidde çıkışları görünüyor ([kaynak](https://esenbogaairport.com/en/pages/departure-flights)); sayfa açılışı hata verdiği için canlı operasyon ayrıca doğrulanmadı.
+- **Gaziantep:** Düsseldorf'a SunExpress ve Pegasus aktarmasız ([kaynak](https://www.directflights.com/GZT-DUS)); AJet'in başlangıcı Haziran 2027, bugünkü hat sayılmadı.
+- **Diyarbakır:** Düsseldorf'a SunExpress aktarmasız ([kaynak](https://www.flightconnections.com/flights-from-diy-to-dus)); üçüncü taraf tarifesi, sıklık sayısı kullanılmadı.

@@ -1,16 +1,19 @@
-Benchmark olarak kullanmayın: train dosyasındaki 1050 satır yalnız 15 farklı başlıktır; testin 225 satırının tamamı train'de görülmüştür.
+Bu açık veri setini bağımsız benchmark olarak kullanmayın: 1.050 eğitim satırı yalnız 15 farklı başlık; testin 225 satırının tamamı eğitimde görülmüş.
 
 ## Soru
-NLP/yapay zekâ teknik sorumlusu bu açık veri setini model veya ajan değerlendirmesinde kabul etmeli mi? Açık veriyle dışarıdan bakış.
+Bir NLP/yapay zekâ teknik sorumlusu, bir sınıflandırıcıyı ya da yapay zekâ ajanını açık bir Türkçe haber başlığı veri setindeki skoruna bakarak seçmek üzere. Set kullanıma hazır görünüyor: 1.500 satır, beş dolu kategori ve "tekrar yok" diyen bir veri kartı. Üzerine bir şey kurulmadan önce içinde gerçekte ne olduğuna baktım. Bu set model ya da ajan değerlendirmesinde kabul edilmeli mi?
+
 ## Kısa cevap
-Öneri: bağımsız benchmark olarak kullanma. Yalnız veri kalitesi eğitimi veya boru hattı denemesi için kullan; yeni performans kanıtı üretmez.
+Hayır, bağımsız değerlendirme kanıtı olarak değil. Tüm bölümlerde yalnız 15 farklı başlık var ve test satırlarının hepsi eğitimde görülen başlıklardan oluşuyor; yüksek bir skor beceriyi değil ezberi ölçer. Veri kalitesi alıştırması ya da boru hattı denemesi (smoke test) için yine de işe yarar.
+
 ## Kanıt
-- Gerçek: train tam ve normalleştirilmiş farklı başlık sayısı 15; fazladan tekrar 1035 (%98,57); görünür büyüklük 70 kat. Tüm bölümlerde 1500 satır, yine 15 farklı başlık.
-- Gerçek: validation 225, test 225 satırdır; her biri aynı 15 başlığı içerir. Train–test ortak başlık 15; testte görülmemiş başlık 0.
-- Gerçek: kartın toplam/split satır sayıları doğru; tekrar yok beyanı yanlış. Kart 8 kategori listeler, dosyalarda 5 dolu kategori var; kartın tablosu boş kategorileri zaten gösterir. Beyan edilen dönem 2023-2024, ölçülen dönem 2024-10-25–2025-10-25. Grafik: [tekrar.png](tekrar.png).
-- Gerçek: train'de 338 farklı tarih var ama 15 farklı başlık; tarih sütunu görünür çeşitlilik yaratır, yeni örnek getirmez. Bu, test→train veri sızıntısını (data leakage) gizleyen bir yüzeydir.
-- Gerçek: train'den başlık→etiket sözlüğü testte 225/225 doğru verir. Çıkarım: bu sonuç genellemeden çok ezberlenebilirliği gösterir.
+- **Tekrar:** eğitimde 1.050 satırın 1.035'i fazladan tekrar (%98,57); görünür büyüklük gerçekte 70 kat şişkin. Doğrulama ve test 225'er satır, ikisi de aynı 15 başlığı içeriyor; eğitim–test ortak başlığı 15, testte görülmemiş başlık 0.
+- **Neden gözden kaçıyor:** eğitimde 338 farklı tarih var ama 15 farklı başlık; tarih sütunu görünür çeşitlilik yaratıyor. Satır satır tekrar kontrolü yalnız 89 tekrar bulur, gerçek sayı 1.035. Bağımsız inceleme bunu yakaladı.
+- **Ezber testi:** eğitimden başlık→etiket sözlüğü testte 225/225 doğru veriyor, yani hiçbir şey öğrenmeden. Bu sonuç genellemeyi değil ezberlenebilirliği gösterir.
+- **Veri kartı:** satır sayıları doğru, "tekrar yok" beyanı yanlış. Kart 8 kategori listeliyor, dosyalarda 5'i dolu; beyan edilen dönem 2023–2024, ölçülen 2024-10-25–2025-10-25. Grafikler: [hero.png](hero.png), [tekrar.png](tekrar.png).
+
 ## Bu analiz neyi söylemez
-“Etkili örnek” normalleştirilmiş farklı başlık sayısıdır; istatistiksel bağımsızlık veya semantik çeşitlilik garantisi değildir. Yakın anlamlı tekrar, gerçek yayın tarihi, telif zinciri ve dış modelin eğitim kontaminasyonu doğrulanmadı. Kart lisans beyanıdır; hukuki doğrulama yapılmadı.
+"Farklı başlık" normalleştirilmiş farklı başlık sayısıdır; istatistiksel bağımsızlık ya da anlamsal çeşitlilik garantisi değildir. Anlamca yakın tekrarlar, gerçek yayın tarihi, telif zinciri ve dış bir modelin eğitim kirlenmesi doğrulanmadı. Kart lisans beyanıdır; hukuki doğrulama yapılmadı. Açık veriyle dışarıdan bakış.
+
 ## Sonraki adım
-Yeni ve kaynakları izlenebilir başlıklar edin; başlık gruplarını bölmeden ayır; [beş maddelik kabul kontrolünü](kabul-kontrol-listesi.md) uygula. Mevcut veriyi yalnız tekilleştirmek, bağımsız test başlığı üretmez.
+Kaynağı izlenebilir yeni başlıklar edinin; başlık gruplarını bölmeden önce bütün olarak ayırın; [beş maddelik kabul kontrol listesini](kabul-kontrol-listesi.md) uygulayın. Mevcut veriyi tekilleştirmek bağımsız test başlığı üretmez.

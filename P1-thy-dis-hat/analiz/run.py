@@ -43,8 +43,8 @@ SCENARIOS = {
 
 
 def write(path, content):
-    # README, cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
-    if path.name in ('README.md', 'cv-satiri.md', 'vaka-calismasi.md'):
+    # README, cv-satiri.md, vaka-calismasi.md, karar-notu.md and decision-note.md are curated narrative text, maintained by hand.
+    if path.name in ('README.md', 'cv-satiri.md', 'vaka-calismasi.md', 'karar-notu.md', 'decision-note.md'):
         return
     path.write_text(content.rstrip() + '\n', encoding='utf-8')
 

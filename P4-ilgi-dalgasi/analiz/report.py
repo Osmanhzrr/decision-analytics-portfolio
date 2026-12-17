@@ -12,8 +12,8 @@ def generate(R,peaks,s):
  (O/'sayilar.json').write_text(json.dumps(s,ensure_ascii=False,indent=2),encoding='utf-8')
  m.to_csv(O/'matched-events.csv',index=False,encoding='utf-8-sig')
  def wr(name,txt):
-  # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
-  if name in ('cv-satiri.md','vaka-calismasi.md'): return
+  # cv-satiri.md, vaka-calismasi.md, karar-notu.md and decision-note.md are curated narrative text, maintained by hand.
+  if name in ('cv-satiri.md','vaka-calismasi.md','karar-notu.md','decision-note.md'): return
   (O/name).write_text(txt,encoding='utf-8')
  def n(x):return f'{x:.1f}'.rstrip('0').rstrip('.')
  def nt(x):return n(x).replace('.',',')

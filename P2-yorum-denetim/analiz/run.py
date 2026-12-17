@@ -29,8 +29,8 @@ def _tr_decimal(t):
     return _re.sub(r'(?<=\d)\.(?=\d)', ',', t)
 
 def write(name, value):
-    # cv-satiri.md and vaka-calismasi.md are curated narrative text, maintained by hand.
-    if name in ('cv-satiri.md', 'vaka-calismasi.md'):
+    # cv-satiri.md, vaka-calismasi.md, karar-notu.md and decision-note.md are curated narrative text, maintained by hand.
+    if name in ('cv-satiri.md', 'vaka-calismasi.md', 'karar-notu.md', 'decision-note.md'):
         return
     # Türkçe dosyalarda ondalık ayırıcı virgül; İngilizce kısımlar ve CSS dokunulmaz.
     if name in ('karar-notu.md','denetim.md','sikayet-konulari.md'):
